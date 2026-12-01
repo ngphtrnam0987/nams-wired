@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('diary');
+  const tags = Array.from(new Set(posts.flatMap((p) => p.data.tags)));
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.date.localeCompare(a.data.date)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Tag: #${tag} — Dev Diary — NAM'S WIRED`}
+  activePath="/diary"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Dev Diary', href: '/diary' },
+    { label: `Tag: #${tag}` },
+  ]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: DIARY TAG: #{tag} ({posts.length})</span>
+      <a href="/diary">All Entries</a>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          posts.map((p) => (
+            <li style="padding: 6px 0;">
+              <a href={`/diary/${p.data.slug}`}>
+                <strong>{p.data.title}</strong>
+              </a>{' '}
+              <span class="mono small muted">({p.data.date})</span>
+              <div class="small muted">{p.data.summary}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

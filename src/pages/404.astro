@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Node Not Found — NAM'S WIRED"
+  description="HTTP 404 — The requested node could not be found in NAM'S WIRED."
+  activePath="/404"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: '404 Not Found' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: HTTP 404 — NODE NOT FOUND IN THE WIRED</span>
+      <span class="mono small">[ERR_404]</span>
+    </div>
+    <div class="retro-box-body">
+      <div
+        style="padding: 12px; background: var(--bg-panel-alt); border: 1px solid var(--border-panel); margin-bottom: 10px;"
+      >
+        <h2 style="margin: 0 0 6px; font-size: 16px;">The page cannot be found</h2>
+        <p class="small" style="margin: 0 0 6px;">
+          The node you are looking for might have been moved, renamed, or never existed on Layer 07.
+        </p>
+        <ul class="side-list small">
+          <li>&bull; Check the URL spelling in the address bar.</li>
+          <li>&bull; Use <a href="/search">Archive Search</a> to locate a project or diary entry.</li>
+          <li>&bull; Browse the <a href="/projects">Project Archive</a> or <a href="/archive">Digital Time Capsule</a>.</li>
+        </ul>
+      </div>
+      <a class="retro-btn primary" href="/">&laquo; Back to NAM'S WIRED Homepage</a>
+    </div>
+  </section>
+</BaseLayout>

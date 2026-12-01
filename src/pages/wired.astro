@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../lib/siteData';
+---
+
+<BaseLayout
+  title="LAYER 07 // Secret Room — NAM'S WIRED"
+  description="Hidden Layer 07 node and secret room Easter egg inside NAM'S WIRED."
+  activePath="/wired"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Wired Layer 07' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: PROTOCOL 7 // HIDDEN SECRET ROOM</span>
+      <span class="mono small">[EASTER EGG]</span>
+    </div>
+    <div class="retro-box-body">
+      <div
+        style="padding: 12px; background: #050d08; color: #7dffb4; border: 1px solid #2b6e44; font-family: var(--font-mono); margin-bottom: 10px;"
+      >
+        <div style="font-weight: bold; margin-bottom: 6px;">
+          &gt; PRESENT DAY, PRESENT TIME.
+        </div>
+        <p class="small" style="margin: 0 0 8px;">
+          You discovered the hidden <code>/wired</code> node. Visiting this page unlocks the{' '}
+          <strong>Layer 07 Node Explorer</strong> badge in your browser.
+        </p>
+        <img
+          src="/assets/wallpapers/wired-layer07.svg"
+          alt="Wired Layer 07 retro vector art"
+          width="480"
+          height="270"
+          style="border: 1px solid #3ecf74; display: block; margin-bottom: 8px;"
+        />
+        <div class="small" style="color: #ff85ad;">
+          Note: This secret room is a playful Easter egg — never a vault for passwords or private credentials.
+        </div>
+      </div>
+
+      <div class="retro-box mb-2">
+        <div class="retro-box-subhead">:: PERSONAL SECRET ROOM NOTES</div>
+        <div class="retro-box-body compact">
+          <ul class="side-list">
+            {profile.secretRoomNotes.map((line) => <li class="mono small">&raquo; {line}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <button
+          type="button"
+          class="retro-btn primary"
+          onclick="document.getElementById('open-terminal-btn')?.click()"
+        >
+          Open Sandboxed Terminal
+        </button>
+        <a class="retro-btn" href="/">Return to Surface (/)</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

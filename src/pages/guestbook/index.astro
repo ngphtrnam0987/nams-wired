@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Guestbook — NAM'S WIRED"
+  description="Nostalgic retro guestbook backed by Cloudflare Pages Functions, D1, and Turnstile."
+  activePath="/guestbook"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Guestbook' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: RETRO GUESTBOOK</span>
+      <span class="small" id="gb-backend-badge">[CHECKING BACKEND...]</span>
+    </div>
+    <div class="retro-box-body">
+      <!-- Config Warning Box (shown when no backend/D1 is bound) -->
+      <div
+        id="gb-config-notice"
+        class="retro-box mb-2"
+        style="border-color: var(--accent-warn);"
+      >
+        <div class="retro-box-subhead">:: GUESTBOOK BACKEND STATUS</div>
+        <div class="retro-box-body compact small">
+          Checking <code>/api/guestbook</code> availability...
+        </div>
+      </div>
+
+      <!-- Guestbook Submission Form -->
+      <form id="gb-form" class="retro-box mb-2">
+        <div class="retro-box-subhead">:: SIGN THE GUESTBOOK</div>
+        <div class="retro-box-body compact">
+          <table class="forum-table">
+            <tbody>
+              <tr>
+                <th style="width: 130px;"><label for="gb-nickname">Nickname *</label></th>
+                <td>
+                  <input
+                    id="gb-nickname"
+                    name="nickname"
+                    type="text"
+                    class="retro-input"
+                    required
+                    maxlength="32"
+                    placeholder="e.g. Guest2010"
+                    style="width: 100%; max-width: 280px;"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th><label for="gb-website">Website (Optional)</label></th>
+                <td>
+                  <input
+                    id="gb-website"
+                    name="website"
+                    type="url"
+                    class="retro-input"
+                    maxlength="160"
+                    placeholder="https://example.neocities.org"
+                    style="width: 100%; max-width: 340px;"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <th><label for="gb-avatar">Pixel Icon</label></th>
+                <td>
+                  <select id="gb-avatar" name="avatar" class="retro-select">
+                    <option value="terminal">[&gt;_] Wired Terminal</option>
+                    <option value="star">[*] Pixel Star</option>
+                    <option value="sakura">[❀] Sakura Petal</option>
+                    <option value="cd">[◎] 2010 CD-R</option>
+                    <option value="cat">[:3] Wired-tan</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <th><label for="gb-message">Message *</label></th>
+                <td>
+                  <textarea
+                    id="gb-message"
+                    name="message"
+                    rows="4"
+                    class="retro-textarea"
+                    required
+                    maxlength="500"
+                    placeholder="Leave a friendly note for the old Internet..."
+                    style="width: 100%;"
+                  ></textarea>
+                </td>
+              </tr>
+              <tr>
+                <th>Verification</th>
+                <td>
+                  <div id="turnstile-container" class="small muted">
+                    Cloudflare Turnstile widget loads automatically when configured (`TURNSTILE_SITE_KEY`).
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>Submit</th>
+                <td>
+                  <button type="submit" id="gb-submit-btn" class="retro-btn primary" disabled>
+                    Post Message
+                  </button>
+                  <span id="gb-form-feedback" class="small muted" style="margin-left: 8px;"></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </form>
+
+      <!-- Guestbook Entries List -->
+      <div class="retro-box">
+        <div class="retro-box-subhead">:: RECENT SIGNATURES</div>
+        <div class="retro-box-body compact" id="gb-entries">
+          <p class="small muted" style="margin: 0;">Loading guestbook signatures...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const badge = document.getElementById('gb-backend-badge');
+    const notice = document.getElementById('gb-config-notice');
+    const form = document.getElementById('gb-form');
+    const submitBtn = document.getElementById('gb-submit-btn');
+    const feedback = document.getElementById('gb-form-feedback');
+    const entriesEl = document.getElementById('gb-entries');
+    const turnstileEl = document.getElementById('turnstile-container');
+
+    const iconMap = {
+      terminal: '[>_]',
+      star: '[*]',
+      sakura: '[✿]',
+      cd: '[◎]',
+      cat: '[:3]',
+    };
+
+    function setDisabledMode(reasonHtml) {
+      if (badge) badge.textContent = '[SUBMISSIONS DISABLED]';
+      if (submitBtn) submitBtn.disabled = true;
+      Array.from(form?.querySelectorAll('input, textarea, select') || []).forEach((el) => {
+        el.disabled = true;
+      });
+      if (notice) {
+        notice.querySelector('.retro-box-body').innerHTML = reasonHtml;
+      }
+    }
+
+    function renderEntries(items) {
+      if (!entriesEl) return;
+      if (!items || !items.length) {
+        entriesEl.innerHTML = '<p class="small muted" style="margin:0;">No approved guestbook signatures yet.</p>';
+        return;
+      }
+      entriesEl.innerHTML = '';
+      items.forEach((item) => {
+        const box = document.createElement('div');
+        box.style.borderBottom = '1px dotted var(--border-inner)';
+        box.style.padding = '6px 0';
+
+        const header = document.createElement('div');
+        header.className = 'small';
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'mono';
+        iconSpan.textContent = (iconMap[item.avatar] || '[*]') + ' ';
+        const nameStrong = document.createElement('strong');
+        nameStrong.textContent = item.nickname;
+        header.appendChild(iconSpan);
+        header.appendChild(nameStrong);
+
+        if (item.website) {
+          const space = document.createTextNode(' · ');
+          const a = document.createElement('a');
+          a.href = item.website;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer nofollow';
+          a.textContent = item.website;
+          header.appendChild(space);
+          header.appendChild(a);
+        }
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'mono muted';
+        timeSpan.style.float = 'right';
+        timeSpan.textContent = item.created_at;
+        header.appendChild(timeSpan);
+
+        const body = document.createElement('p');
+        body.style.margin = '4px 0 0';
+        body.textContent = item.message;
+
+        box.appendChild(header);
+        box.appendChild(body);
+        entriesEl.appendChild(box);
+      });
+    }
+
+    async function initGuestbook() {
+      try {
+        const res = await fetch('/api/guestbook');
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          throw new Error('Backend endpoint unavailable');
+        }
+        const data = await res.json();
+        if (!data.configured) {
+          setDisabledMode(
+            '<strong>Guestbook backend is not configured.</strong> Submissions are disabled in static/unconfigured mode. To enable live submissions: deploy on <strong>Cloudflare Pages</strong>, bind a <strong>D1 database</strong> (<code>DB</code>) using <code>db/schema.sql</code>, and set <code>TURNSTILE_SITE_KEY</code> + <code>TURNSTILE_SECRET_KEY</code>.'
+          );
+          renderEntries(data.entries || []);
+          return;
+        }
+
+        if (badge) badge.textContent = '[D1 + TURNSTILE ONLINE]';
+        if (notice) {
+          notice.querySelector('.retro-box-body').innerHTML =
+            'Live Cloudflare D1 guestbook active. Messages are validated, rate-limited, HTML-sanitized, and Turnstile-protected.';
+        }
+        if (submitBtn) submitBtn.disabled = false;
+
+        if (data.turnstileSiteKey && turnstileEl) {
+          turnstileEl.innerHTML = '';
+          const div = document.createElement('div');
+          div.className = 'cf-turnstile';
+          div.setAttribute('data-sitekey', data.turnstileSiteKey);
+          turnstileEl.appendChild(div);
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
+        }
+
+        renderEntries(data.entries || []);
+      } catch {
+        setDisabledMode(
+          '<strong>Guestbook submissions are disabled (Static Mode).</strong> No Cloudflare Pages Function / D1 database is active in this environment. Deploy with <code>wrangler.toml</code>, apply <code>db/schema.sql</code> to Cloudflare D1, and configure Cloudflare Turnstile environment variables to enable live guestbook entries.'
+        );
+        if (entriesEl) {
+          entriesEl.innerHTML =
+            '<p class="small muted" style="margin:0;">Connect Cloudflare D1 (<code>DB</code> binding) to load and store guestbook signatures.</p>';
+        }
+      }
+    }
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!submitBtn || submitBtn.disabled) return;
+      submitBtn.disabled = true;
+      if (feedback) feedback.textContent = 'Sending...';
+      const fd = new FormData(form);
+      const payload = {
+        nickname: String(fd.get('nickname') || ''),
+        website: String(fd.get('website') || ''),
+        avatar: String(fd.get('avatar') || 'terminal'),
+        message: String(fd.get('message') || ''),
+        turnstileToken: String(fd.get('cf-turnstile-response') || ''),
+      };
+      try {
+        const res = await fetch('/api/guestbook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (feedback) feedback.textContent = data.error || 'Submission rejected.';
+        } else {
+          if (feedback) feedback.textContent = data.status === 'pending'
+            ? 'Submitted! Queued for moderation.'
+            : 'Signed successfully!';
+          form.reset();
+          await initGuestbook();
+        }
+      } catch {
+        if (feedback) feedback.textContent = 'Network error posting to guestbook.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    initGuestbook();
+  })();
+</script>

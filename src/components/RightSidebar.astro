@@ -1,0 +1,173 @@
+---
+import { getProjectStats, profile } from '../lib/siteData';
+import StatusBadge from './StatusBadge.astro';
+
+const stats = await getProjectStats();
+---
+
+<aside class="sidebar-right" aria-label="Status, Activity and Webring">
+  <!-- Real-time Digital Clock -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: SYSTEM CLOCK</span>
+    </div>
+    <div class="retro-box-body compact center">
+      <div id="sidebar-clock-time" class="mono" style="font-size: 16px; font-weight: bold;">
+        --:--:--
+      </div>
+      <div id="sidebar-clock-date" class="small muted">Local Browser Time</div>
+    </div>
+  </section>
+
+  <!-- Visitor Statistics -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: VISITOR COUNTER</span>
+    </div>
+    <div class="retro-box-body compact center">
+      <div class="hit-counter" id="visitor-counter-digits" aria-label="Visitor counter">
+        <span class="hit-digit">0</span>
+        <span class="hit-digit">0</span>
+        <span class="hit-digit">0</span>
+        <span class="hit-digit">0</span>
+        <span class="hit-digit">0</span>
+        <span class="hit-digit">1</span>
+      </div>
+      <div id="visitor-counter-status" class="small muted mt-1">
+        Static mode (D1 not bound)
+      </div>
+    </div>
+  </section>
+
+  <!-- Currently Listening -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: NOW PLAYING</span>
+    </div>
+    <div class="retro-box-body compact">
+      <div class="small">
+        <strong>Track:</strong> <span id="bgm-status-label">{profile.owner.currentlyListening}</span>
+      </div>
+      <div class="mt-1">
+        <button type="button" class="retro-btn" id="sidebar-bgm-btn">
+          &#9834; Toggle Retro Synth (Off)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Development Status -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: PROJECT STATUS</span>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          stats.statuses.map(([status, count]) => (
+            <li class="kv-row">
+              <StatusBadge status={status} />
+              <span class="mono">{count}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Recent Activity -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: RECENT LOGS</span>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          profile.recentActivity.map((act) => (
+            <li>
+              <span class="mono muted">[{act.date}]</span> {act.text}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Favorite Anime & VNs -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: FAVORITE 2D</span>
+      <a href="/2d">More &raquo;</a>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          profile.favoriteMedia.map((m) => (
+            <li>
+              <strong>{m.title}</strong>
+              <div class="muted">{m.type}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Recommended Websites -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: BOOKMARKS</span>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          profile.recommendedSites.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+              <div class="muted">{s.desc}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Webring Navigation -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: WEBRING</span>
+    </div>
+    <div class="retro-box-body compact center">
+      <div class="small mb-1"><strong>{profile.webring.name}</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 4px;">
+        <a class="retro-btn" href={profile.webring.prev.url}>{profile.webring.prev.label}</a>
+        <a class="retro-btn" href={profile.webring.hub.url}>{profile.webring.hub.label}</a>
+        <a class="retro-btn" href={profile.webring.next.url}>{profile.webring.next.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pixel Mascot -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: WIRED-TAN</span>
+      <span class="small" id="badge-count-pill">Badges: 0/5</span>
+    </div>
+    <div class="retro-box-body compact center">
+      <button
+        type="button"
+        id="pixel-mascot-btn"
+        style="background: transparent; border: 0; cursor: pointer; padding: 2px;"
+        title="Click Wired-tan!"
+        aria-label="Interact with Wired-tan pixel mascot"
+      >
+        <img src="/assets/mascot.svg" alt="Wired-tan pixel mascot" width="64" height="64" />
+      </button>
+      <div id="mascot-speech" class="small muted mt-1" aria-live="polite">
+        "Click me or enter Konami code!"
+      </div>
+    </div>
+  </section>
+</aside>

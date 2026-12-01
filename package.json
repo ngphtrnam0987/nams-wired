@@ -1,0 +1,31 @@
+{
+  "name": "nams-wired",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "NAM'S WIRED — Personal Internet Archive (2008–2014 anime & retro web inspired portfolio, project archive, lab, diary, and 2D corner)",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "build:astro": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "discover": "node scripts/discover-projects.mjs",
+    "content": "node scripts/content-cli.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.2.0",
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "pagefind": "^1.3.0",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.3"
+  }
+}

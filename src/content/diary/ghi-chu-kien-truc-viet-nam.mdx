@@ -1,0 +1,35 @@
+---
+title: "Ghi chú kiến trúc: Kết nối Astro, Pagefind & Cloudflare D1 cho Guestbook"
+slug: "ghi-chu-kien-truc-viet-nam"
+date: "2026-12-02 01:30"
+lang: "vi"
+tags: ["tieng-viet", "cloudflare", "d1", "guestbook", "mdx"]
+summary: "Tài liệu kỹ thuật song ngữ về cách vận hành Guestbook an toàn với Cloudflare Pages Functions, D1, Turnstile và tìm kiếm tĩnh Pagefind."
+mood: "Hoài niệm / Technical"
+listening: "Silence (BGM disabled by default)"
+isTemplate: false
+---
+
+import CalloutBox from '../../components/CalloutBox.astro';
+
+Bài viết mẫu bằng **tiếng Việt** (sử dụng định dạng `.mdx`) ghi lại kiến trúc kỹ thuật thực tế của **NAM'S WIRED**.
+
+<CalloutBox title="Nguyên tắc lưu trữ dữ liệu">
+Mọi nội dung chính (Projects, Lab, Diary, Archive, 2D Corner) đều lưu dưới dạng Markdown, MDX và JSON thuần túy — không phụ thuộc CMS độc quyền.
+</CalloutBox>
+
+### Cơ chế bảo vệ Guestbook
+
+Khi triển khai lên Cloudflare Pages:
+
+- **Server-side validation**: Kiểm tra độ dài nickname, message và chuẩn hóa URL hợp lệ (`http://` / `https://`).
+- **XSS sanitization**: Escape toàn bộ ký tự HTML trước khi lưu và khi hiển thị.
+- **Turnstile + Rate limiting**: Ngăn spam tự động mà không lộ thông tin quản trị.
+- **Chế độ fallback**: Khi chạy tĩnh cục bộ hoặc chưa cấu hình D1 binding, form gửi lời nhắn sẽ tự động khóa và hiển thị hướng dẫn cấu hình rõ ràng.
+
+### Lệnh quản trị nội dung nhanh
+
+```bash
+npm run content -- --help
+npm run discover -- --dir ./path/to/repo
+```

@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('diary')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+
+const tagCounts = new Map<string, number>();
+const monthCounts = new Map<string, number>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+  const ym = post.data.date.slice(0, 7);
+  monthCounts.set(ym, (monthCounts.get(ym) ?? 0) + 1);
+}
+
+const allTags = Array.from(tagCounts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+const allMonths = Array.from(monthCounts.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+---
+
+<BaseLayout
+  title="Development Diary — NAM'S WIRED"
+  description="Bilingual (English / Vietnamese) Markdown and MDX development logs and technical diary."
+  activePath="/diary"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Dev Diary' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: DEVELOPMENT DIARY ({posts.length} ENTRIES)</span>
+      <a href="/rss.xml">RSS Feed</a>
+    </div>
+    <div class="retro-box-body compact">
+      <div
+        style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: var(--bg-panel-alt); border: 1px solid var(--border-inner); margin-bottom: 8px;"
+      >
+        <label for="diary-search" class="small">Filter:</label>
+        <input id="diary-search" type="search" class="retro-input" placeholder="Search diary..." style="flex: 1; min-width: 150px;" />
+        <label for="diary-lang" class="small">Language:</label>
+        <select id="diary-lang" class="retro-select">
+          <option value="all">All (EN / VI)</option>
+          <option value="en">English</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="bilingual">Bilingual</option>
+        </select>
+      </div>
+
+      <!-- Tags & Monthly Archives Strip -->
+      <div class="retro-box mb-2">
+        <div class="retro-box-subhead">:: TAGS &amp; MONTHLY ARCHIVES</div>
+        <div class="retro-box-body compact small">
+          <div class="mb-1">
+            <strong>Tags:</strong>{' '}
+            {allTags.map(([t, c]) => (
+              <a class="tag-pill" href={`/diary/tag/${encodeURIComponent(t)}`} style="margin: 1px 2px;">
+                #{t} ({c})
+              </a>
+            ))}
+          </div>
+          <div>
+            <strong>Months:</strong>{' '}
+            {allMonths.map(([ym, c]) => (
+              <a class="tag-pill" href={`/diary/archive/${ym}`} style="margin: 1px 2px;">
+                {ym} ({c})
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Entries -->
+      <div id="diary-list">
+        {
+          posts.map((post) => {
+            const d = post.data;
+            const searchHay = `${d.title} ${d.summary} ${d.tags.join(' ')}`.toLowerCase();
+            return (
+              <article
+                class="retro-box mb-2 diary-entry-card"
+                data-lang={d.lang}
+                data-search={searchHay}
+              >
+                <div class="retro-box-subhead" style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+                  <a href={`/diary/${d.slug}`}>
+                    <strong>{d.title}</strong>
+                  </a>
+                  <span class="mono small">
+                    [{d.lang.toUpperCase()}] {d.date}
+                  </span>
+                </div>
+                <div class="retro-box-body compact">
+                  <p style="margin: 0 0 6px;">{d.summary}</p>
+                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                    <div>
+                      {d.tags.map((t) => (
+                        <a class="tag-pill" href={`/diary/tag/${encodeURIComponent(t)}`} style="margin-right: 3px;">
+                          #{t}
+                        </a>
+                      ))}
+                    </div>
+                    <a class="retro-btn" href={`/diary/${d.slug}`}>
+                      Read Entry &raquo;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const search = document.getElementById('diary-search');
+    const lang = document.getElementById('diary-lang');
+    const cards = Array.from(document.querySelectorAll('.diary-entry-card'));
+
+    function filter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const l = lang?.value || 'all';
+      cards.forEach((c) => {
+        const match =
+          (!q || c.dataset.search.includes(q)) && (l === 'all' || c.dataset.lang === l);
+        c.hidden = !match;
+      });
+    }
+
+    search?.addEventListener('input', filter);
+    lang?.addEventListener('change', filter);
+  })();
+</script>

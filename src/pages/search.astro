@@ -1,0 +1,193 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedProjects } from '../lib/siteData';
+
+const projects = await getPublishedProjects();
+const labs = await getCollection('lab');
+const diary = await getCollection('diary');
+const archive = await getCollection('archive');
+
+const searchIndex = [
+  ...projects.map((p) => ({
+    type: 'Project',
+    title: p.data.title,
+    url: `/projects/${p.data.slug}`,
+    desc: `${p.data.category} — ${p.data.description}`,
+    keywords: [p.data.category, p.data.status, ...p.data.stack, ...p.data.features].join(' '),
+  })),
+  ...labs.map((l) => ({
+    type: 'Laboratory',
+    title: `${l.data.experimentId}: ${l.data.title}`,
+    url: `/lab#${l.data.experimentId.toLowerCase()}`,
+    desc: l.data.hypothesis,
+    keywords: [l.data.status, ...l.data.challenges].join(' '),
+  })),
+  ...diary.map((d) => ({
+    type: 'Dev Diary',
+    title: d.data.title,
+    url: `/diary/${d.data.slug}`,
+    desc: d.data.summary,
+    keywords: [d.data.lang, ...d.data.tags].join(' '),
+  })),
+  ...archive.map((a) => ({
+    type: 'Archive',
+    title: `${a.data.year} — ${a.data.title}`,
+    url: `/archive#year-${a.data.year}`,
+    desc: a.data.summary,
+    keywords: [a.data.kind, a.data.year].join(' '),
+  })),
+];
+---
+
+<BaseLayout
+  title="Search Archive — NAM'S WIRED"
+  description="Search projects, laboratory experiments, diary logs, and archive entries via Pagefind and static index."
+  activePath="/search"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: ARCHIVE SEARCH</span>
+      <span class="small mono" id="search-engine-label">[INDEXING...]</span>
+    </div>
+    <div class="retro-box-body">
+      <form id="static-search-form" style="display: flex; gap: 6px; margin-bottom: 8px;">
+        <label for="site-search-input" class="skip-link">Search query</label>
+        <input
+          id="site-search-input"
+          name="q"
+          type="search"
+          class="retro-input"
+          placeholder="Search projects, lab, diary, tags..."
+          style="flex: 1;"
+        />
+        <button type="submit" class="retro-btn primary">Search</button>
+      </form>
+
+      <div id="search-status" class="small muted mb-2">
+        Enter keywords to search {searchIndex.length} indexed records (uses Pagefind when built, with instant static fallback).
+      </div>
+
+      <div id="search-results"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ searchIndex }}>
+  (async function () {
+    const input = document.getElementById('site-search-input');
+    const form = document.getElementById('static-search-form');
+    const resultsEl = document.getElementById('search-results');
+    const statusEl = document.getElementById('search-status');
+    const engineLabel = document.getElementById('search-engine-label');
+
+    let pagefind = null;
+    try {
+      pagefind = await import('/pagefind/pagefind.js');
+      await pagefind.init();
+      if (engineLabel) engineLabel.textContent = '[PAGEFIND READY]';
+    } catch {
+      if (engineLabel) engineLabel.textContent = '[STATIC INDEX]';
+    }
+
+    async function runSearch(query) {
+      const q = (query || '').trim();
+      if (!resultsEl || !statusEl) return;
+      resultsEl.innerHTML = '';
+
+      if (!q) {
+        statusEl.textContent = `Showing all ${searchIndex.length} indexed records.`;
+        renderItems(
+          searchIndex.map((it) => ({
+            type: it.type,
+            title: it.title,
+            url: it.url,
+            excerpt: it.desc,
+          })),
+        );
+        return;
+      }
+
+      if (pagefind) {
+        try {
+          const search = await pagefind.search(q);
+          const loaded = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+          if (loaded.length > 0) {
+            statusEl.textContent = `Pagefind found ${search.results.length} matching page(s) for "${q}".`;
+            renderItems(
+              loaded.map((d) => ({
+                type: 'Pagefind',
+                title: d.meta?.title || d.url,
+                url: d.url,
+                excerpt: d.excerpt ? d.excerpt.replace(/<[^>]+>/g, '') : '',
+              })),
+            );
+            return;
+          }
+        } catch {
+          // Fall back to embedded static index
+        }
+      }
+
+      const ql = q.toLowerCase();
+      const hits = searchIndex.filter((it) =>
+        `${it.title} ${it.desc} ${it.keywords} ${it.type}`.toLowerCase().includes(ql),
+      );
+      statusEl.textContent = `Found ${hits.length} record(s) for "${q}".`;
+      renderItems(
+        hits.map((it) => ({
+          type: it.type,
+          title: it.title,
+          url: it.url,
+          excerpt: it.desc,
+        })),
+      );
+    }
+
+    function renderItems(items) {
+      if (!items.length) {
+        resultsEl.innerHTML = '<p class="small muted">No matching entries found.</p>';
+        return;
+      }
+      const ul = document.createElement('ul');
+      ul.className = 'side-list';
+      items.forEach((it) => {
+        const li = document.createElement('li');
+        li.style.padding = '6px 0';
+        const tag = document.createElement('span');
+        tag.className = 'tag-pill';
+        tag.textContent = it.type;
+        const a = document.createElement('a');
+        a.href = it.url;
+        a.style.marginLeft = '6px';
+        const strong = document.createElement('strong');
+        strong.textContent = it.title;
+        a.appendChild(strong);
+        const p = document.createElement('div');
+        p.className = 'small muted';
+        p.textContent = it.excerpt;
+        li.appendChild(tag);
+        li.appendChild(a);
+        li.appendChild(p);
+        ul.appendChild(li);
+      });
+      resultsEl.appendChild(ul);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q') || '';
+    if (input) input.value = initialQ;
+    await runSearch(initialQ);
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input?.value || '';
+      const nextUrl = new URL(window.location.href);
+      if (q) nextUrl.searchParams.set('q', q);
+      else nextUrl.searchParams.delete('q');
+      window.history.replaceState({}, '', nextUrl);
+      runSearch(q);
+    });
+  })();
+</script>

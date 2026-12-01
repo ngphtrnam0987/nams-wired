@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+
+const experiments = (await getCollection('lab')).sort((a, b) =>
+  a.data.experimentId.localeCompare(b.data.experimentId),
+);
+---
+
+<BaseLayout
+  title="Experimental Laboratory — NAM'S WIRED"
+  description="Mysterious research archive for unfinished prototypes, experiments, and hypotheses connected to the Wired."
+  activePath="/lab"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Laboratory' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: EXPERIMENTAL LABORATORY // LAYER 07 RESEARCH</span>
+      <span class="mono small">[{experiments.length} DOSSIERS]</span>
+    </div>
+    <div class="retro-box-body">
+      <div
+        style="padding: 8px 10px; background: #09130d; color: #8bffb4; border: 1px solid #2b6e44; font-family: var(--font-mono); font-size: 11.5px; margin-bottom: 10px;"
+      >
+        <div>&gt; NODE: WIRED_RESEARCH_LAB</div>
+        <div>&gt; PURPOSE: Personal archive of unfinished prototypes, hypotheses, and technical experiments.</div>
+        <div>&gt; NOTICE: Experimental logs preserve raw observations rather than commercial product claims.</div>
+      </div>
+
+      {
+        experiments.map((exp) => {
+          const d = exp.data;
+          return (
+            <article class="retro-box mb-2" id={d.experimentId.toLowerCase()}>
+              <div class="retro-box-subhead" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span class="mono">
+                  [{d.experimentId}] {d.title}
+                </span>
+                <StatusBadge status={d.status} />
+              </div>
+              <div class="retro-box-body compact">
+                <table class="forum-table">
+                  <tbody>
+                    <tr>
+                      <th style="width: 140px;">Experiment ID</th>
+                      <td class="mono">{d.experimentId}</td>
+                      <th style="width: 110px;">Progress</th>
+                      <td class="mono">{d.progress}</td>
+                    </tr>
+                    <tr>
+                      <th>Hypothesis / Objective</th>
+                      <td colspan="3">{d.hypothesis}</td>
+                    </tr>
+                    <tr>
+                      <th>Development Notes</th>
+                      <td colspan="3">{d.devNotes}</td>
+                    </tr>
+                    <tr>
+                      <th>Technical Challenges</th>
+                      <td colspan="3">
+                        <ul class="side-list">
+                          {d.challenges.map((c) => <li>&raquo; {c}</li>)}
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>Results</th>
+                      <td colspan="3">{d.results}</td>
+                    </tr>
+                    <tr>
+                      <th>Next Steps</th>
+                      <td colspan="3">
+                        <ul class="side-list">
+                          {d.nextSteps.map((n) => <li>&bull; {n}</li>)}
+                        </ul>
+                      </td>
+                    </tr>
+                    {d.relatedProject && (
+                      <tr>
+                        <th>Linked Project</th>
+                        <td colspan="3">
+                          <a href={`/projects/${d.relatedProject}`}>
+                            /projects/{d.relatedProject}
+                          </a>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

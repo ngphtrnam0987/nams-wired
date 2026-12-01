@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#fce7f3"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#c95f83"/>
+  <rect x="4" y="6" width="6" height="6" fill="#f472b6"/>
+  <rect x="8" y="14" width="4" height="4" fill="#fb7185"/>
+  <text x="16" y="13" font-family="Tahoma,sans-serif" font-size="8" font-weight="bold" fill="#831843">2D CORNER</text>
+  <text x="16" y="24" font-family="Tahoma,sans-serif" font-size="7" fill="#9d174d">ANIME &amp; VN CLUB</text>
+</svg>

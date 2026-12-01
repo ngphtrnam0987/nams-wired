@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('diary')).sort((a, b) =>
+    b.data.date.localeCompare(a.data.date),
+  );
+  return posts.map((post, idx) => ({
+    params: { slug: post.data.slug },
+    props: {
+      post,
+      prevPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+      nextPost: idx > 0 ? posts[idx - 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+
+<BaseLayout
+  title={`${d.title} — Dev Diary — NAM'S WIRED`}
+  description={d.summary}
+  activePath="/diary"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Dev Diary', href: '/diary' },
+    { label: d.title },
+  ]}
+>
+  <article class="retro-box">
+    <div class="retro-box-head">
+      <span>:: DIARY ENTRY</span>
+      <span class="mono small">[{d.lang.toUpperCase()}] {d.date}</span>
+    </div>
+    <div class="retro-box-body">
+      <h2 style="margin: 0 0 6px; font-size: 16px;">{d.title}</h2>
+      <div class="small muted mb-2" style="padding: 4px 6px; background: var(--bg-panel-alt); border: 1px solid var(--border-inner);">
+        <strong>Posted:</strong> <span class="mono">{d.date}</span>
+        {d.mood && <> &bull; <strong>Mood:</strong> {d.mood}</>}
+        {d.listening && <> &bull; <strong>Audio:</strong> {d.listening}</>}
+      </div>
+
+      <div class="retro-prose mb-2">
+        <Content />
+      </div>
+
+      <div class="mb-2">
+        <strong>Tags:</strong>{' '}
+        {d.tags.map((t) => (
+          <a class="tag-pill" href={`/diary/tag/${encodeURIComponent(t)}`} style="margin-right: 4px;">
+            #{t}
+          </a>
+        ))}
+      </div>
+
+      <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--border-inner); padding-top: 8px;">
+        <div>
+          {prevPost ? (
+            <a class="retro-btn" href={`/diary/${prevPost.data.slug}`}>
+              &laquo; Older: {prevPost.data.title}
+            </a>
+          ) : (
+            <span class="small muted">&laquo; Oldest Entry</span>
+          )}
+        </div>
+        <a class="retro-btn" href="/diary">All Diary Entries</a>
+        <div>
+          {nextPost ? (
+            <a class="retro-btn" href={`/diary/${nextPost.data.slug}`}>
+              Newer: {nextPost.data.title} &raquo;
+            </a>
+          ) : (
+            <span class="small muted">Latest Entry &raquo;</span>
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

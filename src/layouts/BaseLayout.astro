@@ -1,0 +1,194 @@
+---
+import '../styles/themes.css';
+import '../styles/global.css';
+import { NAV_ITEMS, THEMES, profile } from '../lib/siteData';
+import LeftSidebar from '../components/LeftSidebar.astro';
+import RightSidebar from '../components/RightSidebar.astro';
+import RetroScripts from '../components/RetroScripts.astro';
+
+interface Breadcrumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePath?: string;
+  breadcrumbs?: Breadcrumb[];
+  showRightSidebar?: boolean;
+}
+
+const {
+  title = `${profile.siteName} — ${profile.subtitle}`,
+  description = `${profile.siteName}: ${profile.tagline}`,
+  activePath = '/',
+  breadcrumbs = [{ label: 'Home', href: '/' }],
+  showRightSidebar = true,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wired.pages.dev');
+---
+
+<!doctype html>
+<html lang="en" data-theme="vns-classic">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="NAM'S WIRED Dev Diary RSS" href="/rss.xml" />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('nams_wired_theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('nams_wired_crt') === '1') {
+          document.documentElement.classList.add('crt-enabled');
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="site-shell">
+      <!-- Top Retro Utility Bar -->
+      <div class="top-strip">
+        <div class="top-strip-left">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Status: <strong>{profile.owner.status}</strong>
+          </span>
+          <span class="small" id="top-badge-pill">Badges: 0/5</span>
+        </div>
+        <div class="top-strip-right">
+          <label for="theme-select" class="small">Theme:</label>
+          <select id="theme-select" class="retro-select" aria-label="Select visual theme">
+            {THEMES.map((t) => <option value={t.id}>{t.label}</option>)}
+          </select>
+          <button type="button" id="crt-toggle-btn" class="retro-btn">CRT: OFF</button>
+          <button type="button" id="top-bgm-btn" class="retro-btn">BGM: OFF</button>
+          <button type="button" id="boot-replay-btn" class="retro-btn" title="Replay Retro Boot Screen">Boot</button>
+          <button type="button" id="open-terminal-btn" class="retro-btn" title="Open Sandboxed Terminal (or Konami Code)">[&gt;_]</button>
+        </div>
+      </div>
+
+      <!-- Anime / Wired Header Banner -->
+      <header class="site-banner">
+        <div class="banner-brand">
+          <img
+            class="banner-emblem"
+            src="/assets/emblem.svg"
+            alt="NAM'S WIRED CRT emblem"
+            width="64"
+            height="64"
+          />
+          <div>
+            <h1 class="banner-title">
+              <a href="/">{profile.siteName}</a>
+            </h1>
+            <div class="banner-subtitle">{profile.subtitle}</div>
+            <p class="banner-tagline">"{profile.tagline}"</p>
+          </div>
+        </div>
+        <div class="banner-meta mono">
+          <div class="banner-meta-row">NODE: LAYER_07</div>
+          <div class="banner-meta-row">TIME: <span id="header-datetime">{profile.lastUpdated}</span></div>
+          <div class="banner-meta-row">BUILD: {profile.version}</div>
+        </div>
+      </header>
+
+      <!-- Compact Navigation Bar -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          {
+            NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === '/' ? activePath === '/' : activePath.startsWith(item.href);
+              return (
+                <li>
+                  <a href={item.href} class={isActive ? 'active' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <form class="nav-search-form" action="/search" method="get" role="search">
+          <label for="nav-q" class="skip-link">Search archive</label>
+          <input
+            id="nav-q"
+            name="q"
+            type="search"
+            class="retro-input"
+            placeholder="Search archive..."
+            size="16"
+          />
+          <button type="submit" class="retro-btn">Go</button>
+        </form>
+      </nav>
+
+      <!-- Forum-Style Breadcrumbs -->
+      <div class="breadcrumbs-bar">
+        <div class="breadcrumbs" aria-label="Breadcrumb">
+          <span>&#9658;</span>
+          {
+            breadcrumbs.map((crumb, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true">&raquo;</span>}
+                {crumb.href && idx < breadcrumbs.length - 1 ? (
+                  <a href={crumb.href}>{crumb.label}</a>
+                ) : (
+                  <strong>{crumb.label}</strong>
+                )}
+              </>
+            ))
+          }
+        </div>
+        <div class="small muted">
+          <a href="/wired">Layer 07</a> | <a href="/rss.xml">RSS</a> | <a href="/sitemap-index.xml">Sitemap</a>
+        </div>
+      </div>
+
+      <!-- Main 3-Column Layout -->
+      <div class={`layout-grid ${showRightSidebar ? '' : 'two-col'}`}>
+        <LeftSidebar />
+
+        <main id="main-content" class="main-column">
+          <slot />
+        </main>
+
+        {showRightSidebar && <RightSidebar />}
+      </div>
+
+      <!-- Retro Footer -->
+      <footer class="site-footer">
+        <div class="footer-links">
+          <span>Version: <strong>{profile.version}</strong></span>
+          <span>|</span>
+          <span>Last Updated: <strong>{profile.lastUpdated}</strong></span>
+          <span>|</span>
+          <a href="/rss.xml">RSS Feed</a>
+          <span>|</span>
+          <a href="/sitemap-index.xml">Sitemap</a>
+          <span>|</span>
+          {
+            profile.owner.repoUrl ? (
+              <a href={profile.owner.repoUrl} target="_blank" rel="noopener noreferrer">
+                GitHub Repository
+              </a>
+            ) : (
+              <span class="muted">GitHub Repository: Not configured</span>
+            )
+          }
+        </div>
+        <div>Made with love for the old Internet. &bull; Best viewed with curiosity.</div>
+      </footer>
+    </div>
+
+    <RetroScripts />
+  </body>
+</html>

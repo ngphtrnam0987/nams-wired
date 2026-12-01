@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import cornerData from '../../data/corner2d.json';
+---
+
+<BaseLayout
+  title="2D Corner — NAM'S WIRED"
+  description="Nostalgic 2008–2014 anime, manga, visual novels, Vocaloid, music, wallpapers, and old web bookmarks."
+  activePath="/2d"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: '2D Corner' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: 2D CORNER // ANIME, VN &amp; VOCALOID SANCTUARY</span>
+      <span class="small">[EDITABLE IN src/data/corner2d.json]</span>
+    </div>
+    <div class="retro-box-body compact">
+      <p class="small muted mt-1 mb-2">{cornerData.note}</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">
+        <a class="retro-btn" href="#anime">Anime</a>
+        <a class="retro-btn" href="#visual-novels">Visual Novels</a>
+        <a class="retro-btn" href="#manga">Manga</a>
+        <a class="retro-btn" href="#vocaloid">Vocaloid</a>
+        <a class="retro-btn" href="#music">Anime Music</a>
+        <a class="retro-btn" href="#characters">Characters</a>
+        <a class="retro-btn" href="#reviews">Personal Reviews</a>
+        <a class="retro-btn" href="#nostalgia">Internet Nostalgia</a>
+        <a class="retro-btn" href="#wallpapers">Wallpaper Gallery</a>
+        <a class="retro-btn" href="#bookmarks">Old Web Bookmarks</a>
+      </div>
+
+      <!-- Anime -->
+      <div class="retro-box mb-2" id="anime">
+        <div class="retro-box-subhead">:: ANIME COLLECTION</div>
+        <div class="retro-box-body compact">
+          <table class="forum-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th style="width: 60px;">Year</th>
+                <th>Status / Tag</th>
+                <th>Personal Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                cornerData.anime.map((a) => (
+                  <tr>
+                    <td>
+                      <strong>{a.title}</strong>
+                      <div class="small muted">{a.studioOrCreator}</div>
+                    </td>
+                    <td class="mono small">{a.year}</td>
+                    <td><span class="tag-pill">{a.status}</span></td>
+                    <td class="small">{a.notes}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visual Novels -->
+      <div class="retro-box mb-2" id="visual-novels">
+        <div class="retro-box-subhead">:: VISUAL NOVELS</div>
+        <div class="retro-box-body compact">
+          <table class="forum-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th style="width: 80px;">Year</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                cornerData.visualNovels.map((vn) => (
+                  <tr>
+                    <td>
+                      <strong>{vn.title}</strong>
+                      <div class="small muted">{vn.studioOrCreator}</div>
+                    </td>
+                    <td class="mono small">{vn.year}</td>
+                    <td class="small">{vn.notes}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Manga & Vocaloid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;" class="mb-2">
+        <div class="retro-box" id="manga">
+          <div class="retro-box-subhead">:: MANGA</div>
+          <div class="retro-box-body compact">
+            <ul class="side-list">
+              {
+                cornerData.manga.map((m) => (
+                  <li>
+                    <strong>{m.title}</strong> <span class="mono muted">({m.year})</span>
+                    <div class="small">{m.notes}</div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="retro-box" id="vocaloid">
+          <div class="retro-box-subhead">:: VOCALOID</div>
+          <div class="retro-box-body compact">
+            <ul class="side-list">
+              {
+                cornerData.vocaloid.map((v) => (
+                  <li>
+                    <strong>{v.title}</strong> <span class="mono muted">({v.year})</span>
+                    <div class="small">{v.notes}</div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anime Music & Characters -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;" class="mb-2">
+        <div class="retro-box" id="music">
+          <div class="retro-box-subhead">:: ANIME MUSIC</div>
+          <div class="retro-box-body compact">
+            <ul class="side-list">
+              {
+                cornerData.animeMusic.map((m) => (
+                  <li>
+                    <strong>{m.title}</strong> <span class="mono muted">({m.year})</span>
+                    <div class="small">{m.notes}</div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="retro-box" id="characters">
+          <div class="retro-box-subhead">:: FAVORITE CHARACTERS</div>
+          <div class="retro-box-body compact">
+            <ul class="side-list">
+              {
+                cornerData.favoriteCharacters.map((c) => (
+                  <li>
+                    <strong>{c.name}</strong> <span class="muted">({c.series})</span>
+                    <div class="small">{c.note}</div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Reviews & Internet Nostalgia -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;" class="mb-2">
+        <div class="retro-box" id="reviews">
+          <div class="retro-box-subhead">:: PERSONAL REVIEWS</div>
+          <div class="retro-box-body compact">
+            <ul class="side-list">
+              {
+                cornerData.personalReviews.map((r) => (
+                  <li>
+                    <strong>{r.title}</strong> <span class="mono muted">({r.date})</span>
+                    <div class="small">{r.excerpt}</div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="retro-box" id="nostalgia">
+          <div class="retro-box-subhead">:: INTERNET NOSTALGIA</div>
+          <div class="retro-box-body compact">
+            <ul class="side-list">
+              {
+                cornerData.internetNostalgia.map((n) => (
+                  <li>
+                    <strong>{n.title}</strong>
+                    <div class="small">{n.note}</div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallpaper Gallery (Original SVG Art) -->
+      <div class="retro-box mb-2" id="wallpapers">
+        <div class="retro-box-subhead">:: ORIGINAL RETRO WALLPAPER GALLERY</div>
+        <div class="retro-box-body compact">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px;">
+            {
+              cornerData.wallpapers.map((w) => (
+                <figure style="margin: 0; border: 1px solid var(--border-panel); background: var(--bg-panel-alt); padding: 5px;">
+                  <a href={w.src} target="_blank" rel="noopener noreferrer">
+                    <img src={w.src} alt={w.title} width="480" height="270" loading="lazy" />
+                  </a>
+                  <figcaption class="small mt-1">
+                    <strong>{w.title}</strong>
+                    <div class="muted">{w.resolution} &bull; {w.license}</div>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Old Website Bookmarks -->
+      <div class="retro-box" id="bookmarks">
+        <div class="retro-box-subhead">:: OLD WEBSITE BOOKMARKS</div>
+        <div class="retro-box-body compact">
+          <table class="forum-table">
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Category</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                cornerData.bookmarks.map((b) => (
+                  <tr>
+                    <td><strong>{b.name}</strong></td>
+                    <td><span class="tag-pill">{b.category}</span></td>
+                    <td class="small">
+                      <a href={b.url} target="_blank" rel="noopener noreferrer">
+                        {b.url}
+                      </a>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

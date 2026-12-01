@@ -1,0 +1,95 @@
+{
+  "siteName": "NAM'S WIRED",
+  "subtitle": "Personal Internet Archive",
+  "tagline": "The Internet was once a place, not a feed.",
+  "version": "v1.0.0-wired",
+  "lastUpdated": "2026-12-02",
+  "owner": {
+    "username": "Namu",
+    "displayName": "Namu",
+    "status": "Connected to the Wired",
+    "bio": "Developer, digital archivist, and retro anime web enthusiast building personal tools, bots, and experiments. (Editable in src/data/profile.json)",
+    "interests": [
+      "Retro Web (2008–2014)",
+      "Visual Novels & Anime",
+      "Telegram & Discord Bots",
+      "Android Modding",
+      "Static Web Architecture"
+    ],
+    "currentlyPlaying": "Unset (configure in profile.json)",
+    "currentlyReading": "Unset (configure in profile.json)",
+    "currentlyListening": "Unset (or enable retro WebAudio synth)",
+    "githubUrl": "https://github.com/ngphtrnam0987",
+    "repoUrl": "https://github.com/ngphtrnam0987/nams-wired",
+    "contacts": [
+      { "label": "Guestbook", "url": "/guestbook", "note": "Leave a message" },
+      { "label": "GitHub", "url": "https://github.com/ngphtrnam0987", "note": "@ngphtrnam0987" },
+      { "label": "Email", "url": null, "note": "Configure in src/data/profile.json" }
+    ],
+    "avatars": [
+      { "id": "namu-wired", "label": "Wired Node", "src": "/assets/avatars/namu-wired.svg" },
+      { "id": "namu-sakura", "label": "Sakura", "src": "/assets/avatars/namu-sakura.svg" },
+      { "id": "namu-xp", "label": "Luna XP", "src": "/assets/avatars/namu-xp.svg" },
+      { "id": "namu-sky", "label": "Summer Sky", "src": "/assets/avatars/namu-sky.svg" }
+    ]
+  },
+  "announcements": [
+    {
+      "date": "2026-12-02",
+      "tag": "SYSTEM",
+      "text": "NAM'S WIRED v1.0 initialized: 10 project records imported, 5 retro themes active, and Laboratory / 2D Corner / Digital Archive online."
+    },
+    {
+      "date": "2026-12-02",
+      "tag": "NOTICE",
+      "text": "Unverified project dates, GitHub links, and stats are intentionally marked Unknown until connected via scripts/discover-projects.mjs."
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026-12-02",
+      "title": "NAM'S WIRED v1.0 Launched",
+      "note": "Initial static-first Astro + TypeScript archive built with 5 retro themes and zero fake metadata."
+    },
+    {
+      "date": "Template",
+      "title": "Add Your Personal Milestones",
+      "note": "Edit src/data/profile.json or run `npm run content` to log verified personal milestones."
+    }
+  ],
+  "recentActivity": [
+    { "date": "2026-12-02", "text": "Initialized NAM'S WIRED Personal Internet Archive" },
+    { "date": "2026-12-02", "text": "Indexed 10 initial project entries in /projects" },
+    { "date": "2026-12-02", "text": "Opened /lab for experimental prototypes" },
+    { "date": "2026-12-02", "text": "Seeded /2d anime & visual novel corner" }
+  ],
+  "favoriteMedia": [
+    { "title": "Serial Experiments Lain", "type": "Anime (1998)" },
+    { "title": "Subarashiki Hibi", "type": "Visual Novel (2010)" },
+    { "title": "Neon Genesis Evangelion", "type": "Anime (1995)" },
+    { "title": "Higurashi no Naku Koro ni", "type": "Visual Novel / Anime" }
+  ],
+  "recommendedSites": [
+    { "name": "Neocities", "url": "https://neocities.org", "desc": "Independent personal websites" },
+    { "name": "W3C Web Standards", "url": "https://www.w3.org", "desc": "Open web specifications" },
+    { "name": "Astro Docs", "url": "https://docs.astro.build", "desc": "Static-first web framework" },
+    { "name": "Tâm An Pet", "url": "https://tamanpet.vn", "desc": "Haravan e-commerce project" }
+  ],
+  "webring": {
+    "name": "Old Web & Wired Ring",
+    "prev": { "label": "<< Prev Node", "url": "/archive" },
+    "hub": { "label": "Wired Ring", "url": "/wired" },
+    "next": { "label": "Next Node >>", "url": "/2d" }
+  },
+  "quotes": [
+    { "text": "The Internet was once a place, not a feed.", "source": "NAM'S WIRED Motto" },
+    { "text": "No matter where you go, everyone's connected.", "source": "Serial Experiments Lain (inspired)" },
+    { "text": "Best viewed with curiosity — and View Page Source.", "source": "Personal Web Era" },
+    { "text": "Small personal homepages survive trends because they belong to someone, not an algorithm.", "source": "Digital Archivist Note" }
+  ],
+  "secretRoomNotes": [
+    "LAYER 07 // SECRET ROOM (EASTER EGG)",
+    "This page is a playful nostalgic hidden room—never store passwords, API keys, or private data here.",
+    "Edit `secretRoomNotes` in src/data/profile.json to leave your own harmless thoughts for curious visitors who inspect /wired or enter the Konami code."
+  ]
+}

@@ -1,0 +1,403 @@
+---
+import { profile } from '../lib/siteData';
+---
+
+<!-- Sandboxed Wired Terminal Modal (Konami code or [>_] button) -->
+<div id="wired-terminal-overlay" class="wired-overlay" hidden role="dialog" aria-modal="true" aria-label="Wired Sandboxed Terminal">
+  <div class="wired-terminal-window">
+    <div class="wired-terminal-head">
+      <span>WIRED_LAYER_07 :: SANDBOXED TERMINAL (VISUAL ONLY)</span>
+      <button type="button" id="terminal-close-btn" class="retro-btn">X Close</button>
+    </div>
+    <div id="wired-terminal-output" class="wired-terminal-body">
+      <div>Connected to Layer 07 sandboxed shell. No real OS commands are executed.</div>
+      <div>Type <code>help</code> to list available commands.</div>
+    </div>
+    <form id="wired-terminal-form" class="wired-terminal-input-row">
+      <span>namu@wired:~$</span>
+      <input
+        id="wired-terminal-input"
+        class="wired-terminal-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="help"
+        aria-label="Terminal command input"
+      />
+    </form>
+  </div>
+</div>
+
+<!-- Retro Boot Sequence Overlay (Optional / Replayable) -->
+<div id="retro-boot-overlay" class="wired-overlay" hidden role="dialog" aria-modal="true" aria-label="Retro Boot Screen">
+  <div class="wired-terminal-window">
+    <div class="wired-terminal-head">
+      <span>NAM'S WIRED BIOS v1.0 // COPLAND NODE</span>
+      <button type="button" id="boot-skip-btn" class="retro-btn">Skip [Esc]</button>
+    </div>
+    <div id="boot-log" class="wired-terminal-body"></div>
+  </div>
+</div>
+
+<!-- Windows XP-style Toast -->
+<div id="retro-toast" class="retro-toast" hidden role="status" aria-live="polite"></div>
+
+<script is:inline define:vars={{ quotes: profile.quotes, avatars: profile.owner.avatars }}>
+  (function () {
+    const THEME_KEY = 'nams_wired_theme';
+    const CRT_KEY = 'nams_wired_crt';
+    const AVATAR_KEY = 'nams_wired_avatar';
+    const BADGE_KEY = 'nams_wired_badges';
+    const THEMES_TRIED_KEY = 'nams_wired_themes_tried';
+
+    const root = document.documentElement;
+    const toastEl = document.getElementById('retro-toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.hidden = true;
+      }, 3600);
+    }
+
+    function getBadges() {
+      try {
+        return JSON.parse(localStorage.getItem(BADGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function updateBadgeCountUI() {
+      const badges = getBadges();
+      const pill = document.getElementById('badge-count-pill');
+      if (pill) pill.textContent = `Badges: ${badges.length}/5`;
+      const topPill = document.getElementById('top-badge-pill');
+      if (topPill) topPill.textContent = `Badges: ${badges.length}/5`;
+    }
+
+    function unlockBadge(id, label) {
+      const badges = getBadges();
+      if (!badges.includes(id)) {
+        badges.push(id);
+        localStorage.setItem(BADGE_KEY, JSON.stringify(badges));
+        updateBadgeCountUI();
+        showToast(`[BADGE UNLOCKED] ${label} (${badges.length}/5)`);
+      }
+    }
+
+    // Track /wired secret visit badge
+    if (window.location.pathname.replace(/\/+$/, '') === '/wired') {
+      unlockBadge('node-explorer', 'Layer 07 Node Explorer');
+    }
+
+    // Theme switching
+    const themeSelect = document.getElementById('theme-select');
+    function applyTheme(themeId, announce) {
+      root.setAttribute('data-theme', themeId);
+      localStorage.setItem(THEME_KEY, themeId);
+      if (themeSelect) themeSelect.value = themeId;
+      try {
+        const tried = JSON.parse(localStorage.getItem(THEMES_TRIED_KEY) || '[]');
+        if (!tried.includes(themeId)) {
+          tried.push(themeId);
+          localStorage.setItem(THEMES_TRIED_KEY, JSON.stringify(tried));
+        }
+        if (tried.length >= 3) {
+          unlockBadge('theme-collector', 'Theme Collector (3+ themes)');
+        }
+      } catch {}
+      if (announce) showToast(`Theme switched to: ${themeId}`);
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'vns-classic';
+    applyTheme(savedTheme, false);
+    if (themeSelect) {
+      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value, true));
+    }
+
+    // CRT Mode
+    const crtBtn = document.getElementById('crt-toggle-btn');
+    function applyCrt(enabled, announce) {
+      root.classList.toggle('crt-enabled', enabled);
+      localStorage.setItem(CRT_KEY, enabled ? '1' : '0');
+      if (crtBtn) crtBtn.textContent = enabled ? 'CRT: ON' : 'CRT: OFF';
+      if (enabled && announce) {
+        unlockBadge('crt-purist', 'CRT Scanline Purist');
+        showToast('CRT scanline overlay enabled');
+      }
+    }
+    applyCrt(localStorage.getItem(CRT_KEY) === '1', false);
+    if (crtBtn) {
+      crtBtn.addEventListener('click', () => {
+        applyCrt(!root.classList.contains('crt-enabled'), true);
+      });
+    }
+
+    // Customizable Avatar
+    const avatarSelect = document.getElementById('avatar-select');
+    const avatarImg = document.getElementById('namu-avatar-img');
+    function applyAvatar(id) {
+      const found = avatars.find((a) => a.id === id) || avatars[0];
+      if (avatarImg && found) avatarImg.src = found.src;
+      if (avatarSelect && found) avatarSelect.value = found.id;
+      localStorage.setItem(AVATAR_KEY, found.id);
+    }
+    const savedAvatar = localStorage.getItem(AVATAR_KEY);
+    if (savedAvatar) applyAvatar(savedAvatar);
+    if (avatarSelect) {
+      avatarSelect.addEventListener('change', (e) => applyAvatar(e.target.value));
+    }
+
+    // Live Clocks
+    function tickClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour12: false });
+      const dateStr = now.toLocaleDateString([], { year: 'numeric', month: '2-digit', day: '2-digit' });
+      const hdrClock = document.getElementById('header-datetime');
+      const sideTime = document.getElementById('sidebar-clock-time');
+      const sideDate = document.getElementById('sidebar-clock-date');
+      if (hdrClock) hdrClock.textContent = `${dateStr} ${timeStr}`;
+      if (sideTime) sideTime.textContent = timeStr;
+      if (sideDate) sideDate.textContent = dateStr;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // Optional D1 Visitor Stats Fetch (graceful static fallback)
+    async function loadVisitorStats() {
+      const counterEl = document.getElementById('visitor-counter-digits');
+      const statusEl = document.getElementById('visitor-counter-status');
+      if (!counterEl || !statusEl) return;
+      try {
+        const res = await fetch('/api/stats', { method: 'POST' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.visits === 'number') {
+          const padded = String(data.visits).padStart(6, '0').slice(-6);
+          counterEl.innerHTML = padded
+            .split('')
+            .map((d) => `<span class="hit-digit">${d}</span>`)
+            .join('');
+          statusEl.textContent = data.mode === 'd1' ? 'Live Cloudflare D1 counter' : 'Static mode (D1 not bound)';
+        }
+      } catch {
+        // Static build / local dev without Cloudflare Functions
+      }
+    }
+    loadVisitorStats();
+
+    // Optional Retro WebAudio Synth (Disabled by default)
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmOn = false;
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 523.25, 392.0];
+    let step = 0;
+
+    function playStep() {
+      if (!audioCtx || !bgmOn) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = notes[step % notes.length];
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.45);
+      step++;
+    }
+
+    function toggleBgm() {
+      const topBgm = document.getElementById('top-bgm-btn');
+      const sideBgm = document.getElementById('sidebar-bgm-btn');
+      const label = document.getElementById('bgm-status-label');
+      bgmOn = !bgmOn;
+      if (bgmOn) {
+        const Ctx = window.AudioContext || window['webkitAudioContext'];
+        if (!audioCtx && Ctx) audioCtx = new Ctx();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        playStep();
+        bgmTimer = setInterval(playStep, 520);
+        if (topBgm) topBgm.textContent = 'BGM: ON';
+        if (sideBgm) sideBgm.textContent = '♫ Toggle Retro Synth (On)';
+        if (label) label.textContent = 'WebAudio Ambient Chime (Live)';
+      } else {
+        clearInterval(bgmTimer);
+        if (topBgm) topBgm.textContent = 'BGM: OFF';
+        if (sideBgm) sideBgm.textContent = '♫ Toggle Retro Synth (Off)';
+        if (label) label.textContent = 'Muted (BGM disabled by default)';
+      }
+    }
+    document.getElementById('top-bgm-btn')?.addEventListener('click', toggleBgm);
+    document.getElementById('sidebar-bgm-btn')?.addEventListener('click', toggleBgm);
+
+    // Pixel Mascot Reactions
+    const mascotLines = [
+      'Wired-tan: "Present day, present time..."',
+      'Wired-tan: "Did you check the 88x31 badges?"',
+      'Wired-tan: "Try ↑↑↓↓←→←→BA for Layer 07!"',
+      'Wired-tan: "Static HTML loads faster than your coffee."',
+      'Wired-tan: "Visit /wired for the secret room~"',
+    ];
+    let mascotClicks = 0;
+    document.getElementById('pixel-mascot-btn')?.addEventListener('click', () => {
+      mascotClicks++;
+      const speech = document.getElementById('mascot-speech');
+      if (speech) speech.textContent = mascotLines[mascotClicks % mascotLines.length];
+      if (mascotClicks >= 5) {
+        unlockBadge('mascot-friend', 'Mascot Friend (5 clicks)');
+      }
+    });
+
+    // Random Quote Cycler (if homepage button exists)
+    const quoteBtn = document.getElementById('next-quote-btn');
+    if (quoteBtn && quotes.length) {
+      let qIdx = 0;
+      quoteBtn.addEventListener('click', () => {
+        qIdx = (qIdx + 1) % quotes.length;
+        const qText = document.getElementById('quote-text');
+        const qSrc = document.getElementById('quote-source');
+        if (qText) qText.textContent = `"${quotes[qIdx].text}"`;
+        if (qSrc) qSrc.textContent = `— ${quotes[qIdx].source}`;
+      });
+    }
+
+    // Sandboxed Wired Terminal + Konami Code
+    const termOverlay = document.getElementById('wired-terminal-overlay');
+    const termOut = document.getElementById('wired-terminal-output');
+    const termInput = document.getElementById('wired-terminal-input');
+    const termForm = document.getElementById('wired-terminal-form');
+
+    function openTerminal() {
+      if (!termOverlay) return;
+      termOverlay.hidden = false;
+      unlockBadge('konami-hacker', 'Wired Terminal Access');
+      setTimeout(() => termInput && termInput.focus(), 20);
+    }
+
+    function closeTerminal() {
+      if (termOverlay) termOverlay.hidden = true;
+    }
+
+    function appendLine(text) {
+      if (!termOut) return;
+      const div = document.createElement('div');
+      div.textContent = text;
+      termOut.appendChild(div);
+      termOut.scrollTop = termOut.scrollHeight;
+    }
+
+    document.getElementById('open-terminal-btn')?.addEventListener('click', openTerminal);
+    document.getElementById('terminal-close-btn')?.addEventListener('click', closeTerminal);
+
+    termForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = (termInput?.value || '').trim();
+      if (!raw) return;
+      appendLine(`namu@wired:~$ ${raw}`);
+      if (termInput) termInput.value = '';
+      const [cmd, arg] = raw.toLowerCase().split(/\s+/);
+      if (cmd === 'help') {
+        appendLine('Commands: help, whoami, ls, cat readme.txt, status, theme <id>, crt, badges, open <route>, clear, exit');
+      } else if (cmd === 'whoami') {
+        appendLine('namu // personal internet archivist (sandboxed browser shell)');
+      } else if (cmd === 'ls') {
+        appendLine('projects/  lab/  diary/  2d/  archive/  guestbook/  wired/  readme.txt');
+      } else if (cmd === 'cat' && arg === 'readme.txt') {
+        appendLine("NAM'S WIRED: The Internet was once a place, not a feed.");
+      } else if (cmd === 'status') {
+        appendLine(`Theme=${root.getAttribute('data-theme')} | CRT=${root.classList.contains('crt-enabled')} | Badges=${getBadges().length}/5`);
+      } else if (cmd === 'theme' && arg) {
+        const valid = ['vns-classic', 'wired-terminal', 'windows-xp', 'wonderful-everyday', 'sakura'];
+        if (valid.includes(arg)) {
+          applyTheme(arg, true);
+          appendLine(`Applied theme: ${arg}`);
+        } else {
+          appendLine(`Unknown theme. Valid: ${valid.join(', ')}`);
+        }
+      } else if (cmd === 'crt') {
+        applyCrt(!root.classList.contains('crt-enabled'), true);
+        appendLine('Toggled CRT scanlines.');
+      } else if (cmd === 'badges') {
+        const b = getBadges();
+        appendLine(`Unlocked (${b.length}/5): ${b.length ? b.join(', ') : 'none yet'}`);
+      } else if (cmd === 'open' && arg) {
+        const target = arg.startsWith('/') ? arg : `/${arg}`;
+        window.location.href = target;
+      } else if (cmd === 'clear') {
+        if (termOut) termOut.innerHTML = '';
+      } else if (cmd === 'exit') {
+        closeTerminal();
+      } else {
+        appendLine(`Command not found in sandbox: ${cmd}. Type 'help'.`);
+      }
+    });
+
+    // Konami code listener
+    const konami = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    let kPos = 0;
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTerminal();
+        const bootEl = document.getElementById('retro-boot-overlay');
+        if (bootEl) bootEl.hidden = true;
+      }
+      const key = e.key.toLowerCase();
+      if (key === konami[kPos]) {
+        kPos++;
+        if (kPos === konami.length) {
+          kPos = 0;
+          openTerminal();
+        }
+      } else {
+        kPos = key === konami[0] ? 1 : 0;
+      }
+    });
+
+    // Retro Boot Screen (Replayable via [Boot] button)
+    const bootOverlay = document.getElementById('retro-boot-overlay');
+    const bootLog = document.getElementById('boot-log');
+    const bootLines = [
+      'COPLAND OS / WIRED BIOS v1.0 ... OK',
+      'Checking static Astro content collections ... OK',
+      'Loading 5 retro theme stylesheets ... OK',
+      'Mounting /projects, /lab, /diary, /2d, /archive ... OK',
+      'Connection established: Connected to the Wired.',
+    ];
+    let bootTimers = [];
+    function runBoot() {
+      if (!bootOverlay || !bootLog) return;
+      bootTimers.forEach(clearTimeout);
+      bootTimers = [];
+      bootLog.innerHTML = '';
+      bootOverlay.hidden = false;
+      bootLines.forEach((line, i) => {
+        bootTimers.push(
+          setTimeout(() => {
+            const p = document.createElement('div');
+            p.textContent = `> ${line}`;
+            bootLog.appendChild(p);
+          }, i * 320),
+        );
+      });
+      bootTimers.push(
+        setTimeout(() => {
+          bootOverlay.hidden = true;
+        }, bootLines.length * 320 + 700),
+      );
+    }
+    document.getElementById('boot-replay-btn')?.addEventListener('click', runBoot);
+    document.getElementById('boot-skip-btn')?.addEventListener('click', () => {
+      bootTimers.forEach(clearTimeout);
+      if (bootOverlay) bootOverlay.hidden = true;
+    });
+
+    updateBadgeCountUI();
+  })();
+</script>

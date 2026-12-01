@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'NOTE' } = Astro.props;
+---
+
+<div class="retro-box mb-2" style="margin-top: 8px;">
+  <div class="retro-box-subhead">{title}</div>
+  <div class="retro-box-body compact">
+    <slot />
+  </div>
+</div>

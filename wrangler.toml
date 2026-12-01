@@ -1,0 +1,12 @@
+name = "nams-wired"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nams_wired_db"
+database_id = "4c037951-e105-4fb8-b618-10876ca1c13a"
+
+[vars]
+GUESTBOOK_AUTO_APPROVE = "false"
+# TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#172b45"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#85b4eb" stroke-width="1"/>
+  <rect x="2" y="2" width="20" height="27" fill="#0c192b"/>
+  <rect x="6" y="7" width="12" height="10" fill="#0a2e1d" stroke="#53d88e"/>
+  <rect x="9" y="10" width="2" height="2" fill="#8bffb8"/>
+  <rect x="13" y="10" width="2" height="2" fill="#8bffb8"/>
+  <rect x="8" y="19" width="8" height="2" fill="#7aa6d8"/>
+  <text x="26" y="13" font-family="Verdana,Arial,sans-serif" font-size="8" font-weight="bold" fill="#ffffff">NAM'S WIRED</text>
+  <text x="26" y="24" font-family="Consolas,monospace" font-size="7" fill="#8bffb8">2008-2014 ARCHIVE</text>
+</svg>

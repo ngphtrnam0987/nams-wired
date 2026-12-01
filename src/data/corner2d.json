@@ -1,0 +1,142 @@
+{
+  "note": "Editable 2D Corner database (src/data/corner2d.json). Uses original SVG art and user-configurable notes—no unauthorized copyrighted assets.",
+  "anime": [
+    {
+      "title": "Serial Experiments Lain",
+      "year": "1998",
+      "studioOrCreator": "Triangle Staff",
+      "status": "Favorite / Reference",
+      "tags": ["cyberpunk", "wired", "psychological"],
+      "notes": "Foundational visual and philosophical inspiration for NAM'S WIRED: CRT hum, Layer 07 aesthetics, and the boundary between identity and the network. (Editable personal review slot)"
+    },
+    {
+      "title": "Neon Genesis Evangelion",
+      "year": "1995",
+      "studioOrCreator": "Gainax",
+      "status": "Favorite / Reference",
+      "tags": ["mecha", "psychological", "90s-classic"],
+      "notes": "Iconic 90s typography, high-contrast HUD displays, and classic anime forum discussion staple of the 2008–2014 era. (Editable personal review slot)"
+    },
+    {
+      "title": "Oreimo (Ore no Imōto ga Konna ni Kawaii Wake ga Nai)",
+      "year": "2010",
+      "studioOrCreator": "AIC Build / A-1 Pictures",
+      "status": "2010 Era Nostalgia",
+      "tags": ["otaku-culture", "2010", "akihabara"],
+      "notes": "Time capsule of late-2000s / early-2010s anime blog culture, Comiket/eroge references, and classic fansub era memories. (Editable personal review slot)"
+    },
+    {
+      "title": "Higurashi no Naku Koro ni",
+      "year": "2006",
+      "studioOrCreator": "Studio Deen / 07th Expansion",
+      "status": "Favorite / Mystery",
+      "tags": ["mystery", "sound-novel", "2000s"],
+      "notes": "Classic sound-novel roots and unforgettable 2006–2010 anime community atmosphere. (Editable personal review slot)"
+    }
+  ],
+  "visualNovels": [
+    {
+      "title": "Subarashiki Hibi ~Furenzoku Sonzai~ (Wonderful Everyday)",
+      "year": "2010",
+      "studioOrCreator": "KeroQ",
+      "status": "Inspires 'Wonderful Everyday' Theme",
+      "tags": ["denpa", "philosophy", "2010-vn"],
+      "notes": "Clear blue summer skies, power lines, and philosophical framing that inspired the 'Wonderful Everyday' sky theme on this site. (Editable personal review slot)"
+    },
+    {
+      "title": "Higurashi When They Cry (Sound Novel)",
+      "year": "2002–2006",
+      "studioOrCreator": "07th Expansion",
+      "status": "Classic",
+      "tags": ["sound-novel", "mystery", "doujin"],
+      "notes": "Proof that small independent doujin creators could build unforgettable worlds. (Editable personal review slot)"
+    }
+  ],
+  "manga": [
+    {
+      "title": "Editable Manga Slot",
+      "year": "Template",
+      "studioOrCreator": "Configure in src/data/corner2d.json",
+      "status": "Template",
+      "tags": ["manga"],
+      "notes": "Add your favorite manga titles, volumes, and personal thoughts via `npm run content` or by editing src/data/corner2d.json."
+    }
+  ],
+  "vocaloid": [
+    {
+      "title": "Hatsune Miku & Early Vocaloid Era",
+      "year": "2007–2013",
+      "studioOrCreator": "Crypton Future Media / NicoNico Creators",
+      "status": "Nostalgia Icon",
+      "tags": ["vocaloid", "nico-nico", "01"],
+      "notes": "Represents the collaborative creative wave of late-2000s NicoNico Douga, Project DIVA, and fan-made PVs shared across Vietnamese & Japanese forums."
+    }
+  ],
+  "animeMusic": [
+    {
+      "title": "Late-2000s OP/ED & Doujin OST Playlist",
+      "year": "2008–2014",
+      "artist": "Configurable Playlist",
+      "notes": "Use this section to list favorite anime OPs, EDs, visual novel OSTs, and Vocaloid tracks. No copyrighted audio files are hosted on this site."
+    }
+  ],
+  "favoriteCharacters": [
+    {
+      "name": "Lain Iwakura",
+      "series": "Serial Experiments Lain",
+      "note": "Symbol of the Wired aesthetic and quiet late-night computer rooms."
+    },
+    {
+      "name": "Hatsune Miku",
+      "series": "Vocaloid",
+      "note": "Icon of 2007–2013 community music and pixel/flash web tributes."
+    }
+  ],
+  "personalReviews": [
+    {
+      "title": "Why 2008–2014 Anime Forums Felt Like Home",
+      "date": "2026-12-02",
+      "excerpt": "Forum signatures, BBCode tables, 88x31 banners, and dedicated fansub threads gave every corner of the web a distinct personality. (Editable essay slot)"
+    }
+  ],
+  "internetNostalgia": [
+    {
+      "title": "VnSharing & Classic vBulletin Era (2008–2014)",
+      "note": "Blue-gray gradients, dense information tables, profile sidebars beside every post, and community-curated 2D encyclopedias."
+    },
+    {
+      "title": "GeoCities / Neocities Personal Sanctuaries",
+      "note": "Hand-coded HTML pages, hit counters, guestbooks, and webrings connecting small personal islands."
+    },
+    {
+      "title": "Windows XP / 7 + Winamp / MPC-HC Nights",
+      "note": "Watching fansubbed MKV files with stylized ASS subtitles on a CRT or 4:3 LCD monitor."
+    }
+  ],
+  "wallpapers": [
+    {
+      "title": "Wired :: Layer 07",
+      "src": "/assets/wallpapers/wired-layer07.svg",
+      "resolution": "Vector / Retro 16:9",
+      "license": "Original SVG art created for NAM'S WIRED"
+    },
+    {
+      "title": "Wonderful Everyday // Summer Sky 2010",
+      "src": "/assets/wallpapers/summer-sky-2010.svg",
+      "resolution": "Vector / Retro 16:9",
+      "license": "Original SVG art created for NAM'S WIRED"
+    },
+    {
+      "title": "Sakura Node :: Personal Homepage",
+      "src": "/assets/wallpapers/sakura-night-terminal.svg",
+      "resolution": "Vector / Retro 16:9",
+      "license": "Original SVG art created for NAM'S WIRED"
+    }
+  ],
+  "bookmarks": [
+    { "name": "Neocities Directory", "url": "https://neocities.org/browse", "category": "Indie Web" },
+    { "name": "Internet Archive Wayback Machine", "url": "https://web.archive.org", "category": "Digital Preservation" },
+    { "name": "88x31 GIF/Badge Preservation", "url": "https://cyber.dabamos.de/88x31/", "category": "Retro Web" },
+    { "name": "Astro Documentation", "url": "https://docs.astro.build", "category": "Web Dev" }
+  ]
+}

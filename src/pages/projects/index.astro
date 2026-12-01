@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { PROJECT_STATUSES } from '../../content.config';
+import { getPublishedProjects } from '../../lib/siteData';
+
+const projects = await getPublishedProjects();
+const categories = Array.from(new Set(projects.map((p) => p.data.category))).sort();
+---
+
+<BaseLayout
+  title="Project Archive — NAM'S WIRED"
+  description="Browse all projects in Namu's personal archive with forum table and retro gallery views."
+  activePath="/projects"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: PROJECT ARCHIVE ({projects.length} RECORDS)</span>
+      <span class="small">[FORUM INDEX]</span>
+    </div>
+    <div class="retro-box-body compact">
+      <p class="small muted mt-1 mb-2">
+        Notice: Only verified repository data or explicitly provided links are shown. Unlinked
+        projects retain <code>Unknown</code> status and dates until attached locally via{' '}
+        <code>scripts/discover-projects.mjs</code>.
+      </p>
+
+      <!-- Filter & View Controls -->
+      <div
+        style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: var(--bg-panel-alt); border: 1px solid var(--border-inner); margin-bottom: 8px;"
+      >
+        <label class="small" for="proj-search">Search:</label>
+        <input
+          id="proj-search"
+          type="search"
+          class="retro-input"
+          placeholder="Keyword, stack, feature..."
+          style="min-width: 150px; flex: 1;"
+        />
+
+        <label class="small" for="proj-category">Category:</label>
+        <select id="proj-category" class="retro-select">
+          <option value="all">All Categories</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+
+        <label class="small" for="proj-status">Status:</label>
+        <select id="proj-status" class="retro-select">
+          <option value="all">All Statuses</option>
+          {PROJECT_STATUSES.map((s) => <option value={s}>{s}</option>)}
+        </select>
+
+        <label class="small" for="proj-sort">Sort:</label>
+        <select id="proj-sort" class="retro-select">
+          <option value="order">Default Order</option>
+          <option value="title-asc">Name (A-Z)</option>
+          <option value="title-desc">Name (Z-A)</option>
+          <option value="category">Category</option>
+          <option value="status">Status</option>
+        </select>
+
+        <div style="display: flex; gap: 4px; margin-left: auto;">
+          <button type="button" id="view-forum-btn" class="retro-btn active">Forum List</button>
+          <button type="button" id="view-gallery-btn" class="retro-btn">Gallery</button>
+        </div>
+      </div>
+
+      <div id="proj-count-label" class="small muted mb-1">
+        Showing {projects.length} of {projects.length} projects
+      </div>
+
+      <!-- 1. Classic Forum-Style Project List (Default) -->
+      <div id="forum-view" class="forum-table-wrap">
+        <table class="forum-table">
+          <thead>
+            <tr>
+              <th>Project / Description</th>
+              <th style="width: 120px;">Category</th>
+              <th style="width: 110px;">Status</th>
+              <th style="width: 130px;">Stack</th>
+              <th style="width: 90px;">Links</th>
+            </tr>
+          </thead>
+          <tbody id="forum-tbody">
+            {
+              projects.map((p) => {
+                const searchText = [
+                  p.data.title,
+                  p.data.description,
+                  p.data.category,
+                  p.data.status,
+                  ...p.data.stack,
+                  ...p.data.features,
+                ]
+                  .join(' ')
+                  .toLowerCase();
+                return (
+                  <tr
+                    class="proj-item"
+                    data-title={p.data.title.toLowerCase()}
+                    data-category={p.data.category}
+                    data-status={p.data.status}
+                    data-order={String(p.data.order ?? 99)}
+                    data-search={searchText}
+                  >
+                    <td>
+                      <a href={`/projects/${p.data.slug}`}>
+                        <strong>{p.data.title}</strong>
+                      </a>
+                      {p.data.featured && <span class="tag-pill" style="margin-left: 4px;">FEATURED</span>}
+                      <div class="small muted">{p.data.description}</div>
+                    </td>
+                    <td class="small">{p.data.category}</td>
+                    <td>
+                      <StatusBadge status={p.data.status} />
+                    </td>
+                    <td class="small">{p.data.stack.join(', ')}</td>
+                    <td class="small">
+                      <a href={`/projects/${p.data.slug}`}>Details</a>
+                      {p.data.liveUrl && (
+                        <>
+                          <br />
+                          <a href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">
+                            Website &nearr;
+                          </a>
+                        </>
+                      )}
+                      {p.data.githubUrl && (
+                        <>
+                          <br />
+                          <a href={p.data.githubUrl} target="_blank" rel="noopener noreferrer">
+                            GitHub &nearr;
+                          </a>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. Retro Thumbnail Gallery -->
+      <div id="gallery-view" class="project-gallery-grid" hidden>
+        {
+          projects.map((p) => {
+            const thumb = p.data.screenshots[0]?.src ?? '/assets/projects/placeholder-screen.svg';
+            const alt = p.data.screenshots[0]?.alt ?? `${p.data.title} preview`;
+            const searchText = [
+              p.data.title,
+              p.data.description,
+              p.data.category,
+              p.data.status,
+              ...p.data.stack,
+              ...p.data.features,
+            ]
+              .join(' ')
+              .toLowerCase();
+            return (
+              <article
+                class="project-card proj-card-item"
+                data-title={p.data.title.toLowerCase()}
+                data-category={p.data.category}
+                data-status={p.data.status}
+                data-order={String(p.data.order ?? 99)}
+                data-search={searchText}
+              >
+                <a href={`/projects/${p.data.slug}`}>
+                  <img
+                    src={thumb}
+                    alt={alt}
+                    width="320"
+                    height="176"
+                    style="border: 1px solid var(--border-panel); display: block;"
+                    loading="lazy"
+                  />
+                </a>
+                <div style="display: flex; justify-content: space-between; gap: 4px; align-items: center;">
+                  <a href={`/projects/${p.data.slug}`}>
+                    <strong>{p.data.title}</strong>
+                  </a>
+                  <StatusBadge status={p.data.status} />
+                </div>
+                <div class="small muted">{p.data.category}</div>
+                <p class="small" style="margin: 0;">
+                  {p.data.description}
+                </p>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div id="proj-empty" class="center small muted" hidden style="padding: 16px;">
+        No projects match your current filter.
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const searchInput = document.getElementById('proj-search');
+    const catSelect = document.getElementById('proj-category');
+    const statusSelect = document.getElementById('proj-status');
+    const sortSelect = document.getElementById('proj-sort');
+    const forumView = document.getElementById('forum-view');
+    const galleryView = document.getElementById('gallery-view');
+    const forumBtn = document.getElementById('view-forum-btn');
+    const galleryBtn = document.getElementById('view-gallery-btn');
+    const countLabel = document.getElementById('proj-count-label');
+    const emptyEl = document.getElementById('proj-empty');
+    const tbody = document.getElementById('forum-tbody');
+
+    const rows = Array.from(document.querySelectorAll('.proj-item'));
+    const cards = Array.from(document.querySelectorAll('.proj-card-item'));
+
+    // Pre-apply ?category= query param if present
+    const params = new URLSearchParams(window.location.search);
+    const qCat = params.get('category');
+    if (qCat && catSelect) {
+      const opt = Array.from(catSelect.options).find((o) => o.value === qCat);
+      if (opt) catSelect.value = qCat;
+    }
+
+    function setView(mode) {
+      const isGallery = mode === 'gallery';
+      if (forumView) forumView.hidden = isGallery;
+      if (galleryView) galleryView.hidden = !isGallery;
+      forumBtn?.classList.toggle('active', !isGallery);
+      galleryBtn?.classList.toggle('active', isGallery);
+    }
+
+    forumBtn?.addEventListener('click', () => setView('forum'));
+    galleryBtn?.addEventListener('click', () => setView('gallery'));
+
+    function compareNodes(a, b, mode) {
+      if (mode === 'title-asc') return a.dataset.title.localeCompare(b.dataset.title);
+      if (mode === 'title-desc') return b.dataset.title.localeCompare(a.dataset.title);
+      if (mode === 'category') return a.dataset.category.localeCompare(b.dataset.category);
+      if (mode === 'status') return a.dataset.status.localeCompare(b.dataset.status);
+      return Number(a.dataset.order) - Number(b.dataset.order);
+    }
+
+    function applyFilterAndSort() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const cat = catSelect?.value || 'all';
+      const status = statusSelect?.value || 'all';
+      const sortMode = sortSelect?.value || 'order';
+
+      const sortedRows = [...rows].sort((a, b) => compareNodes(a, b, sortMode));
+      const sortedCards = [...cards].sort((a, b) => compareNodes(a, b, sortMode));
+
+      let visibleCount = 0;
+      sortedRows.forEach((row) => {
+        const match =
+          (!q || row.dataset.search.includes(q)) &&
+          (cat === 'all' || row.dataset.category === cat) &&
+          (status === 'all' || row.dataset.status === status);
+        row.hidden = !match;
+        if (match) visibleCount++;
+        tbody?.appendChild(row);
+      });
+
+      sortedCards.forEach((card) => {
+        const match =
+          (!q || card.dataset.search.includes(q)) &&
+          (cat === 'all' || card.dataset.category === cat) &&
+          (status === 'all' || card.dataset.status === status);
+        card.hidden = !match;
+        galleryView?.appendChild(card);
+      });
+
+      if (countLabel) countLabel.textContent = `Showing ${visibleCount} of ${rows.length} projects`;
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    }
+
+    [searchInput, catSelect, statusSelect, sortSelect].forEach((el) => {
+      el?.addEventListener('input', applyFilterAndSort);
+      el?.addEventListener('change', applyFilterAndSort);
+    });
+
+    applyFilterAndSort();
+  })();
+</script>

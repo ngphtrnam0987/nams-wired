@@ -1,0 +1,251 @@
+/* ==========================================================================
+   NAM'S WIRED — 5 Selectable Retro Themes
+   All themes retain the exact same 3-column fixed-width retro structure.
+   ========================================================================== */
+
+:root,
+html[data-theme="vns-classic"] {
+  --theme-name: "VNS Classic";
+  --bg-outer: #cfd9e6;
+  --bg-pattern: radial-gradient(#b4c4d8 1px, transparent 1px);
+  --bg-pattern-size: 8px 8px;
+  --bg-shell: #eef2f7;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #f5f8fc;
+  --bg-row-hover: #e8f0fa;
+  --bg-input: #ffffff;
+  --bg-code: #f0f4f8;
+
+  --border-outer: #7f97b5;
+  --border-panel: #a6bad3;
+  --border-inner: #d2deec;
+
+  --bar-grad: linear-gradient(180deg, #5d85b8 0%, #3a5f8f 55%, #2f4f7a 100%);
+  --bar-text: #ffffff;
+  --bar-sub-grad: linear-gradient(180deg, #eef3fa 0%, #d9e3f0 100%);
+  --bar-sub-text: #1c3659;
+
+  --nav-grad: linear-gradient(180deg, #f8fafd 0%, #dde6f2 100%);
+  --nav-border: #8fa6c4;
+  --nav-text: #1c3a63;
+  --nav-hover-bg: #3a5f8f;
+  --nav-hover-text: #ffffff;
+  --nav-active-bg: #2b4970;
+  --nav-active-text: #ffffff;
+
+  --text-main: #1b2430;
+  --text-muted: #526175;
+  --text-link: #144d8f;
+  --text-link-hover: #b32424;
+  --text-link-visited: #523a7a;
+
+  --accent-primary: #3a5f8f;
+  --accent-secondary: #2e7d4f;
+  --accent-warn: #b45309;
+  --accent-danger: #b91c1c;
+
+  --banner-bg: linear-gradient(135deg, #1b3152 0%, #2d5385 55%, #4674ad 100%);
+  --banner-text: #ffffff;
+  --banner-sub: #cfe2ff;
+
+  --shadow-box: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  --font-ui: Tahoma, Verdana, Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+html[data-theme="wired-terminal"] {
+  --theme-name: "Wired Terminal";
+  --bg-outer: #050806;
+  --bg-pattern: linear-gradient(rgba(40, 120, 70, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 120, 70, 0.08) 1px, transparent 1px);
+  --bg-pattern-size: 16px 16px;
+  --bg-shell: #080d0a;
+  --bg-panel: #0c1410;
+  --bg-panel-alt: #101b15;
+  --bg-row-hover: #15261d;
+  --bg-input: #060a08;
+  --bg-code: #050907;
+
+  --border-outer: #2b6e44;
+  --border-panel: #245938;
+  --border-inner: #183b25;
+
+  --bar-grad: linear-gradient(180deg, #173b26 0%, #0d2416 100%);
+  --bar-text: #8bffb4;
+  --bar-sub-grad: linear-gradient(180deg, #11291b 0%, #0b1c12 100%);
+  --bar-sub-text: #74e09a;
+
+  --nav-grad: linear-gradient(180deg, #102418 0%, #0a170f 100%);
+  --nav-border: #28663f;
+  --nav-text: #88f7af;
+  --nav-hover-bg: #23613b;
+  --nav-hover-text: #e6fff0;
+  --nav-active-bg: #328753;
+  --nav-active-text: #041008;
+
+  --text-main: #c4f5d3;
+  --text-muted: #70ab84;
+  --text-link: #5ef295;
+  --text-link-hover: #ff6b9d;
+  --text-link-visited: #49b875;
+
+  --accent-primary: #3ecf74;
+  --accent-secondary: #ff5c8d;
+  --accent-warn: #f5b942;
+  --accent-danger: #ff5566;
+
+  --banner-bg: linear-gradient(135deg, #040806 0%, #0b1f14 60%, #153824 100%);
+  --banner-text: #9cffbf;
+  --banner-sub: #66c989;
+
+  --shadow-box: 0 0 0 1px rgba(62, 207, 116, 0.08);
+  --font-ui: Consolas, "Courier New", Tahoma, monospace;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+html[data-theme="windows-xp"] {
+  --theme-name: "Windows XP";
+  --bg-outer: #3a6ea5;
+  --bg-pattern: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  --bg-pattern-size: 12px 12px;
+  --bg-shell: #ece9d8;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #f5f4ec;
+  --bg-row-hover: #e6effc;
+  --bg-input: #ffffff;
+  --bg-code: #f4f3ee;
+
+  --border-outer: #0046b8;
+  --border-panel: #7f9db9;
+  --border-inner: #d4d0c8;
+
+  --bar-grad: linear-gradient(180deg, #3c95ff 0%, #0058e6 40%, #0046c7 88%, #0038a8 100%);
+  --bar-text: #ffffff;
+  --bar-sub-grad: linear-gradient(180deg, #ffffff 0%, #e4e1d1 100%);
+  --bar-sub-text: #112244;
+
+  --nav-grad: linear-gradient(180deg, #faf9f5 0%, #dcd8c6 100%);
+  --nav-border: #8e8a77;
+  --nav-text: #001f5c;
+  --nav-hover-bg: #316ac5;
+  --nav-hover-text: #ffffff;
+  --nav-active-bg: #3c9a3f;
+  --nav-active-text: #ffffff;
+
+  --text-main: #111111;
+  --text-muted: #525048;
+  --text-link: #003399;
+  --text-link-hover: #c94600;
+  --text-link-visited: #551a8b;
+
+  --accent-primary: #0058e6;
+  --accent-secondary: #3c9a3f;
+  --accent-warn: #cc6600;
+  --accent-danger: #cc0000;
+
+  --banner-bg: linear-gradient(135deg, #003c9d 0%, #1c73e8 55%, #3aa655 100%);
+  --banner-text: #ffffff;
+  --banner-sub: #e6f2ff;
+
+  --shadow-box: 1px 1px 0 #ffffff inset, -1px -1px 0 #aca899 inset;
+  --font-ui: Tahoma, Verdana, Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+html[data-theme="wonderful-everyday"] {
+  --theme-name: "Wonderful Everyday";
+  --bg-outer: #bfe2ff;
+  --bg-pattern: linear-gradient(180deg, #8ccbff 0%, #cbe8ff 45%, #eaf6ff 100%);
+  --bg-pattern-size: 100% 100%;
+  --bg-shell: #f5faff;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #f0f8ff;
+  --bg-row-hover: #e3f2ff;
+  --bg-input: #ffffff;
+  --bg-code: #eef6fc;
+
+  --border-outer: #5da6de;
+  --border-panel: #8ac2ed;
+  --border-inner: #cde7fa;
+
+  --bar-grad: linear-gradient(180deg, #63b4f0 0%, #2f88cf 100%);
+  --bar-text: #ffffff;
+  --bar-sub-grad: linear-gradient(180deg, #ffffff 0%, #dff0ff 100%);
+  --bar-sub-text: #1b4b75;
+
+  --nav-grad: linear-gradient(180deg, #ffffff 0%, #d8eeff 100%);
+  --nav-border: #78b7e8;
+  --nav-text: #144978;
+  --nav-hover-bg: #2f88cf;
+  --nav-hover-text: #ffffff;
+  --nav-active-bg: #e09c00;
+  --nav-active-text: #ffffff;
+
+  --text-main: #1b2c3d;
+  --text-muted: #4b6885;
+  --text-link: #1262a8;
+  --text-link-hover: #c97b00;
+  --text-link-visited: #524b94;
+
+  --accent-primary: #2f88cf;
+  --accent-secondary: #2e8b6a;
+  --accent-warn: #c47d00;
+  --accent-danger: #c4364a;
+
+  --banner-bg: linear-gradient(135deg, #2173b8 0%, #49a6e8 60%, #9cd7ff 100%);
+  --banner-text: #ffffff;
+  --banner-sub: #fffbe6;
+
+  --shadow-box: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --font-ui: Verdana, Tahoma, Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+html[data-theme="sakura"] {
+  --theme-name: "Sakura";
+  --bg-outer: #f8dfe8;
+  --bg-pattern: radial-gradient(#e7b7c8 1px, transparent 1px);
+  --bg-pattern-size: 10px 10px;
+  --bg-shell: #fff7fa;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #fff0f5;
+  --bg-row-hover: #ffe5ee;
+  --bg-input: #ffffff;
+  --bg-code: #fdf2f6;
+
+  --border-outer: #cc7a97;
+  --border-panel: #dfa0b6;
+  --border-inner: #f2cfd9;
+
+  --bar-grad: linear-gradient(180deg, #eb8ead 0%, #c95f83 100%);
+  --bar-text: #ffffff;
+  --bar-sub-grad: linear-gradient(180deg, #fff8fa 0%, #f9dde6 100%);
+  --bar-sub-text: #6e263f;
+
+  --nav-grad: linear-gradient(180deg, #fffafc 0%, #f5d8e2 100%);
+  --nav-border: #d692aa;
+  --nav-text: #6b243c;
+  --nav-hover-bg: #c95f83;
+  --nav-hover-text: #ffffff;
+  --nav-active-bg: #a84266;
+  --nav-active-text: #ffffff;
+
+  --text-main: #331f27;
+  --text-muted: #75505e;
+  --text-link: #a62b56;
+  --text-link-hover: #6d3aa8;
+  --text-link-visited: #7a467a;
+
+  --accent-primary: #c95f83;
+  --accent-secondary: #3b8768;
+  --accent-warn: #b86214;
+  --accent-danger: #be1e3c;
+
+  --banner-bg: linear-gradient(135deg, #873251 0%, #c95f83 58%, #f0a8c0 100%);
+  --banner-text: #ffffff;
+  --banner-sub: #fff0f5;
+
+  --shadow-box: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  --font-ui: Tahoma, Verdana, Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}

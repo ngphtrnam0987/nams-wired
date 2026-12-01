@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#f8fafc"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#475569"/>
+  <rect x="2" y="2" width="24" height="27" fill="#e2e8f0"/>
+  <text x="5" y="19" font-family="Verdana,sans-serif" font-size="9" font-weight="bold" fill="#0f172a">W3C</text>
+  <text x="30" y="13" font-family="Tahoma,sans-serif" font-size="7.5" font-weight="bold" fill="#1e3a8a">CLEAN HTML</text>
+  <text x="30" y="24" font-family="Tahoma,sans-serif" font-size="7" fill="#166534">A11Y CHECKED</text>
+</svg>

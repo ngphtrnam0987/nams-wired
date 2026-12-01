@@ -1,0 +1,265 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { getProjectStats, getPublishedProjects, profile } from '../lib/siteData';
+
+const projects = await getPublishedProjects();
+const stats = await getProjectStats();
+const featuredProjects = projects.filter((p) => p.data.featured);
+const recentProjects = projects.slice(0, 6);
+
+const diaryEntries = (await getCollection('diary')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+const labEntries = await getCollection('lab');
+const archiveEntries = await getCollection('archive');
+const initialQuote = profile.quotes[0];
+---
+
+<BaseLayout activePath="/" breadcrumbs={[{ label: 'Home' }]}>
+  <!-- 1. Welcome Message -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: WELCOME TO {profile.siteName}</span>
+      <span class="small">[INDEX // LAYER_07]</span>
+    </div>
+    <div class="retro-box-body">
+      <p style="margin-top: 0;">
+        Welcome, traveler. You have reached <strong>{profile.siteName}</strong> — Namu's personal
+        project archive, experimental laboratory, development diary, and nostalgic 2008–2014 anime
+        Internet sanctuary.
+      </p>
+      <p class="small muted mb-1">
+        Inspired by classic Vietnamese forums (VnSharing), Japanese personal homepages, Visual Novel
+        interfaces, and early static web culture. No infinite scroll, no feed algorithms — just
+        permanent URLs and organized tables.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+        <a class="retro-btn primary" href="/projects">Browse Project Archive ({stats.total})</a>
+        <a class="retro-btn" href="/lab">Enter Laboratory ({labEntries.length})</a>
+        <a class="retro-btn" href="/diary">Read Dev Diary ({diaryEntries.length})</a>
+        <a class="retro-btn" href="/2d">Visit 2D Corner</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Latest Announcements -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: LATEST ANNOUNCEMENTS</span>
+      <a href="/rss.xml">RSS Feed</a>
+    </div>
+    <div class="retro-box-body compact">
+      <table class="forum-table">
+        <thead>
+          <tr>
+            <th style="width: 90px;">Date</th>
+            <th style="width: 72px;">Tag</th>
+            <th>Announcement</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            profile.announcements.map((a) => (
+              <tr>
+                <td class="mono small">{a.date}</td>
+                <td>
+                  <span class="tag-pill">{a.tag}</span>
+                </td>
+                <td>{a.text}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Featured Projects -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: FEATURED PROJECTS ({featuredProjects.length})</span>
+      <a href="/projects">View All &raquo;</a>
+    </div>
+    <div class="retro-box-body compact">
+      <div class="forum-table-wrap">
+        <table class="forum-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              featuredProjects.map((p) => (
+                <tr>
+                  <td>
+                    <a href={`/projects/${p.data.slug}`}>
+                      <strong>{p.data.title}</strong>
+                    </a>
+                    <div class="small muted">{p.data.description}</div>
+                  </td>
+                  <td class="small">{p.data.category}</td>
+                  <td>
+                    <StatusBadge status={p.data.status} />
+                  </td>
+                  <td class="small">
+                    <a href={`/projects/${p.data.slug}`}>Thread</a>
+                    {p.data.liveUrl && (
+                      <>
+                        {' | '}
+                        <a href={p.data.liveUrl} target="_blank" rel="noopener noreferrer">
+                          Live
+                        </a>
+                      </>
+                    )}
+                    {p.data.githubUrl && (
+                      <>
+                        {' | '}
+                        <a href={p.data.githubUrl} target="_blank" rel="noopener noreferrer">
+                          GitHub
+                        </a>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Recently Updated / Cataloged Projects -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: RECENTLY CATALOGED PROJECTS</span>
+      <a href="/projects">Full Archive &raquo;</a>
+    </div>
+    <div class="retro-box-body compact">
+      <table class="forum-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Stack / Platform</th>
+            <th style="width: 95px;">Updated</th>
+            <th style="width: 105px;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            recentProjects.map((p) => (
+              <tr>
+                <td>
+                  <a href={`/projects/${p.data.slug}`}>{p.data.title}</a>
+                </td>
+                <td class="small muted">{p.data.stack.slice(0, 3).join(', ')}</td>
+                <td class="mono small">{p.data.updatedDate}</td>
+                <td>
+                  <StatusBadge status={p.data.status} />
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Development Diary -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: DEVELOPMENT DIARY</span>
+      <a href="/diary">All Entries &raquo;</a>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          diaryEntries.slice(0, 4).map((post) => (
+            <li style="padding: 6px 0;">
+              <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                <a href={`/diary/${post.data.slug}`}>
+                  <strong>{post.data.title}</strong>
+                </a>
+                <span class="mono small muted">
+                  [{post.data.lang.toUpperCase()}] {post.data.date}
+                </span>
+              </div>
+              <div class="small muted">{post.data.summary}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Project & Archive Statistics -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: ARCHIVE STATISTICS</span>
+    </div>
+    <div class="retro-box-body compact">
+      <table class="forum-table">
+        <tbody>
+          <tr>
+            <th>Total Cataloged Projects</th>
+            <td class="mono">{stats.total}</td>
+            <th>Experimental Lab Records</th>
+            <td class="mono">{labEntries.length}</td>
+          </tr>
+          <tr>
+            <th>Diary Entries</th>
+            <td class="mono">{diaryEntries.length}</td>
+            <th>Digital Archive Snapshots</th>
+            <td class="mono">{archiveEntries.length}</td>
+          </tr>
+          <tr>
+            <th>Featured Projects</th>
+            <td class="mono">{stats.featured}</td>
+            <th>Themes Available</th>
+            <td class="mono">5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. Personal Milestones -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: PERSONAL MILESTONES</span>
+      <a href="/archive">Time Capsule &raquo;</a>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          profile.milestones.map((m) => (
+            <li>
+              <span class="mono small muted">[{m.date}]</span>{' '}
+              <strong>{m.title}</strong> — <span class="small">{m.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Random Nostalgic Internet Quote -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: RANDOM WIRED QUOTE</span>
+      <button type="button" id="next-quote-btn" class="retro-btn">Next Quote</button>
+    </div>
+    <div class="retro-box-body compact">
+      <blockquote style="margin: 0; padding: 4px 8px; border-left: 3px solid var(--accent-primary); background: var(--bg-panel-alt);">
+        <div id="quote-text" style="font-style: italic;">"{initialQuote.text}"</div>
+        <div id="quote-source" class="small muted mt-1">— {initialQuote.source}</div>
+      </blockquote>
+    </div>
+  </section>
+</BaseLayout>

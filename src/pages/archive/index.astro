@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedProjects } from '../../lib/siteData';
+
+const entries = (await getCollection('archive')).sort((a, b) =>
+  b.data.year.localeCompare(a.data.year) || b.data.dateLabel.localeCompare(a.data.dateLabel),
+);
+const archivedProjects = (await getPublishedProjects()).filter((p) => p.data.status === 'Archived');
+const years = Array.from(new Set(entries.map((e) => e.data.year))).sort((a, b) => b.localeCompare(a));
+
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    rendered: await render(entry),
+  })),
+);
+---
+
+<BaseLayout
+  title="Digital Archive — NAM'S WIRED"
+  description="Chronological time capsule of website versions, milestones, experiments, technical discoveries, and artifacts."
+  activePath="/archive"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Archive' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: DIGITAL TIME CAPSULE ({entries.length} SNAPSHOTS)</span>
+      <span class="small">[PRESERVATION MODE]</span>
+    </div>
+    <div class="retro-box-body compact">
+      <p class="small muted mt-1 mb-2">
+        Nothing in this archive is deleted when superseded. Old projects, abandoned experiments,
+        site versions, and technical artifacts remain preserved by year.
+      </p>
+
+      <!-- Year Navigation -->
+      <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">
+        <span class="small"><strong>Years:</strong></span>
+        {years.map((y) => (
+          <a class="retro-btn" href={`#year-${y}`}>{y}</a>
+        ))}
+      </div>
+
+      {
+        years.map((y) => (
+          <div class="retro-box mb-2" id={`year-${y}`}>
+            <div class="retro-box-subhead">:: YEAR {y}</div>
+            <div class="retro-box-body compact">
+              {renderedEntries
+                .filter((item) => item.entry.data.year === y)
+                .map(({ entry, rendered }) => {
+                  const d = entry.data;
+                  const Content = rendered.Content;
+                  return (
+                    <article style="border-bottom: 1px dotted var(--border-inner); padding: 7px 0;">
+                      <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+                        <div>
+                          <span class="tag-pill">{d.kind}</span>{' '}
+                          <strong>{d.title}</strong>
+                        </div>
+                        <span class="mono small muted">{d.dateLabel}</span>
+                      </div>
+                      <p class="small mt-1 mb-1">{d.summary}</p>
+                      <div class="small muted retro-prose">
+                        <Content />
+                      </div>
+                      {d.screenshot && (
+                        <div class="mt-1">
+                          <img
+                            src={d.screenshot}
+                            alt={`${d.title} archived preview`}
+                            width="280"
+                            height="158"
+                            style="border: 1px solid var(--border-panel);"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;">
+                        {d.downloadUrl && (
+                          <a class="retro-btn" href={d.downloadUrl}>
+                            {d.downloadLabel || 'Download Artifact'}
+                          </a>
+                        )}
+                        {d.relatedUrl && (
+                          <a class="retro-btn" href={d.relatedUrl}>
+                            Open Related Section
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+            </div>
+          </div>
+        ))
+      }
+
+      <!-- Archived Projects Shelf -->
+      <div class="retro-box">
+        <div class="retro-box-subhead">:: PRESERVED / ARCHIVED PROJECTS</div>
+        <div class="retro-box-body compact">
+          {
+            archivedProjects.length > 0 ? (
+              <ul class="side-list">
+                {archivedProjects.map((p) => (
+                  <li>
+                    <a href={`/projects/${p.data.slug}`}>
+                      <strong>{p.data.title}</strong>
+                    </a>{' '}
+                    — {p.data.description}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="small muted" style="margin: 0;">
+                No projects are currently marked <code>Archived</code>. When a project retires, its
+                status changes to <code>Archived</code> and it appears here automatically while
+                keeping its permanent <code>/projects/&lt;slug&gt;</code> URL.
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

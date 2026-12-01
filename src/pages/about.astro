@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BADGES_88X31, profile } from '../lib/siteData';
+---
+
+<BaseLayout
+  title="About — NAM'S WIRED"
+  description="Colophon, architecture, 88x31 link-me banner, and philosophy behind NAM'S WIRED."
+  activePath="/about"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: ABOUT {profile.siteName}</span>
+      <span class="mono small">{profile.version}</span>
+    </div>
+    <div class="retro-box-body">
+      <h2 style="margin-top: 0; font-size: 15px;">"{profile.tagline}"</h2>
+      <p>
+        <strong>{profile.siteName}</strong> is Namu's personal Internet archive — built to feel like
+        discovering a lovingly maintained personal homepage or anime forum from 2008–2014, powered
+        under the hood by modern static web engineering.
+      </p>
+
+      <table class="forum-table mb-2">
+        <thead>
+          <tr>
+            <th colspan="2">Technical Colophon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th style="width: 170px;">Framework</th>
+            <td>Astro 5 (Static-first) + TypeScript</td>
+          </tr>
+          <tr>
+            <th>Content Portability</th>
+            <td>Astro Content Collections (Markdown / MDX) + JSON (`src/data/`)</td>
+          </tr>
+          <tr>
+            <th>Styling</th>
+            <td>Zero UI bloat, pure CSS custom properties (5 retro themes)</td>
+          </tr>
+          <tr>
+            <th>Static Search</th>
+            <td>Pagefind + instant static JSON index fallback</td>
+          </tr>
+          <tr>
+            <th>Hosting &amp; Guestbook</th>
+            <td>Cloudflare Pages + Pages Functions + D1 + Turnstile</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="retro-box mb-2">
+        <div class="retro-box-subhead">:: LINK TO NAM'S WIRED (88x31)</div>
+        <div class="retro-box-body compact">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <img src="/assets/badges/nams-wired.svg" alt="NAM'S WIRED 88x31 badge" width="88" height="31" class="badge-88x31" />
+            <code style="flex: 1;">&lt;a href="https://nams-wired.pages.dev"&gt;&lt;img src="https://nams-wired.pages.dev/assets/badges/nams-wired.svg" alt="NAM'S WIRED" width="88" height="31" /&gt;&lt;/a&gt;</code>
+          </div>
+          <div class="badge-88x31-grid mt-2">
+            {BADGES_88X31.map((b) => (
+              <img class="badge-88x31" src={b.src} alt={b.alt} width="88" height="31" />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="retro-box">
+        <div class="retro-box-subhead">:: EASTER EGGS &amp; SHORTCUTS</div>
+        <div class="retro-box-body compact small">
+          <ul class="side-list">
+            <li>&raquo; Press the <strong>Konami Code</strong> (<code>↑ ↑ ↓ ↓ ← → ← → B A</code>) or click <code>[&gt;_]</code> to open the sandboxed Wired Terminal.</li>
+            <li>&raquo; Visit the hidden <a href="/wired">/wired</a> node (Layer 07) to read the secret room note and unlock a badge.</li>
+            <li>&raquo; Click <strong>Wired-tan</strong> in the right sidebar 5 times for a secret badge.</li>
+            <li>&raquo; Try switching between all 5 themes and toggling CRT scanlines in the top bar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

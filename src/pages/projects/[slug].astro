@@ -1,0 +1,254 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { getPublishedProjects } from '../../lib/siteData';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.data.slug },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+      allProjects: projects,
+    },
+  }));
+}
+
+const { project, prevProject, nextProject, allProjects } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+
+const related = d.relatedProjects
+  .map((slug) => allProjects.find((p) => p.data.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+
+<BaseLayout
+  title={`${d.title} — Projects — NAM'S WIRED`}
+  description={d.description}
+  activePath="/projects"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
+    { label: d.title },
+  ]}
+>
+  <!-- Thread Header / Project Banner -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: THREAD: {d.title}</span>
+      <StatusBadge status={d.status} />
+    </div>
+    <div class="retro-box-body">
+      <div
+        style="padding: 10px 12px; background: var(--banner-bg); color: var(--banner-text); border: 1px solid var(--border-outer); margin-bottom: 8px;"
+      >
+        <div class="small mono" style="opacity: 0.85;">CATEGORY: {d.category.toUpperCase()}</div>
+        <h2 style="margin: 2px 0 4px; font-size: 18px;">{d.title}</h2>
+        <div class="small">{d.description}</div>
+      </div>
+
+      <!-- Functional Links (Only shown if URL is available) -->
+      {(d.liveUrl || d.githubUrl) && (
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+          {d.liveUrl && (
+            <a class="retro-btn primary" href={d.liveUrl} target="_blank" rel="noopener noreferrer">
+              Visit Live Website &nearr;
+            </a>
+          )}
+          {d.githubUrl && (
+            <a class="retro-btn" href={d.githubUrl} target="_blank" rel="noopener noreferrer">
+              View GitHub Repository &nearr;
+            </a>
+          )}
+        </div>
+      )}
+
+      <!-- Project Information Table -->
+      <table class="forum-table mb-2">
+        <thead>
+          <tr>
+            <th colspan="4">Release &amp; Archive Metadata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th style="width: 120px;">Category</th>
+            <td>{d.category}</td>
+            <th style="width: 120px;">Status</th>
+            <td><StatusBadge status={d.status} /></td>
+          </tr>
+          <tr>
+            <th>Version</th>
+            <td class="mono">{d.version}</td>
+            <th>Platform / Stack</th>
+            <td>{d.platform ? `${d.platform} — ` : ''}{d.stack.join(', ')}</td>
+          </tr>
+          <tr>
+            <th>Created</th>
+            <td class="mono">{d.createdDate}</td>
+            <th>Last Updated</th>
+            <td class="mono">{d.updatedDate}</td>
+          </tr>
+          <tr>
+            <th>GitHub URL</th>
+            <td>
+              {d.githubUrl ? (
+                <a href={d.githubUrl} target="_blank" rel="noopener noreferrer">
+                  {d.githubUrl}
+                </a>
+              ) : (
+                <span class="muted">Not linked / Unknown</span>
+              )}
+            </td>
+            <th>Live Demo</th>
+            <td>
+              {d.liveUrl ? (
+                <a href={d.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {d.liveUrl}
+                </a>
+              ) : (
+                <span class="muted">Not configured</span>
+              )}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Screenshots -->
+      {d.screenshots.length > 0 && (
+        <div class="mb-2">
+          <div class="retro-box-subhead">:: SCREENSHOTS &amp; PREVIEWS</div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; padding-top: 6px;">
+            {d.screenshots.map((shot) => (
+              <figure style="margin: 0; border: 1px solid var(--border-panel); background: var(--bg-panel-alt); padding: 4px;">
+                <img src={shot.src} alt={shot.alt} width="400" height="220" />
+                {shot.caption && <figcaption class="small muted mt-1">{shot.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Long-form Description (Markdown Body) -->
+      <div class="retro-prose mb-2">
+        <Content />
+      </div>
+
+      <!-- Features & Architecture -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;" class="mb-2">
+        <div class="retro-box">
+          <div class="retro-box-subhead">:: FEATURES</div>
+          <div class="retro-box-body compact">
+            {d.features.length > 0 ? (
+              <ul class="side-list">
+                {d.features.map((f) => <li>&raquo; {f}</li>)}
+              </ul>
+            ) : (
+              <span class="small muted">No features documented yet.</span>
+            )}
+          </div>
+        </div>
+        <div class="retro-box">
+          <div class="retro-box-subhead">:: TECHNICAL ARCHITECTURE</div>
+          <div class="retro-box-body compact">
+            <p class="small" style="margin: 0;">{d.architecture}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline & Changelog -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;" class="mb-2">
+        <div class="retro-box">
+          <div class="retro-box-subhead">:: DEVELOPMENT TIMELINE</div>
+          <div class="retro-box-body compact">
+            {d.timeline.length > 0 ? (
+              <ul class="side-list">
+                {d.timeline.map((t) => (
+                  <li>
+                    <span class="mono muted">[{t.date}]</span> {t.note}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span class="small muted">No timeline events recorded.</span>
+            )}
+          </div>
+        </div>
+        <div class="retro-box">
+          <div class="retro-box-subhead">:: VERSION HISTORY</div>
+          <div class="retro-box-body compact">
+            {d.changelog.length > 0 ? (
+              <ul class="side-list">
+                {d.changelog.map((c) => (
+                  <li>
+                    <strong>{c.version}</strong> <span class="mono muted">({c.date})</span>: {c.changes.join('; ')}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span class="small muted">No verified releases logged yet.</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Known Bugs & Dev Notes -->
+      <div class="retro-box mb-2">
+        <div class="retro-box-subhead">:: KNOWN BUGS &amp; DEVELOPMENT NOTES</div>
+        <div class="retro-box-body compact">
+          {d.knownIssues.length > 0 && (
+            <ul class="side-list mb-1">
+              {d.knownIssues.map((bug) => <li>&#9888; {bug}</li>)}
+            </ul>
+          )}
+          <div class="small muted">
+            <strong>Notes:</strong> {d.devNotes}
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Projects -->
+      {related.length > 0 && (
+        <div class="retro-box mb-2">
+          <div class="retro-box-subhead">:: RELATED PROJECTS</div>
+          <div class="retro-box-body compact">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              {related.map((rp) => (
+                <a class="retro-btn" href={`/projects/${rp.data.slug}`}>
+                  {rp.data.title} ({rp.data.category})
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- Previous & Next Project Navigation -->
+      <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+        <div>
+          {prevProject ? (
+            <a class="retro-btn" href={`/projects/${prevProject.data.slug}`}>
+              &laquo; Prev: {prevProject.data.title}
+            </a>
+          ) : (
+            <span class="small muted">&laquo; Start of Archive</span>
+          )}
+        </div>
+        <a class="retro-btn" href="/projects">Back to Project Index</a>
+        <div>
+          {nextProject ? (
+            <a class="retro-btn" href={`/projects/${nextProject.data.slug}`}>
+              Next: {nextProject.data.title} &raquo;
+            </a>
+          ) : (
+            <span class="small muted">End of Archive &raquo;</span>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

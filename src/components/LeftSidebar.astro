@@ -1,0 +1,160 @@
+---
+import { BADGES_88X31, NAV_ITEMS, getProjectStats, profile } from '../lib/siteData';
+
+const stats = await getProjectStats();
+const { owner } = profile;
+---
+
+<aside class="sidebar-left" aria-label="Profile and Site Navigation">
+  <!-- Personal Profile Box -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: PROFILE :: {owner.username}</span>
+      <span class="small">[UID: 0001]</span>
+    </div>
+    <div class="retro-box-body compact">
+      <div class="center">
+        <div class="avatar-frame">
+          <img
+            id="namu-avatar-img"
+            src={owner.avatars[0].src}
+            alt={`${owner.username} pixel avatar`}
+            width="88"
+            height="88"
+          />
+        </div>
+        <div>
+          <strong>{owner.username}</strong>
+          <div class="small muted">
+            <span class="status-dot" aria-hidden="true"></span>
+            {owner.status}
+          </div>
+        </div>
+        <div class="mt-1">
+          <label for="avatar-select" class="small muted">Avatar:</label>
+          <select id="avatar-select" class="retro-select" aria-label="Select Namu avatar">
+            {
+              owner.avatars.map((av) => (
+                <option value={av.id} data-src={av.src}>
+                  {av.label}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+      </div>
+
+      <p class="small mt-2 mb-1">{owner.bio}</p>
+
+      <div class="kv-row">
+        <span class="kv-key">Playing:</span>
+        <span>{owner.currentlyPlaying}</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">Reading:</span>
+        <span>{owner.currentlyReading}</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">GitHub:</span>
+        {
+          owner.githubUrl ? (
+            <a href={owner.githubUrl} target="_blank" rel="noopener noreferrer">
+              Profile
+            </a>
+          ) : (
+            <span class="muted">Not configured</span>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests & Contact -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: INTERESTS &amp; LINKS</span>
+    </div>
+    <div class="retro-box-body compact">
+      <div class="small mb-1"><strong>Interests:</strong></div>
+      <ul class="side-list mb-2">
+        {owner.interests.map((item) => <li>&raquo; {item}</li>)}
+      </ul>
+      <div class="small mb-1"><strong>Contact:</strong></div>
+      <ul class="side-list">
+        {
+          owner.contacts.map((c) => (
+            <li>
+              &bull; {c.label}:{' '}
+              {c.url ? (
+                <a href={c.url}>{c.note}</a>
+              ) : (
+                <span class="muted">{c.note}</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Compact Website Navigation -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: DIRECTORY</span>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href}>[{item.label}]</a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/search">[Search Archive]</a>
+        </li>
+        <li>
+          <a href="/rss.xml">[RSS Feed]</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Project Categories -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: CATEGORIES ({stats.total})</span>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          stats.categories.map(([cat, count]) => (
+            <li class="kv-row">
+              <a href={`/projects?category=${encodeURIComponent(cat)}`}>{cat}</a>
+              <span class="muted mono">({count})</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 88x31 Badges -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: 88x31 BADGES</span>
+    </div>
+    <div class="retro-box-body compact">
+      <div class="badge-88x31-grid">
+        {
+          BADGES_88X31.map((b) => (
+            <a href={b.href} title={b.alt}>
+              <img class="badge-88x31" src={b.src} alt={b.alt} width="88" height="31" loading="lazy" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</aside>

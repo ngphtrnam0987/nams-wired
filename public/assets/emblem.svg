@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#09131f"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#5d8ec7" stroke-width="2"/>
+  <!-- Subtle signal grid -->
+  <path d="M2 16 H62 M2 32 H62 M2 48 H62 M16 2 V62 M32 2 V62 M48 2 V62" stroke="#162d47" stroke-width="1"/>
+  <!-- Retro CRT monitor -->
+  <rect x="12" y="12" width="40" height="30" fill="#1d3552" stroke="#8cb8eb" stroke-width="2"/>
+  <rect x="16" y="16" width="32" height="22" fill="#071a12"/>
+  <!-- Signal wave & pixel anime eyes -->
+  <rect x="21" y="22" width="5" height="6" fill="#7dffb3"/>
+  <rect x="38" y="22" width="5" height="6" fill="#7dffb3"/>
+  <rect x="22" y="23" width="2" height="2" fill="#ffffff"/>
+  <rect x="39" y="23" width="2" height="2" fill="#ffffff"/>
+  <rect x="28" y="31" width="8" height="2" fill="#52e391"/>
+  <!-- Antenna / Wired cables -->
+  <rect x="24" y="42" width="16" height="4" fill="#6f93bd"/>
+  <rect x="18" y="46" width="28" height="4" fill="#4f7199"/>
+  <rect x="46" y="37" width="3" height="3" fill="#4ade80"/>
+  <rect x="6" y="8" width="4" height="4" fill="#ff6b9d"/>
+  <rect x="54" y="52" width="4" height="4" fill="#60a5fa"/>
+</svg>

@@ -1,0 +1,12 @@
+---
+import { statusSlug } from '../lib/siteData';
+
+interface Props {
+  status: string;
+}
+
+const { status } = Astro.props;
+const cls = `status-badge status-${statusSlug(status)}`;
+---
+
+<span class={cls}>{status}</span>

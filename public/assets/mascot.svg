@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="transparent"/>
+  <!-- Cute original CRT-cat / Wired pixel mascot -->
+  <!-- Cat ears on CRT -->
+  <rect x="14" y="10" width="8" height="8" fill="#4f6d94"/>
+  <rect x="42" y="10" width="8" height="8" fill="#4f6d94"/>
+  <rect x="16" y="12" width="4" height="4" fill="#f9a8d4"/>
+  <rect x="44" y="12" width="4" height="4" fill="#f9a8d4"/>
+  <!-- CRT head -->
+  <rect x="12" y="16" width="40" height="30" fill="#5e81ac" stroke="#1e293b" stroke-width="2"/>
+  <rect x="16" y="20" width="32" height="22" fill="#0d1f18"/>
+  <!-- Cute pixel face inside screen -->
+  <rect x="21" y="26" width="4" height="5" fill="#7dffb4"/>
+  <rect x="39" y="26" width="4" height="5" fill="#7dffb4"/>
+  <rect x="22" y="27" width="2" height="2" fill="#ffffff"/>
+  <rect x="40" y="27" width="2" height="2" fill="#ffffff"/>
+  <rect x="29" y="34" width="2" height="2" fill="#7dffb4"/>
+  <rect x="33" y="34" width="2" height="2" fill="#7dffb4"/>
+  <rect x="31" y="36" width="2" height="2" fill="#7dffb4"/>
+  <rect x="19" y="32" width="3" height="2" fill="#fb7185"/>
+  <rect x="42" y="32" width="3" height="2" fill="#fb7185"/>
+  <!-- Body & paws -->
+  <rect x="20" y="46" width="24" height="10" fill="#4f6d94" stroke="#1e293b" stroke-width="2"/>
+  <rect x="24" y="56" width="6" height="4" fill="#e2e8f0"/>
+  <rect x="34" y="56" width="6" height="4" fill="#e2e8f0"/>
+</svg>
