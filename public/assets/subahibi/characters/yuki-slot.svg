@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 480" width="320" height="480">
+  <defs>
+    <linearGradient id="yHair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d2b48"/>
+      <stop offset="100%" stop-color="#344a75"/>
+    </linearGradient>
+    <linearGradient id="ySkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0e6"/>
+      <stop offset="100%" stop-color="#fbdcc8"/>
+    </linearGradient>
+    <linearGradient id="yUniform" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3efff"/>
+    </linearGradient>
+  </defs>
+  <!-- Flowing back hair -->
+  <path d="M90 108 C62 195 50 315 68 425 L252 425 C270 315 258 195 230 108 C215 62 105 62 90 108 Z" fill="url(#yHair)"/>
+  <!-- Delicate hair shine -->
+  <path d="M108 92 Q160 76 212 92" fill="none" stroke="#6483bd" stroke-width="3" opacity="0.45"/>
+  <!-- Neck & Collar -->
+  <path d="M145 190 L145 224 L175 224 L175 190 Z" fill="url(#ySkin)"/>
+  <path d="M145 198 Q160 207 175 198 L175 190 L145 190 Z" fill="#e9bea8" opacity="0.5"/>
+  <!-- Shoulders & Sailor Blouse -->
+  <path d="M84 252 C98 222 128 214 160 214 C192 214 222 222 236 252 L254 478 L66 478 Z" fill="url(#yUniform)" stroke="#5b84b8" stroke-width="1.8"/>
+  <!-- Sailor Collar -->
+  <path d="M110 218 L160 282 L210 218 L234 250 L160 302 L86 250 Z" fill="#23416e"/>
+  <path d="M102 234 L160 288 L218 234" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M96 242 L160 295 L224 242" fill="none" stroke="#93c5fd" stroke-width="1.2"/>
+  <!-- Sky Blue Ribbon -->
+  <path d="M160 278 L138 298 L152 308 L160 292 L168 308 L182 298 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1"/>
+  <path d="M153 291 L141 346 L157 343 Z M167 291 L179 346 L163 343 Z" fill="#2563eb"/>
+  <!-- Face -->
+  <path d="M112 108 C112 72 208 72 208 108 L205 152 C202 182 178 198 160 198 C142 198 118 182 115 152 Z" fill="url(#ySkin)"/>
+  <!-- Soft cheek blush -->
+  <ellipse cx="129" cy="158" rx="9" ry="4" fill="#fca5a5" opacity="0.45"/>
+  <ellipse cx="191" cy="158" rx="9" ry="4" fill="#fca5a5" opacity="0.45"/>
+  <!-- Expressive Anime Eyes -->
+  <path d="M124 134 Q138 126 150 135" fill="none" stroke="#18253d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M170 135 Q182 126 196 134" fill="none" stroke="#18253d" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="138" cy="143" rx="8.5" ry="9.5" fill="#1e3a5f"/>
+  <ellipse cx="182" cy="143" rx="8.5" ry="9.5" fill="#1e3a5f"/>
+  <circle cx="138" cy="145" r="5.5" fill="#4f8ef7"/>
+  <circle cx="182" cy="145" r="5.5" fill="#4f8ef7"/>
+  <circle cx="138" cy="144" r="2.6" fill="#0f172a"/>
+  <circle cx="182" cy="144" r="2.6" fill="#0f172a"/>
+  <circle cx="134" cy="138" r="2.6" fill="#ffffff"/>
+  <circle cx="178" cy="138" r="2.6" fill="#ffffff"/>
+  <circle cx="141" cy="148" r="1.2" fill="#dbeafe"/>
+  <circle cx="185" cy="148" r="1.2" fill="#dbeafe"/>
+  <!-- Gentle smile -->
+  <path d="M154 175 Q160 180 166 175" fill="none" stroke="#c07a6e" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Soft Bangs & Side Locks -->
+  <path d="M106 112 C108 60 212 60 214 112 C198 96 186 124 176 132 C169 104 162 104 160 128 C158 104 151 104 144 132 C134 124 122 96 106 112 Z" fill="url(#yHair)"/>
+  <path d="M102 108 C92 162 92 228 106 274 C114 235 116 172 118 122 Z" fill="url(#yHair)"/>
+  <path d="M218 108 C228 162 228 228 214 274 C206 235 204 172 202 122 Z" fill="url(#yHair)"/>
+  <!-- Sky Hairband -->
+  <path d="M110 88 Q160 62 210 88" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,46 +1,42 @@
-# Testing Report — NAM'S WIRED
+# Testing Report — NAM'S WIRED (Subahibi Complete Visual Overhaul)
 
 **Date:** 2026-12-02  
-**Build Version:** `v1.0.0-wired`
+**Build Version:** `v1.0.0-wired` (Wonderful Everyday Edition)  
+**Production URL:** https://nams-wired.pages.dev/
 
 ---
 
-## 1. Automated Checks Run
+## 1. Automated Asset & Code Validation
 
 | Check | Command | Result | Details |
 | :--- | :--- | :--- | :--- |
-| Secret & Credential Scan | `npm run check:secrets` | **PASS** | 0 exposed secrets or forbidden `.env`/key files detected across `src/`, `functions/`, `scripts/`, `public/`, `db/`. |
-| TypeScript & Astro Check | `npm run check` | **PASS** | `astro check && tsc --noEmit` completed with **0 errors, 0 warnings, 0 hints** across 31 files. |
-| Production Build + Pagefind | `npm run build` | **PASS** | `astro build` built **33 static HTML pages** + `rss.xml` + `sitemap-index.xml` in `1.91s`; Pagefind indexed **33 pages** (`1150` words) in `0.321s`. |
-| Broken Internal Links | `npm run check:links` | **PASS** | Checked all 33 built HTML files in `dist/`: **0 broken internal links**. |
+| Asset Acquisition | `npm run download-assets` | **PASS** | Acquired 12 Wikimedia Commons scenery photos (`CC0`, `Public domain`, `CC BY 2.0/3.0/4.0`, `CC BY-SA 2.0/4.0`) with SHA-256 deduplication and contact sheet (`asset-staging/contact-sheets/scenery-contact-sheet.png`). |
+| Asset Optimization | `npm run optimize-assets` | **PASS** | Converted 12 scenes to optimized WebP backgrounds/thumbnails/banners + 3 multi-frame GIF89a animated pixel decorations (`new-blink.gif`, `sparkle.gif`, `cloud-drift.gif`). |
+| Asset Licensing Gate | `npm run validate-assets` | **PASS** | Verified 31 licensed WebP production files in `public/assets/subahibi/`; confirmed `asset-staging/` is excluded from Git and `dist/`. |
+| Secret & Credential Scan | `npm run check:secrets` | **PASS** | 0 exposed secrets or forbidden `.env`/key files detected. |
+| TypeScript & Astro Check | `npm run check` | **PASS** | `astro check && tsc --noEmit` completed with **0 errors, 0 warnings, 0 hints** across 37 files. |
+| Production Build + Pagefind | `npm run build` | **PASS** | Built **34 static HTML pages** + `rss.xml` + `sitemap-index.xml`; Pagefind indexed **34 pages** (`1264` words). |
+| Broken Internal Links | `npm run check:links` | **PASS** | Verified **0 broken internal links** across all 34 built HTML files. |
 
 ---
 
-## 2. Headless Browser Verification (`scripts/verify-ui.mjs`)
+## 2. Headless Browser & Multi-Viewport Verification (`scripts/verify-ui.mjs`)
 
-Verified against the built `dist/` bundle served over HTTP using `playwright-core` (Chromium/Chrome):
-
-- **Homepage (`/`)**: Loaded `"NAM'S WIRED — Personal Internet Archive"`, verified accessibility landmarks (`main#main-content`, `nav.main-nav`, `h1`).
-- **All 5 Retro Themes**: Switched via `#theme-select` (`vns-classic`, `wired-terminal`, `windows-xp`, `wonderful-everyday`, `sakura`) and verified `<html data-theme="...">` updates cleanly.
-- **Projects Archive (`/projects`)**: Verified 10 project records rendered in default Forum List mode and toggled cleanly to Retro Thumbnail Gallery mode.
-- **Project Detail Pages (`/projects/televault`, `/projects/tam-an-pet`)**: Verified thread-style metadata tables and verified live link (`https://tamanpet.vn`) on Tâm An Pet.
-- **All Secondary Routes**: Verified HTTP 200 on `/lab`, `/diary`, `/diary/ghi-chu-kien-truc-viet-nam`, `/2d`, `/archive`, `/about`, and `/wired`.
-- **Guestbook Fallback (`/guestbook`)**: Verified submit button is safely disabled (`disabled = true`) and D1/Turnstile setup instructions are displayed when no Cloudflare D1 backend is active.
-- **Search (`/search?q=Televault`)**: Verified search returns `Televault` using Pagefind / static fallback index.
-- **Easter Eggs**: Triggered Konami code (`↑ ↑ ↓ ↓ ← → ← → B A`), verified sandboxed Wired Terminal opened and responded to `whoami`.
-- **Mobile Responsiveness (`390x844`)**: Verified zero horizontal overflow (`scrollWidth <= innerWidth + 2`) on mobile homepage and projects page.
-- **Console & Page Errors**: 0 unexpected console or uncaught page errors (ignoring expected `404` on `/api/stats` and `/api/guestbook` when running pure static preview without Cloudflare Pages Functions).
-
----
-
-## 3. Generated Screenshots (`docs/screenshots/`)
-
-- `desktop-home-vns.png` (1280x860, VNS Classic)
-- `desktop-home-wired.png` (1280x860, Wired Terminal)
-- `desktop-home-wonderful.png` (1280x860, Wonderful Everyday)
-- `desktop-projects.png` (1280x860, Forum List)
-- `desktop-project-detail.png` (1280x860, `/projects/televault`)
-- `desktop-lab.png` (1280x860, `/lab`)
-- `desktop-2d.png` (1280x860, `/2d`)
-- `mobile-home.png` (390x844)
-- `mobile-projects.png` (390x844)
+- **Viewports Tested (`0` horizontal overflow, `0` broken images, `0` character overlap):**
+  - `1920x1080` (`desktop-1920x1080.png`)
+  - `1366x768` (`desktop-1366x768.png`)
+  - `1024x768` (`desktop-1024x768.png`)
+  - `390x844` (`mobile-390x844.png`)
+- **4 Dynamic Atmospheres Tested:**
+  - `wonderful-everyday` (`素晴らしき日々`)
+  - `down-the-rabbit-hole` (`月と兎の物語`)
+  - `looking-glass-insects` (`鏡の中の虫`)
+  - `its-my-own-invention` (`僕自身の発明`)
+- **Visual Novel Mode & Hidden Sanctuary:**
+  - Verified VN Mode typewriter dialogue, `Next`, `Auto`, `Skip`, `Backlog`, `Close`, and ambient audio toggle (`vn-mode.png`).
+  - Verified `/wonderful-everyday` sky scenery switcher and character slot switcher (`wonderful-everyday-sanctuary.png`).
+- **Existing Features Preserved:**
+  - Verified `/projects` (10 records + forum/gallery toggle), `/projects/televault`, `/projects/tam-an-pet` (`https://tamanpet.vn`), `/lab`, `/diary`, `/2d`, `/archive`, `/about`, `/wired`, `/guestbook` (graceful disabled fallback when Turnstile keys are unset), `/search?q=Televault`, and Konami code sandboxed terminal.
+- **Visual Refinement Passes:**
+  - **Pass 1:** Fixed `loading="lazy"` badge timing on `390x844` mobile; upgraded character SVG silhouettes, portraits, and dynamic sidebar character Japanese names (`#sidebar-char-jp`).
+  - **Pass 2:** Fixed GIF89a LZW bit-width expansion in `scripts/optimize-assets.mjs` so `new-blink.gif`, `sparkle.gif`, and `cloud-drift.gif` render cleanly without stacked or garbled frames.

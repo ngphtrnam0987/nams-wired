@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 480" width="320" height="480">
+  <path d="M96 108 C80 158 84 224 104 252 L216 252 C236 224 240 158 224 108 Z" fill="#7c4a32"/>
+  <rect x="145" y="186" width="30" height="34" rx="8" fill="#fde9dc"/>
+  <path d="M94 244 C110 216 134 212 160 212 C186 212 210 216 226 244 L244 475 L76 475 Z" fill="#fffdf7" stroke="#c99846" stroke-width="2"/>
+  <path d="M114 220 L160 278 L206 220 L222 246 L160 295 L98 246 Z" fill="#2c4a75"/>
+  <polygon points="160,276 140,298 160,290 180,298" fill="#f59e0b"/>
+  <path d="M116 108 C116 74 204 74 204 108 L202 154 C200 182 178 196 160 196 C142 196 120 182 118 154 Z" fill="#fde9dc"/>
+  <ellipse cx="138" cy="142" rx="8.5" ry="9.5" fill="#5c3317"/>
+  <ellipse cx="182" cy="142" rx="8.5" ry="9.5" fill="#5c3317"/>
+  <circle cx="138" cy="144" r="4.5" fill="#d97706"/>
+  <circle cx="182" cy="144" r="4.5" fill="#d97706"/>
+  <circle cx="135" cy="138" r="2.4" fill="#ffffff"/>
+  <circle cx="179" cy="138" r="2.4" fill="#ffffff"/>
+  <path d="M153 173 Q160 179 167 173" fill="none" stroke="#c07a6e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M104 114 C108 64 212 64 216 114 C196 102 178 122 160 120 C142 122 124 102 104 114 Z" fill="#7c4a32"/>
+</svg>

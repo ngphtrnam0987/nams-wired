@@ -1,251 +1,209 @@
 /* ==========================================================================
-   NAM'S WIRED — 5 Selectable Retro Themes
-   All themes retain the exact same 3-column fixed-width retro structure.
+   NAM'S WIRED — Wonderful Everyday (素晴らしき日々) 4 Dynamic Atmospheres
+   Each atmosphere changes BOTH the CSS palette AND its scenic WebP assets.
    ========================================================================== */
 
 :root,
-html[data-theme="vns-classic"] {
-  --theme-name: "VNS Classic";
-  --bg-outer: #cfd9e6;
-  --bg-pattern: radial-gradient(#b4c4d8 1px, transparent 1px);
-  --bg-pattern-size: 8px 8px;
-  --bg-shell: #eef2f7;
-  --bg-panel: #ffffff;
-  --bg-panel-alt: #f5f8fc;
-  --bg-row-hover: #e8f0fa;
+html[data-atmosphere="wonderful-everyday"] {
+  --atmo-name: "Wonderful Everyday";
+  --scenic-bg: url("/assets/subahibi/backgrounds/sky-morning-forest.webp");
+  --banner-scenic: url("/assets/subahibi/banners/tokyo-sky-terrace-banner.webp");
+  --footer-scenic: url("/assets/subahibi/banners/sunflowers-summer-sky-banner.webp");
+
+  --bg-outer: #cbe7ff;
+  --bg-scrim: rgba(235, 247, 255, 0.34);
+  --bg-shell: #f2f8fe;
+  --bg-panel: #fffff8;
+  --bg-panel-alt: #f5f9ff;
+  --bg-row-hover: #e6f2ff;
   --bg-input: #ffffff;
-  --bg-code: #f0f4f8;
+  --bg-code: #eff5fc;
 
-  --border-outer: #7f97b5;
-  --border-panel: #a6bad3;
-  --border-inner: #d2deec;
+  --border-outer: #5b93cc;
+  --border-panel: #8cb9e8;
+  --border-inner: #cfe3f7;
 
-  --bar-grad: linear-gradient(180deg, #5d85b8 0%, #3a5f8f 55%, #2f4f7a 100%);
+  --bar-grad: linear-gradient(180deg, #68aee8 0%, #4488cc 100%);
   --bar-text: #ffffff;
-  --bar-sub-grad: linear-gradient(180deg, #eef3fa 0%, #d9e3f0 100%);
-  --bar-sub-text: #1c3659;
+  --bar-sub-grad: linear-gradient(180deg, #ffffff 0%, #e5f1fd 100%);
+  --bar-sub-text: #1c4775;
 
-  --nav-grad: linear-gradient(180deg, #f8fafd 0%, #dde6f2 100%);
-  --nav-border: #8fa6c4;
-  --nav-text: #1c3a63;
-  --nav-hover-bg: #3a5f8f;
+  --nav-grad: linear-gradient(180deg, #fffffa 0%, #dfeeff 100%);
+  --nav-border: #78aee3;
+  --nav-text: #154375;
+  --nav-hover-bg: #3b82c4;
   --nav-hover-text: #ffffff;
-  --nav-active-bg: #2b4970;
+  --nav-active-bg: #2663a3;
   --nav-active-text: #ffffff;
 
-  --text-main: #1b2430;
-  --text-muted: #526175;
-  --text-link: #144d8f;
-  --text-link-hover: #b32424;
-  --text-link-visited: #523a7a;
+  --text-main: #1f2b3a;
+  --text-muted: #556a82;
+  --text-link: #0b4fa8;
+  --text-link-hover: #b86e00;
+  --text-link-visited: #4a4585;
 
-  --accent-primary: #3a5f8f;
-  --accent-secondary: #2e7d4f;
-  --accent-warn: #b45309;
-  --accent-danger: #b91c1c;
-
-  --banner-bg: linear-gradient(135deg, #1b3152 0%, #2d5385 55%, #4674ad 100%);
-  --banner-text: #ffffff;
-  --banner-sub: #cfe2ff;
-
-  --shadow-box: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
-  --font-ui: Tahoma, Verdana, Arial, sans-serif;
-  --font-mono: Consolas, "Courier New", monospace;
-}
-
-html[data-theme="wired-terminal"] {
-  --theme-name: "Wired Terminal";
-  --bg-outer: #050806;
-  --bg-pattern: linear-gradient(rgba(40, 120, 70, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(40, 120, 70, 0.08) 1px, transparent 1px);
-  --bg-pattern-size: 16px 16px;
-  --bg-shell: #080d0a;
-  --bg-panel: #0c1410;
-  --bg-panel-alt: #101b15;
-  --bg-row-hover: #15261d;
-  --bg-input: #060a08;
-  --bg-code: #050907;
-
-  --border-outer: #2b6e44;
-  --border-panel: #245938;
-  --border-inner: #183b25;
-
-  --bar-grad: linear-gradient(180deg, #173b26 0%, #0d2416 100%);
-  --bar-text: #8bffb4;
-  --bar-sub-grad: linear-gradient(180deg, #11291b 0%, #0b1c12 100%);
-  --bar-sub-text: #74e09a;
-
-  --nav-grad: linear-gradient(180deg, #102418 0%, #0a170f 100%);
-  --nav-border: #28663f;
-  --nav-text: #88f7af;
-  --nav-hover-bg: #23613b;
-  --nav-hover-text: #e6fff0;
-  --nav-active-bg: #328753;
-  --nav-active-text: #041008;
-
-  --text-main: #c4f5d3;
-  --text-muted: #70ab84;
-  --text-link: #5ef295;
-  --text-link-hover: #ff6b9d;
-  --text-link-visited: #49b875;
-
-  --accent-primary: #3ecf74;
-  --accent-secondary: #ff5c8d;
-  --accent-warn: #f5b942;
-  --accent-danger: #ff5566;
-
-  --banner-bg: linear-gradient(135deg, #040806 0%, #0b1f14 60%, #153824 100%);
-  --banner-text: #9cffbf;
-  --banner-sub: #66c989;
-
-  --shadow-box: 0 0 0 1px rgba(62, 207, 116, 0.08);
-  --font-ui: Consolas, "Courier New", Tahoma, monospace;
-  --font-mono: Consolas, "Courier New", monospace;
-}
-
-html[data-theme="windows-xp"] {
-  --theme-name: "Windows XP";
-  --bg-outer: #3a6ea5;
-  --bg-pattern: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  --bg-pattern-size: 12px 12px;
-  --bg-shell: #ece9d8;
-  --bg-panel: #ffffff;
-  --bg-panel-alt: #f5f4ec;
-  --bg-row-hover: #e6effc;
-  --bg-input: #ffffff;
-  --bg-code: #f4f3ee;
-
-  --border-outer: #0046b8;
-  --border-panel: #7f9db9;
-  --border-inner: #d4d0c8;
-
-  --bar-grad: linear-gradient(180deg, #3c95ff 0%, #0058e6 40%, #0046c7 88%, #0038a8 100%);
-  --bar-text: #ffffff;
-  --bar-sub-grad: linear-gradient(180deg, #ffffff 0%, #e4e1d1 100%);
-  --bar-sub-text: #112244;
-
-  --nav-grad: linear-gradient(180deg, #faf9f5 0%, #dcd8c6 100%);
-  --nav-border: #8e8a77;
-  --nav-text: #001f5c;
-  --nav-hover-bg: #316ac5;
-  --nav-hover-text: #ffffff;
-  --nav-active-bg: #3c9a3f;
-  --nav-active-text: #ffffff;
-
-  --text-main: #111111;
-  --text-muted: #525048;
-  --text-link: #003399;
-  --text-link-hover: #c94600;
-  --text-link-visited: #551a8b;
-
-  --accent-primary: #0058e6;
-  --accent-secondary: #3c9a3f;
-  --accent-warn: #cc6600;
-  --accent-danger: #cc0000;
-
-  --banner-bg: linear-gradient(135deg, #003c9d 0%, #1c73e8 55%, #3aa655 100%);
-  --banner-text: #ffffff;
-  --banner-sub: #e6f2ff;
-
-  --shadow-box: 1px 1px 0 #ffffff inset, -1px -1px 0 #aca899 inset;
-  --font-ui: Tahoma, Verdana, Arial, sans-serif;
-  --font-mono: Consolas, "Courier New", monospace;
-}
-
-html[data-theme="wonderful-everyday"] {
-  --theme-name: "Wonderful Everyday";
-  --bg-outer: #bfe2ff;
-  --bg-pattern: linear-gradient(180deg, #8ccbff 0%, #cbe8ff 45%, #eaf6ff 100%);
-  --bg-pattern-size: 100% 100%;
-  --bg-shell: #f5faff;
-  --bg-panel: #ffffff;
-  --bg-panel-alt: #f0f8ff;
-  --bg-row-hover: #e3f2ff;
-  --bg-input: #ffffff;
-  --bg-code: #eef6fc;
-
-  --border-outer: #5da6de;
-  --border-panel: #8ac2ed;
-  --border-inner: #cde7fa;
-
-  --bar-grad: linear-gradient(180deg, #63b4f0 0%, #2f88cf 100%);
-  --bar-text: #ffffff;
-  --bar-sub-grad: linear-gradient(180deg, #ffffff 0%, #dff0ff 100%);
-  --bar-sub-text: #1b4b75;
-
-  --nav-grad: linear-gradient(180deg, #ffffff 0%, #d8eeff 100%);
-  --nav-border: #78b7e8;
-  --nav-text: #144978;
-  --nav-hover-bg: #2f88cf;
-  --nav-hover-text: #ffffff;
-  --nav-active-bg: #e09c00;
-  --nav-active-text: #ffffff;
-
-  --text-main: #1b2c3d;
-  --text-muted: #4b6885;
-  --text-link: #1262a8;
-  --text-link-hover: #c97b00;
-  --text-link-visited: #524b94;
-
-  --accent-primary: #2f88cf;
-  --accent-secondary: #2e8b6a;
+  --accent-primary: #3b82c4;
+  --accent-secondary: #2e856e;
   --accent-warn: #c47d00;
-  --accent-danger: #c4364a;
+  --accent-danger: #be2e42;
 
-  --banner-bg: linear-gradient(135deg, #2173b8 0%, #49a6e8 60%, #9cd7ff 100%);
+  --vn-box-bg: rgba(255, 255, 248, 0.94);
+  --vn-box-border: #5b93cc;
+  --banner-scrim: linear-gradient(90deg, rgba(16, 44, 82, 0.82) 0%, rgba(28, 69, 120, 0.52) 55%, rgba(28, 69, 120, 0.22) 100%);
   --banner-text: #ffffff;
-  --banner-sub: #fffbe6;
+  --banner-sub: #fffbe0;
 
-  --shadow-box: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
-  --font-ui: Verdana, Tahoma, Arial, sans-serif;
+  --font-ui: Verdana, Tahoma, "MS PGothic", Arial, sans-serif;
+  --font-serif-jp: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", Georgia, serif;
   --font-mono: Consolas, "Courier New", monospace;
 }
 
-html[data-theme="sakura"] {
-  --theme-name: "Sakura";
-  --bg-outer: #f8dfe8;
-  --bg-pattern: radial-gradient(#e7b7c8 1px, transparent 1px);
-  --bg-pattern-size: 10px 10px;
-  --bg-shell: #fff7fa;
+html[data-atmosphere="down-the-rabbit-hole"] {
+  --atmo-name: "Down the Rabbit-Hole";
+  --scenic-bg: url("/assets/subahibi/backgrounds/sky-summer-clouds-2.webp");
+  --banner-scenic: url("/assets/subahibi/banners/tokyo-rooftop-blue-sky-banner.webp");
+  --footer-scenic: url("/assets/subahibi/banners/sky-cumulus-daylight-banner.webp");
+
+  --bg-outer: #8ec5fc;
+  --bg-scrim: rgba(205, 232, 255, 0.25);
+  --bg-shell: #ebf4ff;
   --bg-panel: #ffffff;
-  --bg-panel-alt: #fff0f5;
-  --bg-row-hover: #ffe5ee;
+  --bg-panel-alt: #f0f7ff;
+  --bg-row-hover: #dceeff;
   --bg-input: #ffffff;
-  --bg-code: #fdf2f6;
+  --bg-code: #edf5ff;
 
-  --border-outer: #cc7a97;
-  --border-panel: #dfa0b6;
-  --border-inner: #f2cfd9;
+  --border-outer: #3673b8;
+  --border-panel: #6aa2db;
+  --border-inner: #c3dcf7;
 
-  --bar-grad: linear-gradient(180deg, #eb8ead 0%, #c95f83 100%);
+  --bar-grad: linear-gradient(180deg, #4b94de 0%, #2a6db8 100%);
   --bar-text: #ffffff;
-  --bar-sub-grad: linear-gradient(180deg, #fff8fa 0%, #f9dde6 100%);
-  --bar-sub-text: #6e263f;
+  --bar-sub-grad: linear-gradient(180deg, #ffffff 0%, #d8ebff 100%);
+  --bar-sub-text: #103b6e;
 
-  --nav-grad: linear-gradient(180deg, #fffafc 0%, #f5d8e2 100%);
-  --nav-border: #d692aa;
-  --nav-text: #6b243c;
-  --nav-hover-bg: #c95f83;
+  --nav-grad: linear-gradient(180deg, #ffffff 0%, #cfe5ff 100%);
+  --nav-border: #5290d4;
+  --nav-text: #0f3d73;
+  --nav-hover-bg: #2a6db8;
   --nav-hover-text: #ffffff;
-  --nav-active-bg: #a84266;
+  --nav-active-bg: #1a508f;
   --nav-active-text: #ffffff;
 
-  --text-main: #331f27;
-  --text-muted: #75505e;
-  --text-link: #a62b56;
-  --text-link-hover: #6d3aa8;
-  --text-link-visited: #7a467a;
+  --text-main: #152233;
+  --text-muted: #455e7a;
+  --text-link: #0047a3;
+  --text-link-hover: #c73232;
+  --text-link-visited: #4d3380;
 
-  --accent-primary: #c95f83;
-  --accent-secondary: #3b8768;
-  --accent-warn: #b86214;
-  --accent-danger: #be1e3c;
+  --accent-primary: #2a6db8;
+  --accent-secondary: #1e7f5c;
+  --accent-warn: #b86d00;
+  --accent-danger: #c42b3b;
 
-  --banner-bg: linear-gradient(135deg, #873251 0%, #c95f83 58%, #f0a8c0 100%);
+  --vn-box-bg: rgba(255, 255, 255, 0.95);
+  --vn-box-border: #3673b8;
+  --banner-scrim: linear-gradient(90deg, rgba(12, 38, 77, 0.84) 0%, rgba(22, 61, 117, 0.56) 55%, rgba(22, 61, 117, 0.18) 100%);
   --banner-text: #ffffff;
-  --banner-sub: #fff0f5;
+  --banner-sub: #e6f3ff;
+}
 
-  --shadow-box: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
-  --font-ui: Tahoma, Verdana, Arial, sans-serif;
-  --font-mono: Consolas, "Courier New", monospace;
+html[data-atmosphere="looking-glass-insects"] {
+  --atmo-name: "Looking-glass Insects";
+  --scenic-bg: url("/assets/subahibi/backgrounds/sunset-clouds-japan-2.webp");
+  --banner-scenic: url("/assets/subahibi/banners/sunset-clouds-japan-1-banner.webp");
+  --footer-scenic: url("/assets/subahibi/banners/sunset-clouds-japan-1-banner.webp");
+
+  --bg-outer: #6c436b;
+  --bg-scrim: rgba(74, 38, 66, 0.34);
+  --bg-shell: #fbf4ef;
+  --bg-panel: #fffcf8;
+  --bg-panel-alt: #f9efe8;
+  --bg-row-hover: #f5e2d8;
+  --bg-input: #ffffff;
+  --bg-code: #f5ebe6;
+
+  --border-outer: #754980;
+  --border-panel: #a87eb3;
+  --border-inner: #e6d2df;
+
+  --bar-grad: linear-gradient(180deg, #9a638f 0%, #683b6e 100%);
+  --bar-text: #fff9f0;
+  --bar-sub-grad: linear-gradient(180deg, #fffaf5 0%, #f0dfea 100%);
+  --bar-sub-text: #4a234f;
+
+  --nav-grad: linear-gradient(180deg, #fffaf5 0%, #eddbe6 100%);
+  --nav-border: #9c6fa6;
+  --nav-text: #4f2554;
+  --nav-hover-bg: #75427a;
+  --nav-hover-text: #ffffff;
+  --nav-active-bg: #c4681d;
+  --nav-active-text: #ffffff;
+
+  --text-main: #2d1f2e;
+  --text-muted: #6c536d;
+  --text-link: #702e8a;
+  --text-link-hover: #c45608;
+  --text-link-visited: #523b5e;
+
+  --accent-primary: #75427a;
+  --accent-secondary: #c4681d;
+  --accent-warn: #c45608;
+  --accent-danger: #b5243c;
+
+  --vn-box-bg: rgba(255, 250, 243, 0.94);
+  --vn-box-border: #8a5691;
+  --banner-scrim: linear-gradient(90deg, rgba(46, 20, 48, 0.85) 0%, rgba(89, 44, 72, 0.56) 55%, rgba(89, 44, 72, 0.22) 100%);
+  --banner-text: #fff7ed;
+  --banner-sub: #fed7aa;
+}
+
+html[data-atmosphere="its-my-own-invention"] {
+  --atmo-name: "It's My Own Invention";
+  --scenic-bg: url("/assets/subahibi/backgrounds/tokyo-night-skyline.webp");
+  --banner-scenic: url("/assets/subahibi/banners/overcast-sky-japan-banner.webp");
+  --footer-scenic: url("/assets/subahibi/banners/overcast-sky-japan-banner.webp");
+
+  --bg-outer: #0d131c;
+  --bg-scrim: rgba(8, 13, 20, 0.62);
+  --bg-shell: #141c26;
+  --bg-panel: #1a2431;
+  --bg-panel-alt: #202c3b;
+  --bg-row-hover: #28374a;
+  --bg-input: #0f1620;
+  --bg-code: #0e151e;
+
+  --border-outer: #466282;
+  --border-panel: #38506b;
+  --border-inner: #2b3d52;
+
+  --bar-grad: linear-gradient(180deg, #2d425c 0%, #1d2d40 100%);
+  --bar-text: #e2eeff;
+  --bar-sub-grad: linear-gradient(180deg, #223144 0%, #192433 100%);
+  --bar-sub-text: #b9d1f0;
+
+  --nav-grad: linear-gradient(180deg, #223042 0%, #182330 100%);
+  --nav-border: #435e7d;
+  --nav-text: #cfe2ff;
+  --nav-hover-bg: #3b5f87;
+  --nav-hover-text: #ffffff;
+  --nav-active-bg: #4b7bb0;
+  --nav-active-text: #ffffff;
+
+  --text-main: #dce6f5;
+  --text-muted: #93a8c4;
+  --text-link: #7cb7ff;
+  --text-link-hover: #fda4af;
+  --text-link-visited: #a5b4fc;
+
+  --accent-primary: #6aa2e0;
+  --accent-secondary: #68b89b;
+  --accent-warn: #eab308;
+  --accent-danger: #f87171;
+
+  --vn-box-bg: rgba(18, 26, 37, 0.94);
+  --vn-box-border: #4d6c8f;
+  --banner-scrim: linear-gradient(90deg, rgba(8, 13, 21, 0.90) 0%, rgba(16, 25, 38, 0.66) 55%, rgba(16, 25, 38, 0.30) 100%);
+  --banner-text: #e8f1ff;
+  --banner-sub: #a8c4e8;
 }

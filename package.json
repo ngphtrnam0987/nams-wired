@@ -13,7 +13,10 @@
     "discover": "node scripts/discover-projects.mjs",
     "content": "node scripts/content-cli.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "download-assets": "node scripts/download-assets.mjs",
+    "optimize-assets": "node scripts/optimize-assets.mjs",
+    "validate-assets": "node scripts/validate-assets.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

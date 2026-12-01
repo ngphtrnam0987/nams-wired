@@ -1,7 +1,8 @@
 ---
 import '../styles/themes.css';
 import '../styles/global.css';
-import { NAV_ITEMS, THEMES, profile } from '../lib/siteData';
+import { NAV_ITEMS, profile } from '../lib/siteData';
+import { ATMOSPHERE_LIST, ATMOSPHERES } from '../data/subahibiConfig';
 import LeftSidebar from '../components/LeftSidebar.astro';
 import RightSidebar from '../components/RightSidebar.astro';
 import RetroScripts from '../components/RetroScripts.astro';
@@ -20,7 +21,7 @@ interface Props {
 }
 
 const {
-  title = `${profile.siteName} — ${profile.subtitle}`,
+  title = `${profile.siteName} — Wonderful Everyday Edition`,
   description = `${profile.siteName}: ${profile.tagline}`,
   activePath = '/',
   breadcrumbs = [{ label: 'Home', href: '/' }],
@@ -28,10 +29,11 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wired.pages.dev');
+const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="vns-classic">
+<html lang="en" data-atmosphere="wonderful-everyday">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -42,8 +44,22 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wir
     <link rel="canonical" href={canonicalUrl.href} />
     <script is:inline>
       try {
-        const t = localStorage.getItem('nams_wired_theme');
-        if (t) document.documentElement.setAttribute('data-theme', t);
+        const auto = localStorage.getItem('nams_wired_atmosphere_auto') === '1';
+        if (auto) {
+          const h = new Date().getHours();
+          const atmo =
+            h >= 5 && h < 10
+              ? 'wonderful-everyday'
+              : h >= 10 && h < 16
+                ? 'down-the-rabbit-hole'
+                : h >= 16 && h < 20
+                  ? 'looking-glass-insects'
+                  : 'its-my-own-invention';
+          document.documentElement.setAttribute('data-atmosphere', atmo);
+        } else {
+          const saved = localStorage.getItem('nams_wired_atmosphere');
+          if (saved) document.documentElement.setAttribute('data-atmosphere', saved);
+        }
         if (localStorage.getItem('nams_wired_crt') === '1') {
           document.documentElement.classList.add('crt-enabled');
         }
@@ -59,48 +75,67 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wir
         <div class="top-strip-left">
           <span class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            Status: <strong>{profile.owner.status}</strong>
+            <span class="jp-serif">接続中:</span> <strong>{profile.owner.status}</strong>
           </span>
           <span class="small" id="top-badge-pill">Badges: 0/5</span>
         </div>
         <div class="top-strip-right">
-          <label for="theme-select" class="small">Theme:</label>
-          <select id="theme-select" class="retro-select" aria-label="Select visual theme">
-            {THEMES.map((t) => <option value={t.id}>{t.label}</option>)}
+          <label for="atmosphere-select" class="small">Atmosphere:</label>
+          <select id="atmosphere-select" class="retro-select" aria-label="Select atmosphere mode">
+            {
+              ATMOSPHERE_LIST.map((a) => (
+                <option value={a.id}>
+                  {a.label} ({a.japaneseLabel})
+                </option>
+              ))
+            }
           </select>
+          <button type="button" id="atmo-auto-btn" class="retro-btn" title="Select atmosphere automatically by local time">
+            Auto Time: OFF
+          </button>
+          <button type="button" id="open-vn-btn" class="retro-btn primary" title="Launch Visual Novel Mode">
+            VN Mode
+          </button>
           <button type="button" id="crt-toggle-btn" class="retro-btn">CRT: OFF</button>
           <button type="button" id="top-bgm-btn" class="retro-btn">BGM: OFF</button>
-          <button type="button" id="boot-replay-btn" class="retro-btn" title="Replay Retro Boot Screen">Boot</button>
-          <button type="button" id="open-terminal-btn" class="retro-btn" title="Open Sandboxed Terminal (or Konami Code)">[&gt;_]</button>
+          <button type="button" id="boot-replay-btn" class="retro-btn" title="Replay 2010 Loading Screen">
+            Loading
+          </button>
+          <button type="button" id="open-terminal-btn" class="retro-btn" title="Open Sandboxed Terminal (or Konami Code)">
+            [&gt;_]
+          </button>
         </div>
       </div>
 
-      <!-- Anime / Wired Header Banner -->
+      <!-- Panoramic Visual Novel Header Banner -->
       <header class="site-banner">
         <div class="banner-brand">
-          <img
-            class="banner-emblem"
-            src="/assets/emblem.svg"
-            alt="NAM'S WIRED CRT emblem"
-            width="64"
-            height="64"
-          />
-          <div>
-            <h1 class="banner-title">
-              <a href="/">{profile.siteName}</a>
-            </h1>
-            <div class="banner-subtitle">{profile.subtitle}</div>
-            <p class="banner-tagline">"{profile.tagline}"</p>
-          </div>
+          <div class="banner-jp-title">素晴らしき日々</div>
+          <h1 class="banner-title">
+            <a href="/">{profile.siteName}</a>
+          </h1>
+          <div class="banner-subtitle">Wonderful Everyday Edition &bull; {profile.subtitle}</div>
+          <p class="banner-tagline">"{profile.tagline}"</p>
         </div>
+
         <div class="banner-meta mono">
-          <div class="banner-meta-row">NODE: LAYER_07</div>
-          <div class="banner-meta-row">TIME: <span id="header-datetime">{profile.lastUpdated}</span></div>
-          <div class="banner-meta-row">BUILD: {profile.version}</div>
+          <div>SKY: <span id="header-atmo-label">{defaultAtmo.label}</span></div>
+          <div>TIME: <span id="header-datetime">{profile.lastUpdated}</span></div>
+          <div>VER: {profile.version}</div>
         </div>
+
+        <!-- Layered Character Illustration (Minakami Yuki replacement slot) -->
+        <img
+          id="header-char-img"
+          class="header-char-layer"
+          src={defaultAtmo.headerChar}
+          alt={defaultAtmo.headerCharName}
+          width="124"
+          height="186"
+        />
       </header>
 
-      <!-- Compact Navigation Bar -->
+      <!-- Compact 2010 Navigation Bar -->
       <nav class="main-nav" aria-label="Primary Navigation">
         <ul class="nav-links">
           {
@@ -116,6 +151,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wir
               );
             })
           }
+          <li>
+            <a
+              href="/wonderful-everyday"
+              class={activePath === '/wonderful-everyday' ? 'active' : undefined}
+            >
+              Sky Sanctuary
+            </a>
+          </li>
         </ul>
         <form class="nav-search-form" action="/search" method="get" role="search">
           <label for="nav-q" class="skip-link">Search archive</label>
@@ -125,7 +168,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wir
             type="search"
             class="retro-input"
             placeholder="Search archive..."
-            size="16"
+            size="15"
           />
           <button type="submit" class="retro-btn">Go</button>
         </form>
@@ -149,11 +192,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wir
           }
         </div>
         <div class="small muted">
-          <a href="/wired">Layer 07</a> | <a href="/rss.xml">RSS</a> | <a href="/sitemap-index.xml">Sitemap</a>
+          <a href="/wonderful-everyday">素晴らしき日々</a> | <a href="/wired">Layer 07</a> |{' '}
+          <a href="/rss.xml">RSS</a> | <a href="/sitemap-index.xml">Sitemap</a>
         </div>
       </div>
 
-      <!-- Main 3-Column Layout -->
+      <!-- Main 3-Column 1100px Layout -->
       <div class={`layout-grid ${showRightSidebar ? '' : 'two-col'}`}>
         <LeftSidebar />
 
@@ -164,28 +208,36 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wir
         {showRightSidebar && <RightSidebar />}
       </div>
 
-      <!-- Retro Footer -->
+      <!-- Footer with Panoramic Scenery Strip -->
       <footer class="site-footer">
-        <div class="footer-links">
-          <span>Version: <strong>{profile.version}</strong></span>
-          <span>|</span>
-          <span>Last Updated: <strong>{profile.lastUpdated}</strong></span>
-          <span>|</span>
-          <a href="/rss.xml">RSS Feed</a>
-          <span>|</span>
-          <a href="/sitemap-index.xml">Sitemap</a>
-          <span>|</span>
-          {
-            profile.owner.repoUrl ? (
-              <a href={profile.owner.repoUrl} target="_blank" rel="noopener noreferrer">
-                GitHub Repository
-              </a>
-            ) : (
-              <span class="muted">GitHub Repository: Not configured</span>
-            )
-          }
+        <div class="footer-panorama" aria-hidden="true"></div>
+        <div class="footer-body">
+          <div class="footer-links">
+            <span>Version: <strong>{profile.version}</strong></span>
+            <span>|</span>
+            <span>Last Updated: <strong>{profile.lastUpdated}</strong></span>
+            <span>|</span>
+            <a href="/rss.xml">RSS Feed</a>
+            <span>|</span>
+            <a href="/sitemap-index.xml">Sitemap</a>
+            <span>|</span>
+            <a href="/wonderful-everyday">Sky Sanctuary</a>
+            <span>|</span>
+            {
+              profile.owner.repoUrl ? (
+                <a href={profile.owner.repoUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub Repository
+                </a>
+              ) : (
+                <span class="muted">GitHub Repository: Not configured</span>
+              )
+            }
+          </div>
+          <div>
+            Made with love for the old Internet. &bull; Best viewed with curiosity. &bull;{' '}
+            <span class="jp-serif">素晴らしき日々へ</span>
+          </div>
         </div>
-        <div>Made with love for the old Internet. &bull; Best viewed with curiosity.</div>
       </footer>
     </div>
 

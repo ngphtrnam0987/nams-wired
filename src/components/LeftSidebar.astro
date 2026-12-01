@@ -1,47 +1,80 @@
 ---
 import { BADGES_88X31, NAV_ITEMS, getProjectStats, profile } from '../lib/siteData';
+import { CHARACTER_SLOTS, SUBAHIBI_BADGES } from '../data/subahibiConfig';
 
 const stats = await getProjectStats();
 const { owner } = profile;
+const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
 ---
 
-<aside class="sidebar-left" aria-label="Profile and Site Navigation">
-  <!-- Personal Profile Box -->
+<aside class="sidebar-left" aria-label="Webmaster Profile and Navigation">
+  <!-- Webmaster Profile Box -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: PROFILE :: {owner.username}</span>
-      <span class="small">[UID: 0001]</span>
+      <span>:: WEBMASTER :: {owner.username}</span>
+      <img src="/assets/subahibi/decorations/sparkle.gif" alt="" width="14" height="14" />
     </div>
     <div class="retro-box-body compact">
       <div class="center">
         <div class="avatar-frame">
           <img
             id="namu-avatar-img"
-            src={owner.avatars[0].src}
-            alt={`${owner.username} pixel avatar`}
-            width="88"
-            height="88"
+            src={CHARACTER_SLOTS[0].portrait}
+            alt="Character portrait slot"
+            width="94"
+            height="94"
           />
         </div>
         <div>
-          <strong>{owner.username}</strong>
+          <strong>{owner.username}</strong>{' '}
+          <span class="jp-serif small muted">（管理人）</span>
           <div class="small muted">
             <span class="status-dot" aria-hidden="true"></span>
             {owner.status}
           </div>
         </div>
         <div class="mt-1">
-          <label for="avatar-select" class="small muted">Avatar:</label>
-          <select id="avatar-select" class="retro-select" aria-label="Select Namu avatar">
+          <label for="avatar-select" class="small muted">Portrait:</label>
+          <select id="avatar-select" class="retro-select" aria-label="Select character portrait">
+            <option value="random">Random on Refresh</option>
+            {
+              CHARACTER_SLOTS.map((c) => (
+                <option value={c.id} data-src={c.portrait}>
+                  {c.name} ({c.jpName})
+                </option>
+              ))
+            }
             {
               owner.avatars.map((av) => (
                 <option value={av.id} data-src={av.src}>
-                  {av.label}
+                  Pixel: {av.label}
                 </option>
               ))
             }
           </select>
         </div>
+      </div>
+
+      <!-- Small Character Thumbnails Strip -->
+      <div
+        style="display: flex; justify-content: center; gap: 3px; margin-top: 6px; padding-top: 5px; border-top: 1px dotted var(--border-inner);"
+        aria-label="Character replacement slot thumbnails"
+      >
+        {
+          CHARACTER_SLOTS.map((c) => (
+            <button
+              type="button"
+              class="char-thumb-btn"
+              data-portrait={c.portrait}
+              data-sprite={c.sprite}
+              data-name={c.name}
+              title={`${c.name} (${c.jpName})`}
+              style="padding: 1px; border: 1px solid var(--border-panel); background: var(--bg-panel); cursor: pointer;"
+            >
+              <img src={c.portrait} alt={c.name} width="32" height="32" style="display: block;" />
+            </button>
+          ))
+        }
       </div>
 
       <p class="small mt-2 mb-1">{owner.bio}</p>
@@ -59,7 +92,7 @@ const { owner } = profile;
         {
           owner.githubUrl ? (
             <a href={owner.githubUrl} target="_blank" rel="noopener noreferrer">
-              Profile
+              @ngphtrnam0987
             </a>
           ) : (
             <span class="muted">Not configured</span>
@@ -72,7 +105,8 @@ const { owner } = profile;
   <!-- Interests & Contact -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: INTERESTS &amp; LINKS</span>
+      <span>:: PROFILE &amp; LINKS</span>
+      <img src="/assets/subahibi/decorations/cloud-drift.gif" alt="" width="24" height="14" />
     </div>
     <div class="retro-box-body compact">
       <div class="small mb-1"><strong>Interests:</strong></div>
@@ -97,10 +131,11 @@ const { owner } = profile;
     </div>
   </section>
 
-  <!-- Compact Website Navigation -->
+  <!-- Old-Style Directory Navigation -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: DIRECTORY</span>
+      <span>:: SITE MENU</span>
+      <span class="jp-serif small">案内</span>
     </div>
     <div class="retro-box-body compact">
       <ul class="side-list">
@@ -111,6 +146,10 @@ const { owner } = profile;
             </li>
           ))
         }
+        <li>
+          <a href="/wonderful-everyday">[Wonderful Everyday Sanctuary]</a>{' '}
+          <img src="/assets/subahibi/decorations/new-blink.gif" alt="New" width="28" height="11" style="vertical-align: middle;" />
+        </li>
         <li>
           <a href="/search">[Search Archive]</a>
         </li>
@@ -140,17 +179,18 @@ const { owner } = profile;
     </div>
   </section>
 
-  <!-- 88x31 Badges -->
+  <!-- 88x31 Web Badges -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: 88x31 BADGES</span>
+      <span>:: 88x31 BANNER</span>
+      <span class="jp-serif small">バナー</span>
     </div>
     <div class="retro-box-body compact">
       <div class="badge-88x31-grid">
         {
-          BADGES_88X31.map((b) => (
+          allBadges.map((b) => (
             <a href={b.href} title={b.alt}>
-              <img class="badge-88x31" src={b.src} alt={b.alt} width="88" height="31" loading="lazy" />
+              <img class="badge-88x31" src={b.src} alt={b.alt} width="88" height="31" />
             </a>
           ))
         }

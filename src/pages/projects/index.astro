@@ -17,14 +17,22 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category))).sor
   <section class="retro-box">
     <div class="retro-box-head">
       <span>:: PROJECT ARCHIVE ({projects.length} RECORDS)</span>
-      <span class="small">[FORUM INDEX]</span>
+      <span class="jp-serif small">制作物一覧</span>
     </div>
     <div class="retro-box-body compact">
-      <p class="small muted mt-1 mb-2">
-        Notice: Only verified repository data or explicitly provided links are shown. Unlinked
-        projects retain <code>Unknown</code> status and dates until attached locally via{' '}
-        <code>scripts/discover-projects.mjs</code>.
-      </p>
+      <!-- Scenic Artwork Above Project Listings -->
+      <figure style="margin: 0 0 8px; border: 1px solid var(--border-panel); background: var(--bg-panel-alt);">
+        <img
+          src="/assets/subahibi/banners/tokyo-rooftop-blue-sky-banner.webp"
+          alt="Panoramic Tokyo rooftop under blue summer sky"
+          width="1100"
+          height="220"
+          style="display: block; width: 100%; height: 100px; object-fit: cover;"
+        />
+        <figcaption class="small muted" style="padding: 3px 7px; border-top: 1px solid var(--border-inner);">
+          <span class="jp-serif">屋上と青空</span> &bull; Archive index (only verified repository data or explicitly provided URLs are shown)
+        </figcaption>
+      </figure>
 
       <!-- Filter & View Controls -->
       <div
@@ -218,7 +226,6 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category))).sor
     const rows = Array.from(document.querySelectorAll('.proj-item'));
     const cards = Array.from(document.querySelectorAll('.proj-card-item'));
 
-    // Pre-apply ?category= query param if present
     const params = new URLSearchParams(window.location.search);
     const qCat = params.get('category');
     if (qCat && catSelect) {

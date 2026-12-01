@@ -1,6 +1,44 @@
 ---
 import { profile } from '../lib/siteData';
+import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig';
 ---
+
+<!-- Fullscreen Visual Novel Mode Overlay -->
+<div
+  id="vn-mode-overlay"
+  class="vn-mode-overlay"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visual Novel Mode"
+>
+  <img id="vn-char-img" class="vn-mode-char" src={VN_SCENES[0].char} alt="VN character" />
+
+  <div id="vn-backlog-box" class="vn-backlog-box" hidden>
+    <div style="font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #4a82bd; padding-bottom: 4px;">
+      :: DIALOGUE BACKLOG
+    </div>
+    <div id="vn-backlog-list"></div>
+  </div>
+
+  <div class="vn-mode-ui">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+      <span id="vn-speaker" class="vn-speaker-tag">{VN_SCENES[0].speaker}</span>
+      <span id="vn-scene-counter" class="mono small muted">SCENE 1 / {VN_SCENES.length}</span>
+    </div>
+    <div id="vn-text" style="min-height: 52px; font-size: 13px; line-height: 1.65;"></div>
+    <div class="vn-mode-controls">
+      <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+        <button type="button" id="vn-next-btn" class="retro-btn primary">Next &raquo;</button>
+        <button type="button" id="vn-auto-btn" class="retro-btn">Auto: OFF</button>
+        <button type="button" id="vn-skip-btn" class="retro-btn">Skip</button>
+        <button type="button" id="vn-backlog-btn" class="retro-btn">Backlog</button>
+        <button type="button" id="vn-audio-btn" class="retro-btn">&#9834; Ambient: OFF</button>
+      </div>
+      <button type="button" id="vn-close-btn" class="retro-btn">Close [Esc]</button>
+    </div>
+  </div>
+</div>
 
 <!-- Sandboxed Wired Terminal Modal (Konami code or [>_] button) -->
 <div id="wired-terminal-overlay" class="wired-overlay" hidden role="dialog" aria-modal="true" aria-label="Wired Sandboxed Terminal">
@@ -28,27 +66,34 @@ import { profile } from '../lib/siteData';
   </div>
 </div>
 
-<!-- Retro Boot Sequence Overlay (Optional / Replayable) -->
-<div id="retro-boot-overlay" class="wired-overlay" hidden role="dialog" aria-modal="true" aria-label="Retro Boot Screen">
-  <div class="wired-terminal-window">
+<!-- Classic 2010 Loading Screen Overlay -->
+<div id="retro-boot-overlay" class="wired-overlay" hidden role="dialog" aria-modal="true" aria-label="Classic 2010 Loading Screen">
+  <div class="wired-terminal-window" style="max-width: 520px;">
     <div class="wired-terminal-head">
-      <span>NAM'S WIRED BIOS v1.0 // COPLAND NODE</span>
+      <span>NOW LOADING... 素晴らしき日々 // NAM'S WIRED</span>
       <button type="button" id="boot-skip-btn" class="retro-btn">Skip [Esc]</button>
     </div>
-    <div id="boot-log" class="wired-terminal-body"></div>
+    <div class="wired-terminal-body">
+      <div style="margin-bottom: 8px; color: #fffbe0;">Wonderful Everyday Edition — Connecting to the Wired (2010)...</div>
+      <div style="border: 1px solid #5b93cc; height: 14px; background: #07111d; padding: 2px; margin-bottom: 8px;">
+        <div id="boot-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #93c5fd);"></div>
+      </div>
+      <div id="boot-log"></div>
+    </div>
   </div>
 </div>
 
-<!-- Windows XP-style Toast -->
+<!-- Retro Toast -->
 <div id="retro-toast" class="retro-toast" hidden role="status" aria-live="polite"></div>
 
-<script is:inline define:vars={{ quotes: profile.quotes, avatars: profile.owner.avatars }}>
+<script is:inline define:vars={{ quotes: profile.quotes, avatars: profile.owner.avatars, atmospheres: ATMOSPHERES, charSlots: CHARACTER_SLOTS, vnScenes: VN_SCENES }}>
   (function () {
-    const THEME_KEY = 'nams_wired_theme';
+    const ATMO_KEY = 'nams_wired_atmosphere';
+    const ATMO_AUTO_KEY = 'nams_wired_atmosphere_auto';
     const CRT_KEY = 'nams_wired_crt';
     const AVATAR_KEY = 'nams_wired_avatar';
     const BADGE_KEY = 'nams_wired_badges';
-    const THEMES_TRIED_KEY = 'nams_wired_themes_tried';
+    const ATMOS_TRIED_KEY = 'nams_wired_atmos_tried';
 
     const root = document.documentElement;
     const toastEl = document.getElementById('retro-toast');
@@ -90,37 +135,108 @@ import { profile } from '../lib/siteData';
       }
     }
 
-    // Track /wired secret visit badge
-    if (window.location.pathname.replace(/\/+$/, '') === '/wired') {
-      unlockBadge('node-explorer', 'Layer 07 Node Explorer');
+    const pathNorm = window.location.pathname.replace(/\/+$/, '');
+    if (pathNorm === '/wired' || pathNorm === '/wonderful-everyday') {
+      unlockBadge('node-explorer', 'Sky Sanctuary Explorer');
     }
 
-    // Theme switching
-    const themeSelect = document.getElementById('theme-select');
-    function applyTheme(themeId, announce) {
-      root.setAttribute('data-theme', themeId);
-      localStorage.setItem(THEME_KEY, themeId);
-      if (themeSelect) themeSelect.value = themeId;
+    // =========================================================================
+    // 4 Dynamic Atmosphere Modes + Time-of-Day Auto Selection
+    // =========================================================================
+    const atmoSelect = document.getElementById('atmosphere-select');
+    const autoBtn = document.getElementById('atmo-auto-btn');
+
+    function getTimeBasedAtmosphere() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 10) return 'wonderful-everyday';
+      if (h >= 10 && h < 16) return 'down-the-rabbit-hole';
+      if (h >= 16 && h < 20) return 'looking-glass-insects';
+      return 'its-my-own-invention';
+    }
+
+    function applyAtmosphere(atmoId, announce, fromAuto) {
+      const meta = atmospheres[atmoId] || atmospheres['wonderful-everyday'];
+      root.setAttribute('data-atmosphere', meta.id);
+      if (!fromAuto) {
+        localStorage.setItem(ATMO_KEY, meta.id);
+      }
+      if (atmoSelect) atmoSelect.value = meta.id;
+
+      // Update Today's Sky, Header character, Sidebar character, Banner badge
+      const skyImg = document.getElementById('today-sky-img');
+      const skyCap = document.getElementById('today-sky-caption');
+      const skyAtmo = document.getElementById('today-sky-atmo');
+      const hdrChar = document.getElementById('header-char-img');
+      const sideChar = document.getElementById('sidebar-char-img');
+      const sideCharName = document.getElementById('sidebar-char-name');
+      const sideCharJp = document.getElementById('sidebar-char-jp');
+      const hdrAtmoLabel = document.getElementById('header-atmo-label');
+
+      if (skyImg) {
+        skyImg.src = meta.todaySkyImg;
+        skyImg.alt = meta.todaySkyCaption;
+      }
+      if (skyCap) skyCap.innerHTML = `<strong>${meta.todaySkyCaption}</strong>`;
+      if (skyAtmo) skyAtmo.textContent = meta.japaneseLabel;
+      if (hdrChar) hdrChar.src = meta.headerChar;
+      if (sideChar) sideChar.src = meta.sidebarChar;
+      const cleanName = meta.sidebarCharName.replace(' (Replacement Slot)', '');
+      if (sideCharName) sideCharName.textContent = cleanName;
+      const matchedSlot = charSlots.find((c) => c.name === cleanName);
+      if (sideCharJp && matchedSlot) sideCharJp.textContent = matchedSlot.jpName;
+      if (hdrAtmoLabel) hdrAtmoLabel.textContent = meta.label;
+
       try {
-        const tried = JSON.parse(localStorage.getItem(THEMES_TRIED_KEY) || '[]');
-        if (!tried.includes(themeId)) {
-          tried.push(themeId);
-          localStorage.setItem(THEMES_TRIED_KEY, JSON.stringify(tried));
+        const tried = JSON.parse(localStorage.getItem(ATMOS_TRIED_KEY) || '[]');
+        if (!tried.includes(meta.id)) {
+          tried.push(meta.id);
+          localStorage.setItem(ATMOS_TRIED_KEY, JSON.stringify(tried));
         }
         if (tried.length >= 3) {
-          unlockBadge('theme-collector', 'Theme Collector (3+ themes)');
+          unlockBadge('theme-collector', 'Sky Atmosphere Collector');
         }
       } catch {}
-      if (announce) showToast(`Theme switched to: ${themeId}`);
+
+      if (announce) showToast(`Atmosphere: ${meta.label} (${meta.japaneseLabel})`);
     }
 
-    const savedTheme = localStorage.getItem(THEME_KEY) || 'vns-classic';
-    applyTheme(savedTheme, false);
-    if (themeSelect) {
-      themeSelect.addEventListener('change', (e) => applyTheme(e.target.value, true));
+    function updateAutoBtnUI(isAuto) {
+      if (autoBtn) {
+        autoBtn.textContent = isAuto ? 'Auto Time: ON' : 'Auto Time: OFF';
+        autoBtn.classList.toggle('active', isAuto);
+      }
     }
 
+    const isAutoInit = localStorage.getItem(ATMO_AUTO_KEY) === '1';
+    updateAutoBtnUI(isAutoInit);
+    if (isAutoInit) {
+      applyAtmosphere(getTimeBasedAtmosphere(), false, true);
+    } else {
+      const savedAtmo = localStorage.getItem(ATMO_KEY) || 'wonderful-everyday';
+      applyAtmosphere(savedAtmo, false, false);
+    }
+
+    atmoSelect?.addEventListener('change', (e) => {
+      localStorage.setItem(ATMO_AUTO_KEY, '0');
+      updateAutoBtnUI(false);
+      applyAtmosphere(e.target.value, true, false);
+    });
+
+    autoBtn?.addEventListener('click', () => {
+      const nextAuto = localStorage.getItem(ATMO_AUTO_KEY) !== '1';
+      localStorage.setItem(ATMO_AUTO_KEY, nextAuto ? '1' : '0');
+      updateAutoBtnUI(nextAuto);
+      if (nextAuto) {
+        const tAtmo = getTimeBasedAtmosphere();
+        applyAtmosphere(tAtmo, true, true);
+      } else {
+        showToast('Auto Time disabled (manual selection active)');
+      }
+    });
+
+    // =========================================================================
     // CRT Mode
+    // =========================================================================
     const crtBtn = document.getElementById('crt-toggle-btn');
     function applyCrt(enabled, announce) {
       root.classList.toggle('crt-enabled', enabled);
@@ -132,28 +248,53 @@ import { profile } from '../lib/siteData';
       }
     }
     applyCrt(localStorage.getItem(CRT_KEY) === '1', false);
-    if (crtBtn) {
-      crtBtn.addEventListener('click', () => {
-        applyCrt(!root.classList.contains('crt-enabled'), true);
-      });
-    }
+    crtBtn?.addEventListener('click', () => {
+      applyCrt(!root.classList.contains('crt-enabled'), true);
+    });
 
-    // Customizable Avatar
+    // =========================================================================
+    // Character Portrait + Random Approved Character on Page Refresh
+    // =========================================================================
     const avatarSelect = document.getElementById('avatar-select');
     const avatarImg = document.getElementById('namu-avatar-img');
-    function applyAvatar(id) {
-      const found = avatars.find((a) => a.id === id) || avatars[0];
+    const allPortraitOptions = [
+      ...charSlots.map((c) => ({ id: c.id, src: c.portrait })),
+      ...avatars.map((a) => ({ id: a.id, src: a.src })),
+    ];
+
+    function applyPortrait(id) {
+      if (id === 'random' || !id) {
+        const pick = charSlots[Math.floor(Math.random() * charSlots.length)];
+        if (avatarImg) avatarImg.src = pick.portrait;
+        if (avatarSelect) avatarSelect.value = 'random';
+        localStorage.setItem(AVATAR_KEY, 'random');
+        return;
+      }
+      const found = allPortraitOptions.find((x) => x.id === id) || charSlots[0];
       if (avatarImg && found) avatarImg.src = found.src;
       if (avatarSelect && found) avatarSelect.value = found.id;
       localStorage.setItem(AVATAR_KEY, found.id);
     }
-    const savedAvatar = localStorage.getItem(AVATAR_KEY);
-    if (savedAvatar) applyAvatar(savedAvatar);
-    if (avatarSelect) {
-      avatarSelect.addEventListener('change', (e) => applyAvatar(e.target.value));
-    }
 
-    // Live Clocks
+    const savedAvatar = localStorage.getItem(AVATAR_KEY) || 'random';
+    applyPortrait(savedAvatar);
+    avatarSelect?.addEventListener('change', (e) => applyPortrait(e.target.value));
+
+    document.querySelectorAll('.char-thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pSrc = btn.getAttribute('data-portrait');
+        const sSrc = btn.getAttribute('data-sprite');
+        const cName = btn.getAttribute('data-name');
+        if (avatarImg && pSrc) avatarImg.src = pSrc;
+        const hdrChar = document.getElementById('header-char-img');
+        if (hdrChar && sSrc) hdrChar.src = sSrc;
+        showToast(`Active companion: ${cName}`);
+      });
+    });
+
+    // =========================================================================
+    // Live Clocks & D1 Visitor Stats
+    // =========================================================================
     function tickClock() {
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour12: false });
@@ -168,7 +309,6 @@ import { profile } from '../lib/siteData';
     tickClock();
     setInterval(tickClock, 1000);
 
-    // Optional D1 Visitor Stats Fetch (graceful static fallback)
     async function loadVisitorStats() {
       const counterEl = document.getElementById('visitor-counter-digits');
       const statusEl = document.getElementById('visitor-counter-status');
@@ -185,13 +325,13 @@ import { profile } from '../lib/siteData';
             .join('');
           statusEl.textContent = data.mode === 'd1' ? 'Live Cloudflare D1 counter' : 'Static mode (D1 not bound)';
         }
-      } catch {
-        // Static build / local dev without Cloudflare Functions
-      }
+      } catch {}
     }
     loadVisitorStats();
 
-    // Optional Retro WebAudio Synth (Disabled by default)
+    // =========================================================================
+    // Retro Music Player (WebAudio Gentle Ambient Synth — Disabled by Default)
+    // =========================================================================
     let audioCtx = null;
     let bgmTimer = null;
     let bgmOn = false;
@@ -202,60 +342,167 @@ import { profile } from '../lib/siteData';
       if (!audioCtx || !bgmOn) return;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = 'triangle';
+      osc.type = 'sine';
       osc.frequency.value = notes[step % notes.length];
-      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
+      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + 0.45);
+      osc.stop(audioCtx.currentTime + 0.58);
       step++;
     }
 
-    function toggleBgm() {
+    function setBgm(on) {
+      bgmOn = on;
       const topBgm = document.getElementById('top-bgm-btn');
       const sideBgm = document.getElementById('sidebar-bgm-btn');
+      const vnAudio = document.getElementById('vn-audio-btn');
       const label = document.getElementById('bgm-status-label');
-      bgmOn = !bgmOn;
+      clearInterval(bgmTimer);
       if (bgmOn) {
         const Ctx = window.AudioContext || window['webkitAudioContext'];
         if (!audioCtx && Ctx) audioCtx = new Ctx();
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         playStep();
-        bgmTimer = setInterval(playStep, 520);
+        bgmTimer = setInterval(playStep, 620);
         if (topBgm) topBgm.textContent = 'BGM: ON';
-        if (sideBgm) sideBgm.textContent = '♫ Toggle Retro Synth (On)';
-        if (label) label.textContent = 'WebAudio Ambient Chime (Live)';
+        if (sideBgm) sideBgm.textContent = '♫ Ambient Chime (On)';
+        if (vnAudio) vnAudio.textContent = '♫ Ambient: ON';
+        if (label) label.textContent = 'Sky Ambient Synth (Live)';
       } else {
-        clearInterval(bgmTimer);
         if (topBgm) topBgm.textContent = 'BGM: OFF';
-        if (sideBgm) sideBgm.textContent = '♫ Toggle Retro Synth (Off)';
-        if (label) label.textContent = 'Muted (BGM disabled by default)';
+        if (sideBgm) sideBgm.textContent = '♫ Play Ambient Chime (Off)';
+        if (vnAudio) vnAudio.textContent = '♫ Ambient: OFF';
+        if (label) label.textContent = 'Muted (Disabled by default)';
       }
     }
-    document.getElementById('top-bgm-btn')?.addEventListener('click', toggleBgm);
-    document.getElementById('sidebar-bgm-btn')?.addEventListener('click', toggleBgm);
+    document.getElementById('top-bgm-btn')?.addEventListener('click', () => setBgm(!bgmOn));
+    document.getElementById('sidebar-bgm-btn')?.addEventListener('click', () => setBgm(!bgmOn));
+    document.getElementById('vn-audio-btn')?.addEventListener('click', () => setBgm(!bgmOn));
 
-    // Pixel Mascot Reactions
+    // =========================================================================
+    // Visual Novel Mode (Typewriter, Next, Auto, Skip, Backlog, Close)
+    // =========================================================================
+    const vnOverlay = document.getElementById('vn-mode-overlay');
+    const vnCharImg = document.getElementById('vn-char-img');
+    const vnSpeaker = document.getElementById('vn-speaker');
+    const vnText = document.getElementById('vn-text');
+    const vnCounter = document.getElementById('vn-scene-counter');
+    const vnAutoBtn = document.getElementById('vn-auto-btn');
+    const vnBacklogBox = document.getElementById('vn-backlog-box');
+    const vnBacklogList = document.getElementById('vn-backlog-list');
+
+    let vnIdx = 0;
+    let typeTimer = null;
+    let autoTimer = null;
+    let autoEnabled = false;
+    let typingDone = false;
+    const backlogHistory = [];
+
+    function renderVnScene(idx) {
+      if (!vnOverlay || !vnText) return;
+      clearInterval(typeTimer);
+      clearTimeout(autoTimer);
+      vnIdx = idx % vnScenes.length;
+      const scene = vnScenes[vnIdx];
+      vnOverlay.style.backgroundImage = `linear-gradient(rgba(10,20,38,0.22), rgba(10,20,38,0.35)), url("${scene.bg}")`;
+      if (vnCharImg) vnCharImg.src = scene.char;
+      if (vnSpeaker) vnSpeaker.textContent = scene.speaker;
+      if (vnCounter) vnCounter.textContent = `SCENE ${vnIdx + 1} / ${vnScenes.length}`;
+
+      if (!backlogHistory.some((b) => b.id === scene.id)) {
+        backlogHistory.push(scene);
+        if (vnBacklogList) {
+          const item = document.createElement('div');
+          item.style.marginBottom = '6px';
+          item.innerHTML = `<strong>${scene.speaker}:</strong> ${scene.text}`;
+          vnBacklogList.appendChild(item);
+        }
+      }
+
+      typingDone = false;
+      vnText.textContent = '';
+      let charPos = 0;
+      typeTimer = setInterval(() => {
+        charPos++;
+        vnText.textContent = scene.text.slice(0, charPos);
+        if (charPos >= scene.text.length) {
+          clearInterval(typeTimer);
+          typingDone = true;
+          if (autoEnabled) {
+            autoTimer = setTimeout(() => renderVnScene(vnIdx + 1), 2400);
+          }
+        }
+      }, 22);
+    }
+
+    function openVnMode() {
+      if (!vnOverlay) return;
+      vnOverlay.hidden = false;
+      renderVnScene(0);
+    }
+
+    function closeVnMode() {
+      clearInterval(typeTimer);
+      clearTimeout(autoTimer);
+      autoEnabled = false;
+      if (vnAutoBtn) vnAutoBtn.textContent = 'Auto: OFF';
+      if (vnBacklogBox) vnBacklogBox.hidden = true;
+      if (vnOverlay) vnOverlay.hidden = true;
+    }
+
+    document.getElementById('open-vn-btn')?.addEventListener('click', openVnMode);
+    document.getElementById('open-vn-side-btn')?.addEventListener('click', openVnMode);
+    document.getElementById('open-vn-home-btn')?.addEventListener('click', openVnMode);
+    document.getElementById('vn-close-btn')?.addEventListener('click', closeVnMode);
+
+    document.getElementById('vn-next-btn')?.addEventListener('click', () => {
+      const scene = vnScenes[vnIdx];
+      if (!typingDone && vnText) {
+        clearInterval(typeTimer);
+        vnText.textContent = scene.text;
+        typingDone = true;
+      } else {
+        renderVnScene(vnIdx + 1);
+      }
+    });
+
+    document.getElementById('vn-skip-btn')?.addEventListener('click', () => {
+      renderVnScene(vnIdx + 1);
+    });
+
+    vnAutoBtn?.addEventListener('click', () => {
+      autoEnabled = !autoEnabled;
+      vnAutoBtn.textContent = autoEnabled ? 'Auto: ON' : 'Auto: OFF';
+      vnAutoBtn.classList.toggle('active', autoEnabled);
+      if (autoEnabled && typingDone) {
+        autoTimer = setTimeout(() => renderVnScene(vnIdx + 1), 1600);
+      }
+    });
+
+    document.getElementById('vn-backlog-btn')?.addEventListener('click', () => {
+      if (vnBacklogBox) vnBacklogBox.hidden = !vnBacklogBox.hidden;
+    });
+
+    // =========================================================================
+    // Mascot, Quote Cycler, Terminal, & 2010 Loading Screen
+    // =========================================================================
     const mascotLines = [
-      'Wired-tan: "Present day, present time..."',
-      'Wired-tan: "Did you check the 88x31 badges?"',
+      'Wired-tan: "Look up at the summer sky~"',
+      'Wired-tan: "Every project is an ordinary day."',
+      'Wired-tan: "Try VN Mode from the top bar!"',
+      'Wired-tan: "Visit /wonderful-everyday for a quiet sky."',
       'Wired-tan: "Try ↑↑↓↓←→←→BA for Layer 07!"',
-      'Wired-tan: "Static HTML loads faster than your coffee."',
-      'Wired-tan: "Visit /wired for the secret room~"',
     ];
     let mascotClicks = 0;
     document.getElementById('pixel-mascot-btn')?.addEventListener('click', () => {
       mascotClicks++;
       const speech = document.getElementById('mascot-speech');
       if (speech) speech.textContent = mascotLines[mascotClicks % mascotLines.length];
-      if (mascotClicks >= 5) {
-        unlockBadge('mascot-friend', 'Mascot Friend (5 clicks)');
-      }
+      if (mascotClicks >= 5) unlockBadge('mascot-friend', 'Mascot Friend (5 clicks)');
     });
 
-    // Random Quote Cycler (if homepage button exists)
     const quoteBtn = document.getElementById('next-quote-btn');
     if (quoteBtn && quotes.length) {
       let qIdx = 0;
@@ -268,7 +515,6 @@ import { profile } from '../lib/siteData';
       });
     }
 
-    // Sandboxed Wired Terminal + Konami Code
     const termOverlay = document.getElementById('wired-terminal-overlay');
     const termOut = document.getElementById('wired-terminal-output');
     const termInput = document.getElementById('wired-terminal-input');
@@ -304,23 +550,21 @@ import { profile } from '../lib/siteData';
       if (termInput) termInput.value = '';
       const [cmd, arg] = raw.toLowerCase().split(/\s+/);
       if (cmd === 'help') {
-        appendLine('Commands: help, whoami, ls, cat readme.txt, status, theme <id>, crt, badges, open <route>, clear, exit');
+        appendLine('Commands: help, whoami, ls, cat readme.txt, status, atmo <id>, vn, crt, badges, open <route>, clear, exit');
       } else if (cmd === 'whoami') {
         appendLine('namu // personal internet archivist (sandboxed browser shell)');
       } else if (cmd === 'ls') {
-        appendLine('projects/  lab/  diary/  2d/  archive/  guestbook/  wired/  readme.txt');
+        appendLine('projects/  lab/  diary/  2d/  archive/  guestbook/  wonderful-everyday/  wired/');
       } else if (cmd === 'cat' && arg === 'readme.txt') {
-        appendLine("NAM'S WIRED: The Internet was once a place, not a feed.");
+        appendLine("NAM'S WIRED — Wonderful Everyday Edition: The Internet was once a place, not a feed.");
       } else if (cmd === 'status') {
-        appendLine(`Theme=${root.getAttribute('data-theme')} | CRT=${root.classList.contains('crt-enabled')} | Badges=${getBadges().length}/5`);
-      } else if (cmd === 'theme' && arg) {
-        const valid = ['vns-classic', 'wired-terminal', 'windows-xp', 'wonderful-everyday', 'sakura'];
-        if (valid.includes(arg)) {
-          applyTheme(arg, true);
-          appendLine(`Applied theme: ${arg}`);
-        } else {
-          appendLine(`Unknown theme. Valid: ${valid.join(', ')}`);
-        }
+        appendLine(`Atmosphere=${root.getAttribute('data-atmosphere')} | CRT=${root.classList.contains('crt-enabled')} | Badges=${getBadges().length}/5`);
+      } else if (cmd === 'atmo' && arg && atmospheres[arg]) {
+        applyAtmosphere(arg, true, false);
+        appendLine(`Applied atmosphere: ${arg}`);
+      } else if (cmd === 'vn') {
+        closeTerminal();
+        openVnMode();
       } else if (cmd === 'crt') {
         applyCrt(!root.classList.contains('crt-enabled'), true);
         appendLine('Toggled CRT scanlines.');
@@ -328,23 +572,22 @@ import { profile } from '../lib/siteData';
         const b = getBadges();
         appendLine(`Unlocked (${b.length}/5): ${b.length ? b.join(', ') : 'none yet'}`);
       } else if (cmd === 'open' && arg) {
-        const target = arg.startsWith('/') ? arg : `/${arg}`;
-        window.location.href = target;
+        window.location.href = arg.startsWith('/') ? arg : `/${arg}`;
       } else if (cmd === 'clear') {
         if (termOut) termOut.innerHTML = '';
       } else if (cmd === 'exit') {
         closeTerminal();
       } else {
-        appendLine(`Command not found in sandbox: ${cmd}. Type 'help'.`);
+        appendLine(`Unknown sandbox command: ${cmd}. Type 'help'.`);
       }
     });
 
-    // Konami code listener
     const konami = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
     let kPos = 0;
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeTerminal();
+        closeVnMode();
         const bootEl = document.getElementById('retro-boot-overlay');
         if (bootEl) bootEl.hidden = true;
       }
@@ -360,15 +603,15 @@ import { profile } from '../lib/siteData';
       }
     });
 
-    // Retro Boot Screen (Replayable via [Boot] button)
+    // 2010 Loading Screen
     const bootOverlay = document.getElementById('retro-boot-overlay');
     const bootLog = document.getElementById('boot-log');
+    const bootBar = document.getElementById('boot-progress-bar');
     const bootLines = [
-      'COPLAND OS / WIRED BIOS v1.0 ... OK',
-      'Checking static Astro content collections ... OK',
-      'Loading 5 retro theme stylesheets ... OK',
-      'Mounting /projects, /lab, /diary, /2d, /archive ... OK',
-      'Connection established: Connected to the Wired.',
+      'Loading sky scenery & cloud layers ... OK',
+      'Mounting 素晴らしき日々 (Wonderful Everyday) stylesheet ... OK',
+      'Initializing 10 project archive threads ... OK',
+      'Connecting to NAM\'S WIRED (2010 Edition) ... COMPLETE',
     ];
     let bootTimers = [];
     function runBoot() {
@@ -376,6 +619,7 @@ import { profile } from '../lib/siteData';
       bootTimers.forEach(clearTimeout);
       bootTimers = [];
       bootLog.innerHTML = '';
+      if (bootBar) bootBar.style.width = '0%';
       bootOverlay.hidden = false;
       bootLines.forEach((line, i) => {
         bootTimers.push(
@@ -383,13 +627,14 @@ import { profile } from '../lib/siteData';
             const p = document.createElement('div');
             p.textContent = `> ${line}`;
             bootLog.appendChild(p);
+            if (bootBar) bootBar.style.width = `${Math.round(((i + 1) / bootLines.length) * 100)}%`;
           }, i * 320),
         );
       });
       bootTimers.push(
         setTimeout(() => {
           bootOverlay.hidden = true;
-        }, bootLines.length * 320 + 700),
+        }, bootLines.length * 320 + 650),
       );
     }
     document.getElementById('boot-replay-btn')?.addEventListener('click', runBoot);

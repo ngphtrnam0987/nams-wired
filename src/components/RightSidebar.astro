@@ -1,25 +1,79 @@
 ---
 import { getProjectStats, profile } from '../lib/siteData';
+import { ATMOSPHERES, CHARACTER_SLOTS } from '../data/subahibiConfig';
 import StatusBadge from './StatusBadge.astro';
 
 const stats = await getProjectStats();
+const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
 ---
 
-<aside class="sidebar-right" aria-label="Status, Activity and Webring">
+<aside class="sidebar-right" aria-label="Today's Sky, Status and Webring">
+  <!-- Decorative Today's Sky Section -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: TODAY'S SKY</span>
+      <span class="jp-serif small">今日の空</span>
+    </div>
+    <div class="retro-box-body compact center">
+      <a href="/wonderful-everyday" title="Visit the Wonderful Everyday Sky Sanctuary">
+        <img
+          id="today-sky-img"
+          src={defaultAtmo.todaySkyImg}
+          alt={defaultAtmo.todaySkyCaption}
+          width="205"
+          height="128"
+          style="border: 1px solid var(--border-panel); display: block; margin: 0 auto;"
+        />
+      </a>
+      <div id="today-sky-caption" class="small mt-1">
+        <strong>{defaultAtmo.todaySkyCaption}</strong>
+      </div>
+      <div id="today-sky-atmo" class="small muted">{defaultAtmo.japaneseLabel}</div>
+    </div>
+  </section>
+
+  <!-- Layered Otonashi Ayana / Character Companion Panel -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: OBSERVER</span>
+      <span id="sidebar-char-jp" class="jp-serif small">音無 彩名</span>
+    </div>
+    <div class="sidebar-char-stage">
+      <div class="sidebar-char-caption">
+        <div id="sidebar-char-name" style="font-weight: bold;">Otonashi Ayana</div>
+        <div class="muted" style="font-size: 10px;">(Replacement Slot)</div>
+        <div class="mt-1" style="font-style: italic;">
+          "Every ordinary day leaves a trace in the sky."
+        </div>
+        <button type="button" id="open-vn-side-btn" class="retro-btn mt-1">
+          VN Mode &raquo;
+        </button>
+      </div>
+      <img
+        id="sidebar-char-img"
+        class="sidebar-char-img"
+        src={CHARACTER_SLOTS[1].sprite}
+        alt="Otonashi Ayana character replacement slot"
+        width="96"
+        height="144"
+      />
+    </div>
+  </section>
+
   <!-- Real-time Digital Clock -->
   <section class="retro-box">
     <div class="retro-box-head">
       <span>:: SYSTEM CLOCK</span>
     </div>
     <div class="retro-box-body compact center">
-      <div id="sidebar-clock-time" class="mono" style="font-size: 16px; font-weight: bold;">
+      <div id="sidebar-clock-time" class="mono" style="font-size: 15px; font-weight: bold;">
         --:--:--
       </div>
       <div id="sidebar-clock-date" class="small muted">Local Browser Time</div>
     </div>
   </section>
 
-  <!-- Visitor Statistics -->
+  <!-- Classic Visitor Counter -->
   <section class="retro-box">
     <div class="retro-box-head">
       <span>:: VISITOR COUNTER</span>
@@ -39,18 +93,19 @@ const stats = await getProjectStats();
     </div>
   </section>
 
-  <!-- Currently Listening -->
+  <!-- Retro Music Player -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: NOW PLAYING</span>
+      <span>:: MUSIC PLAYER</span>
+      <span class="jp-serif small">音楽</span>
     </div>
     <div class="retro-box-body compact">
       <div class="small">
-        <strong>Track:</strong> <span id="bgm-status-label">{profile.owner.currentlyListening}</span>
+        <strong>BGM:</strong> <span id="bgm-status-label">{profile.owner.currentlyListening}</span>
       </div>
       <div class="mt-1">
         <button type="button" class="retro-btn" id="sidebar-bgm-btn">
-          &#9834; Toggle Retro Synth (Off)
+          &#9834; Play Ambient Chime (Off)
         </button>
       </div>
     </div>
@@ -93,55 +148,15 @@ const stats = await getProjectStats();
     </div>
   </section>
 
-  <!-- Favorite Anime & VNs -->
-  <section class="retro-box">
-    <div class="retro-box-head">
-      <span>:: FAVORITE 2D</span>
-      <a href="/2d">More &raquo;</a>
-    </div>
-    <div class="retro-box-body compact">
-      <ul class="side-list">
-        {
-          profile.favoriteMedia.map((m) => (
-            <li>
-              <strong>{m.title}</strong>
-              <div class="muted">{m.type}</div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- Recommended Websites -->
-  <section class="retro-box">
-    <div class="retro-box-head">
-      <span>:: BOOKMARKS</span>
-    </div>
-    <div class="retro-box-body compact">
-      <ul class="side-list">
-        {
-          profile.recommendedSites.map((s) => (
-            <li>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.name}
-              </a>
-              <div class="muted">{s.desc}</div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
   <!-- Webring Navigation -->
   <section class="retro-box">
     <div class="retro-box-head">
       <span>:: WEBRING</span>
+      <span class="jp-serif small">輪</span>
     </div>
     <div class="retro-box-body compact center">
       <div class="small mb-1"><strong>{profile.webring.name}</strong></div>
-      <div style="display: flex; justify-content: space-between; gap: 4px;">
+      <div style="display: flex; justify-content: space-between; gap: 3px;">
         <a class="retro-btn" href={profile.webring.prev.url}>{profile.webring.prev.label}</a>
         <a class="retro-btn" href={profile.webring.hub.url}>{profile.webring.hub.label}</a>
         <a class="retro-btn" href={profile.webring.next.url}>{profile.webring.next.label}</a>
@@ -163,10 +178,10 @@ const stats = await getProjectStats();
         title="Click Wired-tan!"
         aria-label="Interact with Wired-tan pixel mascot"
       >
-        <img src="/assets/mascot.svg" alt="Wired-tan pixel mascot" width="64" height="64" />
+        <img src="/assets/mascot.svg" alt="Wired-tan pixel mascot" width="60" height="60" />
       </button>
       <div id="mascot-speech" class="small muted mt-1" aria-live="polite">
-        "Click me or enter Konami code!"
+        "Click me or launch VN Mode!"
       </div>
     </div>
   </section>

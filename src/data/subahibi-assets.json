@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-12-01T19:03:18.784Z",
+  "scenery": [
+    {
+      "id": "sky-cumulus-daylight",
+      "backgroundPath": "/assets/subahibi/backgrounds/sky-cumulus-daylight.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/sky-cumulus-daylight-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/sky-cumulus-daylight-banner.webp",
+      "bytes": 59138,
+      "atmosphere": "down-the-rabbit-hole",
+      "license": "CC0",
+      "author": "Unknown authorUnknown author",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASky_Clouds_Sea.jpg"
+    },
+    {
+      "id": "sky-summer-clouds-2",
+      "backgroundPath": "/assets/subahibi/backgrounds/sky-summer-clouds-2.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/sky-summer-clouds-2-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/sky-summer-clouds-2-banner.webp",
+      "bytes": 29186,
+      "atmosphere": "down-the-rabbit-hole",
+      "license": "CC BY 4.0",
+      "author": "W.carter",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACute_summer_cloud_over_Tuntorp%2C_Brastad.jpg"
+    },
+    {
+      "id": "sky-morning-forest",
+      "backgroundPath": "/assets/subahibi/backgrounds/sky-morning-forest.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/sky-morning-forest-thumb.webp",
+      "bannerPath": null,
+      "bytes": 228604,
+      "atmosphere": "wonderful-everyday",
+      "license": "CC0",
+      "author": "Unknown authorUnknown author",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASky_Forest_Clouds.jpg"
+    },
+    {
+      "id": "sunflowers-summer-sky",
+      "backgroundPath": "/assets/subahibi/backgrounds/sunflowers-summer-sky.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/sunflowers-summer-sky-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/sunflowers-summer-sky-banner.webp",
+      "bytes": 314040,
+      "atmosphere": "wonderful-everyday",
+      "license": "CC BY 2.0",
+      "author": "skyseeker",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_carpet_of_sunflowers._-_Flickr_-_skyseeker.jpg"
+    },
+    {
+      "id": "tokyo-rooftop-blue-sky",
+      "backgroundPath": "/assets/subahibi/backgrounds/tokyo-rooftop-blue-sky.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/tokyo-rooftop-blue-sky-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/tokyo-rooftop-blue-sky-banner.webp",
+      "bytes": 421914,
+      "atmosphere": "down-the-rabbit-hole",
+      "license": "CC BY-SA 4.0",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarunouchi_Central_Plaza_with_blue_sky%2C_Tokyo_station_and_Shin-Marunouchi_Building%2C_panoramic_view_from_JP_Tower%2C_Tokyo%2C_Japan.jpg"
+    },
+    {
+      "id": "tokyo-sky-terrace",
+      "backgroundPath": "/assets/subahibi/backgrounds/tokyo-sky-terrace.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/tokyo-sky-terrace-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/tokyo-sky-terrace-banner.webp",
+      "bytes": 434856,
+      "atmosphere": "wonderful-everyday",
+      "license": "CC0",
+      "author": "Syced",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AView_from_DiverCity_Tokyo_Plaza_rooftop_Sky_Terrace_2.jpg"
+    },
+    {
+      "id": "japanese-classroom-1",
+      "backgroundPath": "/assets/subahibi/backgrounds/japanese-classroom-1.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/japanese-classroom-1-thumb.webp",
+      "bannerPath": null,
+      "bytes": 126654,
+      "atmosphere": "wonderful-everyday",
+      "license": "CC BY-SA 2.0",
+      "author": "frwl",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJapanese_high_school_classroom.jpg"
+    },
+    {
+      "id": "japanese-classroom-2",
+      "backgroundPath": "/assets/subahibi/backgrounds/japanese-classroom-2.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/japanese-classroom-2-thumb.webp",
+      "bannerPath": null,
+      "bytes": 351338,
+      "atmosphere": "wonderful-everyday",
+      "license": "CC BY 3.0",
+      "author": "Douglas P Perkins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHitane_Elementary_School_classroom_2.jpg"
+    },
+    {
+      "id": "overcast-sky-japan",
+      "backgroundPath": "/assets/subahibi/backgrounds/overcast-sky-japan.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/overcast-sky-japan-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/overcast-sky-japan-banner.webp",
+      "bytes": 87904,
+      "atmosphere": "its-my-own-invention",
+      "license": "Public domain",
+      "author": "ジダネ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACloudy_Sky2.JPG"
+    },
+    {
+      "id": "sunset-clouds-japan-1",
+      "backgroundPath": "/assets/subahibi/backgrounds/sunset-clouds-japan-1.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/sunset-clouds-japan-1-thumb.webp",
+      "bannerPath": "/assets/subahibi/banners/sunset-clouds-japan-1-banner.webp",
+      "bytes": 59738,
+      "atmosphere": "looking-glass-insects",
+      "license": "CC BY 2.0",
+      "author": "Takeshi Kuboki from Amagasaki, Japan.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AClouds_at_sunset_-_Takeshi_DSC_8981_(5198543798).jpg"
+    },
+    {
+      "id": "sunset-clouds-japan-2",
+      "backgroundPath": "/assets/subahibi/backgrounds/sunset-clouds-japan-2.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/sunset-clouds-japan-2-thumb.webp",
+      "bannerPath": null,
+      "bytes": 28868,
+      "atmosphere": "looking-glass-insects",
+      "license": "CC BY-SA 2.0",
+      "author": "halfrain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACloudy_Sunset_in_Japan_(9222332810).jpg"
+    },
+    {
+      "id": "tokyo-night-skyline",
+      "backgroundPath": "/assets/subahibi/backgrounds/tokyo-night-skyline.webp",
+      "thumbnailPath": "/assets/subahibi/thumbnails/tokyo-night-skyline-thumb.webp",
+      "bannerPath": null,
+      "bytes": 172376,
+      "atmosphere": "its-my-own-invention",
+      "license": "CC BY 4.0",
+      "author": "David Kernan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMinato_City%2C_Tokyo%2C_Japan_(Night).jpg"
+    }
+  ],
+  "unauthorizedOfficialSlots": [
+    {
+      "id": "yuki-official-sprite",
+      "character": "Minakami Yuki (水上 由岐)",
+      "source": "KeroQ / Makura Official Site (https://www.keromakura.net/) & Frontwing International Release",
+      "status": "unauthorized-for-redistribution",
+      "reason": "KeroQ / Makura & Frontwing copyright guidelines permit personal desktop use only and prohibit redistributing, altering, or publicly hosting official game sprites, CGs, or promotional wallpapers on third-party websites without explicit permission.",
+      "replacementSlot": "/assets/subahibi/characters/yuki-slot.svg",
+      "portraitSlot": "/assets/subahibi/portraits/yuki-portrait.svg"
+    },
+    {
+      "id": "ayana-official-sprite",
+      "character": "Otonashi Ayana (音無 彩名)",
+      "source": "KeroQ / Makura Official Site (https://www.keromakura.net/)",
+      "status": "unauthorized-for-redistribution",
+      "reason": "Copyrighted commercial visual novel character artwork; redistribution not authorized.",
+      "replacementSlot": "/assets/subahibi/characters/ayana-slot.svg",
+      "portraitSlot": "/assets/subahibi/portraits/ayana-portrait.svg"
+    },
+    {
+      "id": "zakuro-official-sprite",
+      "character": "Takashima Zakuro (高島 ざくろ)",
+      "source": "KeroQ / Makura Official Site (https://www.keromakura.net/)",
+      "status": "unauthorized-for-redistribution",
+      "reason": "Copyrighted commercial visual novel character artwork; redistribution not authorized.",
+      "replacementSlot": "/assets/subahibi/characters/zakuro-slot.svg",
+      "portraitSlot": "/assets/subahibi/portraits/zakuro-portrait.svg"
+    },
+    {
+      "id": "tsukasa-official-sprite",
+      "character": "Wakatsuki Tsukasa (若槻 司)",
+      "source": "KeroQ / Makura Official Site (https://www.keromakura.net/)",
+      "status": "unauthorized-for-redistribution",
+      "reason": "Copyrighted commercial visual novel character artwork; redistribution not authorized.",
+      "replacementSlot": "/assets/subahibi/characters/tsukasa-slot.svg",
+      "portraitSlot": "/assets/subahibi/portraits/tsukasa-portrait.svg"
+    },
+    {
+      "id": "kagami-official-sprite",
+      "character": "Wakatsuki Kagami (若槻 鏡)",
+      "source": "KeroQ / Makura Official Site (https://www.keromakura.net/)",
+      "status": "unauthorized-for-redistribution",
+      "reason": "Copyrighted commercial visual novel character artwork; redistribution not authorized.",
+      "replacementSlot": "/assets/subahibi/characters/kagami-slot.svg",
+      "portraitSlot": "/assets/subahibi/portraits/kagami-portrait.svg"
+    }
+  ]
+}

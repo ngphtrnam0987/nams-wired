@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 480" width="320" height="480">
+  <path d="M98 112 C78 190 76 310 86 410 L234 410 C244 310 242 190 222 112 Z" fill="#181c28"/>
+  <!-- Twin braids -->
+  <rect x="82" y="210" width="20" height="175" rx="10" fill="#1e2436"/>
+  <rect x="218" y="210" width="20" height="175" rx="10" fill="#1e2436"/>
+  <circle cx="92" cy="368" r="7" fill="#94a3b8"/>
+  <circle cx="228" cy="368" r="7" fill="#94a3b8"/>
+  <rect x="145" y="186" width="30" height="34" rx="8" fill="#fceae0"/>
+  <path d="M96 244 C112 216 136 212 160 212 C184 212 208 216 224 244 L242 475 L78 475 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <path d="M116 220 L160 278 L204 220 L220 244 L160 294 L100 244 Z" fill="#334155"/>
+  <path d="M118 108 C118 74 202 74 202 108 L200 156 C198 182 178 196 160 196 C142 196 122 182 120 156 Z" fill="#fceae0"/>
+  <ellipse cx="140" cy="144" rx="8" ry="9" fill="#1e293b"/>
+  <ellipse cx="180" cy="144" rx="8" ry="9" fill="#1e293b"/>
+  <circle cx="137" cy="140" r="2.2" fill="#ffffff"/>
+  <circle cx="177" cy="140" r="2.2" fill="#ffffff"/>
+  <path d="M108 114 C112 66 208 66 212 114 C194 102 178 122 160 122 C142 122 126 102 108 114 Z" fill="#181c28"/>
+</svg>

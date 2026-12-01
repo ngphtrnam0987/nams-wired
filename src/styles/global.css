@@ -1,5 +1,6 @@
 /* ==========================================================================
-   NAM'S WIRED — Retro 2008–2014 3-Column Forum / Homepage Layout
+   NAM'S WIRED — Wonderful Everyday (2008–2012 Japanese VN Homepage) Layout
+   Centered 1100px 3-column layout, square corners, thin borders, layered art
    ========================================================================== */
 
 *,
@@ -15,14 +16,32 @@ html {
 
 body {
   margin: 0;
-  padding: 10px 8px 24px;
+  padding: 12px 8px 28px;
   font-family: var(--font-ui);
   font-size: 12px;
   line-height: 1.5;
   color: var(--text-main);
   background-color: var(--bg-outer);
-  background-image: var(--bg-pattern);
-  background-size: var(--bg-pattern-size);
+  background-image: linear-gradient(var(--bg-scrim), var(--bg-scrim)), var(--scenic-bg);
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+/* Subtle distortion scanlines in It's My Own Invention atmosphere */
+html[data-atmosphere="its-my-own-invention"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 a {
@@ -79,7 +98,10 @@ img {
   height: auto;
 }
 
-/* Skip link */
+.jp-serif {
+  font-family: var(--font-serif-jp);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -96,14 +118,16 @@ img {
   top: 8px;
 }
 
-/* Centered Fixed-Width Shell (1140px) */
+/* Centered 1100px Shell */
 .site-shell {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 1140px;
+  max-width: 1100px;
   margin: 0 auto;
   background: var(--bg-shell);
   border: 1px solid var(--border-outer);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 3px 16px rgba(10, 28, 56, 0.22);
 }
 
 /* Top Utility Strip */
@@ -125,7 +149,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .status-pill {
@@ -135,6 +159,7 @@ img {
   padding: 1px 6px;
   background: var(--bg-panel);
   border: 1px solid var(--border-panel);
+  color: var(--text-main);
   font-size: 11px;
 }
 
@@ -146,56 +171,55 @@ img {
   border: 1px solid #14532d;
 }
 
-/* Header Banner */
+/* Panoramic Visual Novel Header Banner */
 .site-banner {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  align-items: center;
-  padding: 12px 14px;
-  background: var(--banner-bg);
+  min-height: 186px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background-image: var(--banner-scenic);
+  background-size: cover;
+  background-position: center;
   color: var(--banner-text);
   border-bottom: 1px solid var(--border-outer);
   overflow: hidden;
 }
 
-.site-banner::after {
+.site-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  background: var(--banner-scrim);
   pointer-events: none;
+  z-index: 1;
 }
 
 .banner-brand {
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  max-width: 68%;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 3px;
 }
 
-.banner-emblem {
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 0, 0, 0.25);
-  padding: 2px;
+.banner-jp-title {
+  font-family: var(--font-serif-jp);
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: #fffde7;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 .banner-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: bold;
   letter-spacing: 1px;
   line-height: 1.15;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.65);
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.85);
 }
 
 .banner-title a {
@@ -204,31 +228,42 @@ img {
 }
 
 .banner-subtitle {
-  margin: 2px 0 0;
   font-size: 12px;
+  font-weight: bold;
   color: var(--banner-sub);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .banner-tagline {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 11px;
   font-style: italic;
-  opacity: 0.92;
+  color: #eef6ff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .banner-meta {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   text-align: right;
-  font-size: 11px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 6px 9px;
-  min-width: 190px;
+  font-size: 10.5px;
+  background: rgba(12, 24, 42, 0.72);
+  color: #f8fbff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 5px 8px;
+  margin-right: 138px;
 }
 
-.banner-meta-row {
-  margin: 2px 0;
+/* Layered Character Artwork in Header (never blocks text/nav) */
+.header-char-layer {
+  position: absolute;
+  right: 12px;
+  bottom: -6px;
+  height: 182px;
+  width: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
 /* Primary Compact Navigation Bar */
@@ -261,11 +296,11 @@ img {
 
 .nav-links a {
   display: block;
-  padding: 6px 10px;
+  padding: 6px 9px;
   color: var(--nav-text);
   text-decoration: none;
   font-weight: bold;
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .nav-links a:hover,
@@ -286,21 +321,20 @@ img {
   padding: 3px 2px;
 }
 
-/* Retro Controls & Buttons */
+/* Retro Controls & Buttons (Square corners, thin borders) */
 .retro-btn,
 button.retro-btn,
 a.retro-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: bold;
   color: var(--text-main);
   background: var(--bar-sub-grad);
   border: 1px solid var(--border-outer);
-  box-shadow: var(--shadow-box);
   cursor: pointer;
   text-decoration: none;
   line-height: 1.4;
@@ -314,7 +348,6 @@ a.retro-btn {
 .retro-btn.primary {
   background: var(--bar-grad);
   color: var(--bar-text);
-  border-color: var(--border-outer);
 }
 
 .retro-btn.active {
@@ -326,7 +359,7 @@ a.retro-btn {
 .retro-select,
 .retro-textarea {
   font-family: var(--font-ui);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-main);
   background: var(--bg-input);
   border: 1px solid var(--border-outer);
@@ -356,14 +389,14 @@ a.retro-btn {
 /* 3-Column Desktop Grid */
 .layout-grid {
   display: grid;
-  grid-template-columns: 225px minmax(0, 1fr) 230px;
+  grid-template-columns: 215px minmax(0, 1fr) 225px;
   gap: 8px;
   padding: 8px;
   align-items: start;
 }
 
 .layout-grid.two-col {
-  grid-template-columns: 225px minmax(0, 1fr);
+  grid-template-columns: 215px minmax(0, 1fr);
 }
 
 .sidebar-left,
@@ -375,11 +408,10 @@ a.retro-btn {
   min-width: 0;
 }
 
-/* Classic Forum / Window Box */
+/* Classic Ivory Panel Box */
 .retro-box {
   background: var(--bg-panel);
   border: 1px solid var(--border-panel);
-  box-shadow: var(--shadow-box);
 }
 
 .retro-box-head {
@@ -390,10 +422,9 @@ a.retro-btn {
   padding: 4px 8px;
   background: var(--bar-grad);
   color: var(--bar-text);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: bold;
   border-bottom: 1px solid var(--border-outer);
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 .retro-box-head a {
@@ -416,6 +447,54 @@ a.retro-btn {
 
 .retro-box-body.compact {
   padding: 6px 8px;
+}
+
+/* Visual Novel Dialogue Box */
+.vn-dialogue-box {
+  position: relative;
+  background: var(--vn-box-bg);
+  border: 1px solid var(--vn-box-border);
+  box-shadow: inset 0 0 0 2px var(--border-inner);
+  padding: 10px 12px;
+}
+
+.vn-speaker-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-bottom: 5px;
+  background: var(--bar-grad);
+  color: var(--bar-text);
+  font-weight: bold;
+  font-size: 11px;
+  border: 1px solid var(--border-outer);
+}
+
+/* Sidebar Character Companion Layer */
+.sidebar-char-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-panel);
+  background: linear-gradient(180deg, rgba(135, 206, 250, 0.25) 0%, var(--bg-panel-alt) 100%);
+  padding: 6px 8px 0;
+  min-height: 165px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.sidebar-char-caption {
+  align-self: flex-start;
+  max-width: 58%;
+  font-size: 10.5px;
+  z-index: 2;
+}
+
+.sidebar-char-img {
+  width: 96px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  pointer-events: none;
 }
 
 /* Classic Forum Tables */
@@ -515,17 +594,11 @@ a.retro-btn {
 .status-planned { color: #0f766e; background: #ccfbf1; }
 .status-unknown { color: #52525b; background: #f4f4f5; }
 
-html[data-theme="wired-terminal"] .status-badge {
-  background: #0c1711;
+html[data-atmosphere="its-my-own-invention"] .status-badge {
+  background: #141c26;
 }
-html[data-theme="wired-terminal"] .status-released { color: #5ef295; }
-html[data-theme="wired-terminal"] .status-active { color: #67e8f9; }
-html[data-theme="wired-terminal"] .status-in-development { color: #fbbf24; }
-html[data-theme="wired-terminal"] .status-experimental { color: #f472b6; }
-html[data-theme="wired-terminal"] .status-on-hold { color: #facc15; }
-html[data-theme="wired-terminal"] .status-archived { color: #94a3b8; }
-html[data-theme="wired-terminal"] .status-planned { color: #2dd4bf; }
-html[data-theme="wired-terminal"] .status-unknown { color: #a1a1aa; }
+html[data-atmosphere="its-my-own-invention"] .status-experimental { color: #d8b4fe; }
+html[data-atmosphere="its-my-own-invention"] .status-unknown { color: #cbd5e1; }
 
 /* 88x31 Badge Grid */
 .badge-88x31-grid {
@@ -550,7 +623,7 @@ html[data-theme="wired-terminal"] .status-unknown { color: #a1a1aa; }
   gap: 1px;
   background: #0b0e12;
   padding: 2px 3px;
-  border: 1px inset var(--border-outer);
+  border: 1px solid var(--border-outer);
 }
 
 .hit-digit {
@@ -560,30 +633,49 @@ html[data-theme="wired-terminal"] .status-unknown { color: #a1a1aa; }
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: bold;
-  color: #6ee7b7;
+  color: #93c5fd;
   background: #141c24;
   border: 1px solid #243240;
 }
 
 /* Profile Card */
 .avatar-frame {
-  width: 96px;
-  height: 96px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto 6px;
   border: 1px solid var(--border-outer);
   background: var(--bg-panel-alt);
-  padding: 3px;
+  padding: 2px;
 }
 
-/* Footer */
+/* Footer with Panoramic Scenery */
 .site-footer {
   margin-top: 4px;
-  padding: 10px 12px;
-  background: var(--bar-sub-grad);
   border-top: 1px solid var(--border-outer);
-  text-align: center;
-  font-size: 11px;
+  background: var(--bar-sub-grad);
   color: var(--bar-sub-text);
+  font-size: 11px;
+  text-align: center;
+}
+
+.footer-panorama {
+  height: 54px;
+  background-image: var(--footer-scenic);
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border-panel);
+  position: relative;
+}
+
+.footer-panorama::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 36, 64, 0.38) 100%);
+}
+
+.footer-body {
+  padding: 9px 12px;
 }
 
 .footer-links {
@@ -610,13 +702,81 @@ html.crt-enabled body::after {
   );
 }
 
-/* Modal / Overlay (Secret Terminal & Boot Screen) */
+/* Fullscreen Visual Novel Mode Overlay */
+.vn-mode-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10005;
+  background-color: #0d1b2a;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+}
+
+.vn-mode-overlay[hidden] {
+  display: none;
+}
+
+.vn-mode-char {
+  position: absolute;
+  bottom: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 62vh;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+}
+
+.vn-mode-ui {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(250, 252, 255, 0.94);
+  color: #162436;
+  border: 2px solid #4a82bd;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  padding: 12px 14px;
+}
+
+.vn-mode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  border-top: 1px solid #cbdcf0;
+  padding-top: 8px;
+}
+
+.vn-backlog-box {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: rgba(15, 28, 46, 0.94);
+  color: #eef6ff;
+  border: 1px solid #6aa2db;
+  padding: 10px;
+  font-size: 11.5px;
+}
+
+/* Modal / Overlay (Secret Terminal & 2010 Loading Screen) */
 .wired-overlay {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(2, 8, 5, 0.92);
-  color: #7dffab;
+  background: rgba(8, 22, 40, 0.92);
+  color: #e8f4ff;
   font-family: var(--font-mono);
   display: flex;
   align-items: center;
@@ -631,9 +791,9 @@ html.crt-enabled body::after {
 .wired-terminal-window {
   width: 100%;
   max-width: 680px;
-  background: #050b07;
-  border: 2px solid #2f8550;
-  box-shadow: 0 0 24px rgba(47, 133, 80, 0.35);
+  background: #0b1624;
+  border: 2px solid #5b93cc;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
 }
 
 .wired-terminal-head {
@@ -641,8 +801,8 @@ html.crt-enabled body::after {
   justify-content: space-between;
   align-items: center;
   padding: 6px 10px;
-  background: #102a1a;
-  border-bottom: 1px solid #2f8550;
+  background: #17304d;
+  border-bottom: 1px solid #5b93cc;
   font-weight: bold;
   font-size: 12px;
 }
@@ -660,15 +820,15 @@ html.crt-enabled body::after {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  border-top: 1px solid #1e5232;
-  background: #08120c;
+  border-top: 1px solid #2b4e78;
+  background: #08101c;
 }
 
 .wired-terminal-input {
   flex: 1;
   background: transparent;
   border: 0;
-  color: #9effc1;
+  color: #bde0ff;
   font-family: var(--font-mono);
   font-size: 12px;
   outline: none;
@@ -743,7 +903,7 @@ html.crt-enabled body::after {
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .layout-grid {
-    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-columns: 205px minmax(0, 1fr);
   }
   .sidebar-right {
     grid-column: 1 / -1;
@@ -751,17 +911,36 @@ html.crt-enabled body::after {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 8px;
   }
+  .banner-meta {
+    margin-right: 116px;
+  }
+  .header-char-layer {
+    height: 160px;
+  }
 }
 
 @media (max-width: 740px) {
   body {
     padding: 4px;
+    background-attachment: scroll;
   }
   .site-banner {
-    grid-template-columns: 1fr;
+    min-height: 154px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .banner-brand {
+    max-width: 76%;
   }
   .banner-meta {
     text-align: left;
+    margin-right: 0;
+  }
+  .header-char-layer {
+    height: 136px;
+    right: 4px;
   }
   .layout-grid,
   .layout-grid.two-col {

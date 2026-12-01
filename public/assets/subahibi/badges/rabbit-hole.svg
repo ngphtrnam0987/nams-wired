@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#2563eb"/>
+  <rect x="6" y="6" width="16" height="6" fill="#ffffff"/>
+  <rect x="10" y="3" width="8" height="4" fill="#ffffff"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#93c5fd"/>
+  <text x="26" y="13" font-family="Verdana, sans-serif" font-size="7.5" font-weight="bold" fill="#ffffff">DOWN THE</text>
+  <text x="26" y="24" font-family="Verdana, sans-serif" font-size="7.5" font-weight="bold" fill="#fef08a">RABBIT-HOLE</text>
+</svg>

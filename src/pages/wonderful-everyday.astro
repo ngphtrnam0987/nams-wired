@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CHARACTER_SLOTS, SCENERY_LIST } from '../data/subahibiConfig';
+
+const skyOptions = SCENERY_LIST.slice(0, 6);
+const reflectiveMessages = [
+  "Look up. Even on an ordinary day, the sky never repeats the exact same clouds twice.",
+  "A personal homepage is a quiet rooftop where you leave notes for people who wander off the beaten path.",
+  "Some things disappear from the Internet. Others remain — archived in plain HTML, memories, and blue skies.",
+  "Perhaps this little website is enough.",
+];
+---
+
+<BaseLayout
+  title="Wonderful Everyday Sanctuary — NAM'S WIRED"
+  description="Hidden /wonderful-everyday digital sky sanctuary with interactive scenery and reflections."
+  activePath="/wonderful-everyday"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: '素晴らしき日々 // Sky Sanctuary' },
+  ]}
+>
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>:: WONDERFUL EVERYDAY SANCTUARY</span>
+      <span class="jp-serif small">素晴らしき日々 // 秘密の屋上</span>
+    </div>
+    <div class="retro-box-body">
+      <!-- Interactive Sky Stage -->
+      <div
+        id="sanctuary-stage"
+        style={`position: relative; min-height: 290px; border: 1px solid var(--border-outer); background-image: url('${skyOptions[1].backgroundPath}'); background-size: cover; background-position: center; display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 10px;`}
+      >
+        <div
+          style="position: relative; z-index: 2; width: 100%; padding: 10px 12px; background: rgba(255, 255, 248, 0.90); color: #162436; border-top: 1px solid var(--border-outer);"
+        >
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px;">
+            <span id="sanctuary-speaker" class="vn-speaker-tag">{CHARACTER_SLOTS[0].name} ({CHARACTER_SLOTS[0].jpName})</span>
+            <button type="button" id="sanctuary-next-msg" class="retro-btn primary">Next Reflection &raquo;</button>
+          </div>
+          <p id="sanctuary-quote" style="margin: 0; font-size: 12.5px;">
+            "{reflectiveMessages[0]}"
+          </p>
+        </div>
+        <img
+          id="sanctuary-char"
+          src={CHARACTER_SLOTS[0].sprite}
+          alt={CHARACTER_SLOTS[0].name}
+          style="position: absolute; right: 14px; bottom: 68px; height: 215px; width: auto; pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));"
+        />
+      </div>
+
+      <!-- Controls: Switch Sky & Character Slot -->
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px;"
+      >
+        <div class="retro-box">
+          <div class="retro-box-subhead">:: SELECT SKY SCENERY</div>
+          <div class="retro-box-body compact">
+            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+              {
+                skyOptions.map((s) => (
+                  <button
+                    type="button"
+                    class="retro-btn sanctuary-sky-btn"
+                    data-bg={s.backgroundPath}
+                    data-credit={`${s.license} — ${s.author}`}
+                  >
+                    {s.id}
+                  </button>
+                ))
+              }
+            </div>
+            <div id="sanctuary-credit" class="small muted mt-1">
+              License: {skyOptions[1].license} ({skyOptions[1].author})
+            </div>
+          </div>
+        </div>
+
+        <div class="retro-box">
+          <div class="retro-box-subhead">:: CHARACTER REPLACEMENT SLOT</div>
+          <div class="retro-box-body compact">
+            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+              {
+                CHARACTER_SLOTS.map((c) => (
+                  <button
+                    type="button"
+                    class="retro-btn sanctuary-char-btn"
+                    data-sprite={c.sprite}
+                    data-label={`${c.name} (${c.jpName})`}
+                  >
+                    {c.name}
+                  </button>
+                ))
+              }
+            </div>
+            <div class="small muted mt-1">
+              Original fallback illustrations; see <code>ASSET_CREDITS.md</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <button
+          type="button"
+          class="retro-btn primary"
+          onclick="document.getElementById('open-vn-btn')?.click()"
+        >
+          Open Fullscreen VN Mode
+        </button>
+        <a class="retro-btn" href="/">Return Home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ reflectiveMessages }}>
+  (function () {
+    const stage = document.getElementById('sanctuary-stage');
+    const credit = document.getElementById('sanctuary-credit');
+    const charImg = document.getElementById('sanctuary-char');
+    const speaker = document.getElementById('sanctuary-speaker');
+    const quoteEl = document.getElementById('sanctuary-quote');
+    let msgIdx = 0;
+
+    document.querySelectorAll('.sanctuary-sky-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bg = btn.getAttribute('data-bg');
+        const cr = btn.getAttribute('data-credit');
+        if (stage && bg) stage.style.backgroundImage = `url('${bg}')`;
+        if (credit && cr) credit.textContent = `License: ${cr}`;
+      });
+    });
+
+    document.querySelectorAll('.sanctuary-char-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sp = btn.getAttribute('data-sprite');
+        const lbl = btn.getAttribute('data-label');
+        if (charImg && sp) charImg.src = sp;
+        if (speaker && lbl) speaker.textContent = lbl;
+      });
+    });
+
+    document.getElementById('sanctuary-next-msg')?.addEventListener('click', () => {
+      msgIdx = (msgIdx + 1) % reflectiveMessages.length;
+      if (quoteEl) quoteEl.textContent = `"${reflectiveMessages[msgIdx]}"`;
+    });
+  })();
+</script>

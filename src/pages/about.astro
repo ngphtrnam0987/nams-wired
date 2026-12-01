@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BADGES_88X31, profile } from '../lib/siteData';
+import { SUBAHIBI_BADGES, UNAUTHORIZED_SLOTS } from '../data/subahibiConfig';
 ---
 
 <BaseLayout
@@ -60,10 +61,24 @@ import { BADGES_88X31, profile } from '../lib/siteData';
             <code style="flex: 1;">&lt;a href="https://nams-wired.pages.dev"&gt;&lt;img src="https://nams-wired.pages.dev/assets/badges/nams-wired.svg" alt="NAM'S WIRED" width="88" height="31" /&gt;&lt;/a&gt;</code>
           </div>
           <div class="badge-88x31-grid mt-2">
-            {BADGES_88X31.map((b) => (
+            {[...SUBAHIBI_BADGES, ...BADGES_88X31].map((b) => (
               <img class="badge-88x31" src={b.src} alt={b.alt} width="88" height="31" />
             ))}
           </div>
+        </div>
+      </div>
+
+      <div class="retro-box mb-2">
+        <div class="retro-box-subhead">:: ASSET LICENSING &amp; REPLACEMENT SLOTS</div>
+        <div class="retro-box-body compact small">
+          <p style="margin-top: 0;">
+            Scenic sky, rooftop, classroom, sunset, and night backgrounds use verified{' '}
+            <strong>CC0 / Public Domain / CC-BY / CC-BY-SA</strong> Wikimedia Commons photography
+            (documented in <code>ASSET_CREDITS.md</code>). Official KeroQ / Makura &amp; Frontwing
+            character sprites are not redistributed without permission; instead,{' '}
+            {UNAUTHORIZED_SLOTS.length} original replacement slots are integrated cleanly via CSS
+            layering.
+          </p>
         </div>
       </div>
 

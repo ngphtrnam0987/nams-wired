@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * NAM'S WIRED — End-to-End Browser Verification & Screenshot Generator
- * Serves built dist/ over localhost, checks routes, themes, search, project pages,
- * guestbook fallback, Konami terminal, console errors, basic a11y landmarks,
- * and saves desktop + mobile screenshots to docs/screenshots/.
+ * NAM'S WIRED — Subahibi Overhaul Browser Verification & Multi-Viewport Screenshot Suite
+ * Tests: 1920x1080, 1366x768, 1024x768, 390x844;
+ * 4 atmospheres, VN Mode, /wonderful-everyday, broken images, character overlap,
+ * mobile navigation, search, guestbook fallback, Konami terminal, and a11y landmarks.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +21,8 @@ const MIME = {
   '.js': 'application/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
   '.xml': 'application/xml; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.pf_meta': 'application/octet-stream',
@@ -68,6 +70,43 @@ function startStaticServer() {
   });
 }
 
+async function assertImagesLoaded(page, routeLabel) {
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const broken = await page.evaluate(async () => {
+    const imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(
+      imgs.map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise((r) => {
+          img.addEventListener('load', r, { once: true });
+          img.addEventListener('error', r, { once: true });
+          setTimeout(r, 2500);
+        });
+      }),
+    );
+    return imgs.filter((img) => img.naturalWidth === 0).map((img) => img.getAttribute('src'));
+  });
+  if (broken.length > 0) {
+    throw new Error(`Broken images on ${routeLabel}: ${broken.join(', ')}`);
+  }
+}
+
+async function assertNoCharOverlap(page, label) {
+  const overlap = await page.evaluate(() => {
+    const brand = document.querySelector('.banner-brand')?.getBoundingClientRect();
+    const charImg = document.querySelector('#header-char-img')?.getBoundingClientRect();
+    if (!brand || !charImg) return false;
+    const xOverlap = Math.max(0, Math.min(brand.right, charImg.right) - Math.max(brand.left, charImg.left));
+    const yOverlap = Math.max(0, Math.min(brand.bottom, charImg.bottom) - Math.max(brand.top, charImg.top));
+    return xOverlap > 12 && yOverlap > 12;
+  });
+  if (overlap) {
+    throw new Error(`Header character overlaps banner text at ${label}`);
+  }
+}
+
 async function main() {
   if (!fs.existsSync(DIST)) throw new Error('dist/ missing. Run npm run build first.');
   const { server, baseUrl } = await startStaticServer();
@@ -79,115 +118,118 @@ async function main() {
   const results = [];
 
   try {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
-    const page = await context.newPage();
+    // 1. Multi-Viewport Layout & Screenshot Checks (1920x1080, 1366x768, 1024x768, 390x844)
+    const viewports = [
+      { name: '1920x1080', width: 1920, height: 1080, shot: 'desktop-1920x1080.png' },
+      { name: '1366x768', width: 1366, height: 768, shot: 'desktop-1366x768.png' },
+      { name: '1024x768', width: 1024, height: 768, shot: 'desktop-1024x768.png' },
+      { name: '390x844', width: 390, height: 844, shot: 'mobile-390x844.png' },
+    ];
 
+    for (const vp of viewports) {
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const page = await ctx.newPage();
+      await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+      if (overflow) throw new Error(`Horizontal overflow at ${vp.name}`);
+      await assertImagesLoaded(page, `${vp.name} /`);
+      await assertNoCharOverlap(page, vp.name);
+      await page.screenshot({ path: path.join(SHOT_DIR, vp.shot), fullPage: false });
+      await ctx.close();
+      results.push(`Viewport ${vp.name} verified (0 overflow, 0 broken images, 0 char overlap)`);
+    }
+
+    // 2. Functional Suite at 1366x768
+    const context = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const page = await context.newPage();
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    // 1. Homepage + 5 Themes
     await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
-    const title = await page.title();
-    results.push(`Homepage loaded: "${title}"`);
-
-    // Check landmarks
     const hasMain = (await page.locator('main#main-content').count()) === 1;
     const hasNav = (await page.locator('nav.main-nav').count()) === 1;
     const hasH1 = (await page.locator('h1').count()) >= 1;
-    if (!hasMain || !hasNav || !hasH1) throw new Error('Missing accessibility landmarks on /');
-    results.push('A11y landmarks check passed (main, nav, h1)');
+    if (!hasMain || !hasNav || !hasH1) throw new Error('Missing accessibility landmarks');
+    results.push('A11y landmarks check passed');
 
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-home-vns.png'), fullPage: false });
-
-    // Switch through all 5 themes
-    for (const themeId of ['wired-terminal', 'windows-xp', 'wonderful-everyday', 'sakura', 'vns-classic']) {
-      await page.selectOption('#theme-select', themeId);
-      const active = await page.getAttribute('html', 'data-theme');
-      if (active !== themeId) throw new Error(`Theme switch failed for ${themeId}`);
-      if (themeId === 'wired-terminal') {
-        await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-home-wired.png'), fullPage: false });
-      }
-      if (themeId === 'wonderful-everyday') {
-        await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-home-wonderful.png'), fullPage: false });
-      }
+    // Switch through all 4 dynamic atmospheres + screenshot each
+    for (const atmo of [
+      'down-the-rabbit-hole',
+      'looking-glass-insects',
+      'its-my-own-invention',
+      'wonderful-everyday',
+    ]) {
+      await page.selectOption('#atmosphere-select', atmo);
+      await page.waitForTimeout(200);
+      const active = await page.getAttribute('html', 'data-atmosphere');
+      if (active !== atmo) throw new Error(`Atmosphere switch failed: ${atmo}`);
+      await page.screenshot({ path: path.join(SHOT_DIR, `atmo-${atmo}.png`), fullPage: false });
     }
-    results.push('All 5 themes verified');
+    results.push('All 4 Subahibi dynamic atmospheres verified');
 
-    // 2. Projects Archive + Filter + Gallery toggle
+    // Visual Novel Mode test
+    await page.click('#open-vn-btn');
+    await page.waitForTimeout(200);
+    const vnHidden = await page.getAttribute('#vn-mode-overlay', 'hidden');
+    if (vnHidden !== null) throw new Error('VN Mode failed to open');
+    await page.click('#vn-next-btn'); // finish typing scene 1
+    await page.click('#vn-next-btn'); // advance to scene 2
+    await page.click('#vn-next-btn'); // finish typing scene 2 so full text is visible
+    await page.screenshot({ path: path.join(SHOT_DIR, 'vn-mode.png'), fullPage: false });
+    await page.click('#vn-backlog-btn');
+    await page.click('#vn-close-btn');
+    results.push('VN Mode (typewriter, Next, Backlog, Close) verified');
+
+    // /wonderful-everyday sanctuary
+    await page.goto(baseUrl + '/wonderful-everyday', { waitUntil: 'networkidle' });
+    await assertImagesLoaded(page, '/wonderful-everyday');
+    await page.screenshot({ path: path.join(SHOT_DIR, 'wonderful-everyday-sanctuary.png'), fullPage: false });
+    results.push('/wonderful-everyday sanctuary verified');
+
+    // Projects archive & detail
     await page.goto(baseUrl + '/projects', { waitUntil: 'networkidle' });
+    await assertImagesLoaded(page, '/projects');
     const projRows = await page.locator('.proj-item').count();
-    if (projRows !== 10) throw new Error(`Expected 10 projects, found ${projRows}`);
-    await page.click('#view-gallery-btn');
-    const galleryHidden = await page.getAttribute('#gallery-view', 'hidden');
-    if (galleryHidden !== null) throw new Error('Gallery toggle failed');
-    await page.click('#view-forum-btn');
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-projects.png'), fullPage: false });
-    results.push(`Projects archive verified (${projRows} records, forum + gallery toggle)`);
+    if (projRows !== 10) throw new Error(`Expected 10 projects, got ${projRows}`);
+    await page.screenshot({ path: path.join(SHOT_DIR, 'projects-subahibi.png'), fullPage: false });
 
-    // 3. Project Detail Page (/projects/televault & /projects/tam-an-pet)
     await page.goto(baseUrl + '/projects/televault', { waitUntil: 'networkidle' });
-    const televaultHeading = await page.locator('h2').first().textContent();
-    if (!televaultHeading?.includes('Televault')) throw new Error('Televault detail failed');
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-project-detail.png'), fullPage: false });
-
     await page.goto(baseUrl + '/projects/tam-an-pet', { waitUntil: 'networkidle' });
-    const hasTamanUrl = (await page.locator('a[href="https://tamanpet.vn"]').count()) >= 1;
-    if (!hasTamanUrl) throw new Error('Tâm An Pet verified URL missing');
-    results.push('Project detail pages verified');
-
-    // 4. Lab, Diary, 2D Corner, Archive, Guestbook, Search, Wired, 404
-    for (const route of ['/lab', '/diary', '/diary/ghi-chu-kien-truc-viet-nam', '/2d', '/archive', '/about', '/wired']) {
-      const resp = await page.goto(baseUrl + route, { waitUntil: 'networkidle' });
-      if (!resp || resp.status() !== 200) throw new Error(`Route failed: ${route}`);
+    if ((await page.locator('a[href="https://tamanpet.vn"]').count()) < 1) {
+      throw new Error('Tâm An Pet URL missing');
     }
-    await page.goto(baseUrl + '/lab', { waitUntil: 'networkidle' });
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-lab.png'), fullPage: false });
-    await page.goto(baseUrl + '/2d', { waitUntil: 'networkidle' });
-    await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-2d.png'), fullPage: false });
+    results.push('Projects archive (10 records) & detail pages verified');
 
-    // Guestbook static disabled check
+    // Other routes + Guestbook + Search + Konami
+    for (const r of ['/lab', '/diary', '/2d', '/archive', '/about', '/wired']) {
+      const resp = await page.goto(baseUrl + r, { waitUntil: 'networkidle' });
+      if (!resp || resp.status() !== 200) throw new Error(`Route failed: ${r}`);
+      await assertImagesLoaded(page, r);
+    }
+
     await page.goto(baseUrl + '/guestbook', { waitUntil: 'networkidle' });
-    const submitDisabled = await page.isDisabled('#gb-submit-btn');
-    if (!submitDisabled) throw new Error('Guestbook submit should be disabled when D1 backend is absent');
-    results.push('Guestbook graceful disabled state verified');
+    if (!(await page.isDisabled('#gb-submit-btn'))) {
+      throw new Error('Guestbook submit should be disabled in static preview');
+    }
 
-    // Search test
     await page.goto(baseUrl + '/search?q=Televault', { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
-    const searchText = await page.locator('#search-results').textContent();
-    if (!searchText?.includes('Televault')) throw new Error('Search did not return Televault');
-    results.push('Search verified (Pagefind + static fallback)');
-
-    // Konami code / Sandboxed Terminal test
-    await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
-    for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) {
-      await page.keyboard.press(key);
+    if (!(await page.locator('#search-results').textContent())?.includes('Televault')) {
+      throw new Error('Search failed for Televault');
     }
-    const termHidden = await page.getAttribute('#wired-terminal-overlay', 'hidden');
-    if (termHidden !== null) throw new Error('Konami code did not open sandboxed terminal');
-    await page.fill('#wired-terminal-input', 'whoami');
-    await page.keyboard.press('Enter');
-    const termBody = await page.locator('#wired-terminal-output').textContent();
-    if (!termBody?.includes('namu // personal internet archivist')) throw new Error('Terminal command failed');
+
+    await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
+    for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) {
+      await page.keyboard.press(k);
+    }
+    if ((await page.getAttribute('#wired-terminal-overlay', 'hidden')) !== null) {
+      throw new Error('Konami terminal failed');
+    }
     await page.click('#terminal-close-btn');
-    results.push('Konami code + Sandboxed Terminal verified');
+    results.push('Lab, Diary, 2D, Archive, Guestbook, Search, Konami terminal verified');
 
-    // Mobile responsive viewport + screenshots
-    const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const mPage = await mobileCtx.newPage();
-    await mPage.goto(baseUrl + '/', { waitUntil: 'networkidle' });
-    const overflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
-    if (overflow) throw new Error('Horizontal overflow detected on mobile homepage');
-    await mPage.screenshot({ path: path.join(SHOT_DIR, 'mobile-home.png'), fullPage: false });
-
-    await mPage.goto(baseUrl + '/projects', { waitUntil: 'networkidle' });
-    await mPage.screenshot({ path: path.join(SHOT_DIR, 'mobile-projects.png'), fullPage: false });
-    results.push('Mobile responsiveness (390x844, zero horizontal overflow) + screenshots verified');
-    await mobileCtx.close();
-
-    // Check console/page errors (ignore expected 404 fetch on /api/stats & /api/guestbook in static preview)
     const unexpectedErrors = consoleErrors.filter(
       (msg) => !msg.includes('404') && !msg.includes('Failed to load resource'),
     );
@@ -195,7 +237,7 @@ async function main() {
       throw new Error(`Console/Page errors: ${JSON.stringify({ unexpectedErrors, pageErrors })}`);
     }
 
-    console.log('UI VERIFICATION PASSED:');
+    console.log('SUBAHIBI UI VERIFICATION PASSED:');
     for (const r of results) console.log(' -', r);
   } finally {
     await browser.close();

@@ -25,6 +25,9 @@ jobs:
       - name: Scan for exposed secrets
         run: npm run check:secrets
 
+      - name: Validate licensed assets
+        run: npm run validate-assets
+
       - name: Type check & Astro check
         run: npm run check
 

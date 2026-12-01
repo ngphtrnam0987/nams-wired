@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="ppAyana" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c446e"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#ppAyana)"/>
+  <path d="M31 40 C22 72 22 100 28 120 L92 120 C98 100 98 72 89 40 C82 22 38 22 31 40 Z" fill="#1a162b"/>
+  <path d="M35 96 C43 82 77 82 85 96 L93 120 L27 120 Z" fill="#f5f3fa" stroke="#7c6e9e" stroke-width="1.5"/>
+  <path d="M43 86 L60 109 L77 86" fill="#342d52"/>
+  <polygon points="60,104 52,113 60,109 68,113" fill="#a78bfa"/>
+  <path d="M40 46 C40 30 80 30 80 46 L79 65 C77 77 68 83 60 83 C52 83 43 77 41 65 Z" fill="#fcebe2"/>
+  <ellipse cx="51" cy="59" rx="3.5" ry="4" fill="#2d234a"/>
+  <ellipse cx="69" cy="59" rx="3.5" ry="4" fill="#2d234a"/>
+  <circle cx="51" cy="60" r="2" fill="#8b5cf6"/>
+  <circle cx="69" cy="60" r="2" fill="#8b5cf6"/>
+  <circle cx="49.5" cy="57" r="1.2" fill="#ffffff"/>
+  <circle cx="67.5" cy="57" r="1.2" fill="#ffffff"/>
+  <line x1="57" y1="74" x2="63" y2="74" stroke="#b97b74" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M37 47 C41 25 79 25 83 47 L73 53 L60 55 L47 53 Z" fill="#1a162b"/>
+</svg>
