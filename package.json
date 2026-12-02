@@ -16,7 +16,9 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "download-assets": "node scripts/download-assets.mjs",
     "optimize-assets": "node scripts/optimize-assets.mjs",
-    "validate-assets": "node scripts/validate-assets.mjs"
+    "validate-assets": "node scripts/validate-assets.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=namuhibi --branch=main",
+    "deploy:backup": "npm run build && wrangler pages deploy dist --project-name=nams-wired --branch=main"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

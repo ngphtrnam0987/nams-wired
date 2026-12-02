@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://nams-wired.pages.dev',
+  site: 'https://namuhibi.pages.dev',
   output: 'static',
   integrations: [mdx(), sitemap()],
   markdown: {

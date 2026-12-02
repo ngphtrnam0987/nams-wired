@@ -28,7 +28,8 @@ const {
   showRightSidebar = true,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nams-wired.pages.dev');
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://namuhibi.pages.dev');
+const ogImageUrl = new URL('/assets/subahibi/banners/subahibi-subahibi-hero-logo-banner.webp', canonicalUrl).href;
 const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
 ---
 
@@ -42,6 +43,12 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="NAM'S WIRED Dev Diary RSS" href="/rss.xml" />
     <link rel="canonical" href={canonicalUrl.href} />
+    <meta property="og:site_name" content={`${profile.siteName} — 素晴らしき日々`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={ogImageUrl} />
     <script is:inline>
       try {
         const auto = localStorage.getItem('nams_wired_atmosphere_auto') === '1';

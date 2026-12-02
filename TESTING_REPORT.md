@@ -1,8 +1,8 @@
 # Testing Report — NAM'S WIRED (Subahibi Complete Visual Overhaul)
 
-**Date:** 2026-12-02  
+**Date:** 2026-12-03  
 **Build Version:** `v1.0.0-wired` (Wonderful Everyday Edition)  
-**Production URL:** https://nams-wired.pages.dev/
+**Production URL:** https://namuhibi.pages.dev/ (Backup: https://nams-wired.pages.dev/)
 
 ---
 

@@ -2,7 +2,7 @@
 
 > *"The Internet was once a place, not a feed."*
 
-**NAM'S WIRED** is a static-first personal website, project archive, experimental laboratory, bilingual development diary, and nostalgic 2008–2014 anime Internet sanctuary built with **Astro 5**, **TypeScript**, **Markdown/MDX**, **Pagefind**, and **Cloudflare Pages + D1 + Turnstile**.
+**NAM'S WIRED** (`https://namuhibi.pages.dev/`, backup at `https://nams-wired.pages.dev/`) is a static-first personal website, project archive, experimental laboratory, bilingual development diary, and nostalgic 2008–2012 Japanese visual novel fan homepage built with **Astro 5**, **TypeScript**, **Markdown/MDX**, **Pagefind**, and **Cloudflare Pages + D1 + Turnstile**.
 
 ---
 
@@ -97,8 +97,8 @@ To enable live guestbook submissions and D1 visitor statistics:
 4. Configure Cloudflare Turnstile keys in Cloudflare Pages (`TURNSTILE_SITE_KEY` as variable, `TURNSTILE_SECRET_KEY` as secret — see `.env.example`).
 5. Deploy:
    ```bash
-   npm run build
-   npx wrangler pages deploy dist
+   npm run deploy         # builds and deploys to https://namuhibi.pages.dev
+   npm run deploy:backup  # optional: deploy to backup https://nams-wired.pages.dev
    ```
 
 ---

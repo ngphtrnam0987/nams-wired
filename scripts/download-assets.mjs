@@ -180,7 +180,7 @@ async function fetchCommonsMetadata(commonsFile) {
     encodeURIComponent(commonsFile) +
     '&prop=imageinfo&iiprop=url|mime|size|sha1|extmetadata&iiurlwidth=1920&format=json';
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'NamsWiredAssetCurator/1.0 (https://nams-wired.pages.dev)' },
+    headers: { 'User-Agent': 'NamsWiredAssetCurator/1.0 (https://namuhibi.pages.dev)' },
   });
   if (!res.ok) throw new Error(`Commons API HTTP ${res.status} for ${commonsFile}`);
   const data = await res.json();
@@ -218,7 +218,7 @@ async function downloadAndValidate(item) {
   await sleep(1100); // Respect Wikimedia rate limit
 
   const res = await fetch(meta.downloadUrl, {
-    headers: { 'User-Agent': 'NamsWiredAssetCurator/1.0 (https://nams-wired.pages.dev)' },
+    headers: { 'User-Agent': 'NamsWiredAssetCurator/1.0 (https://namuhibi.pages.dev)' },
   });
   if (!res.ok) throw new Error(`Download HTTP ${res.status} for ${item.id}`);
 

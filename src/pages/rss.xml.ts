@@ -11,7 +11,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: `${profile.siteName} — Dev Diary`,
     description: `${profile.subtitle}: ${profile.tagline}`,
-    site: context.site ?? 'https://nams-wired.pages.dev',
+    site: context.site ?? 'https://namuhibi.pages.dev',
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: new Date(post.data.date.replace(' ', 'T') + ':00+07:00'),
