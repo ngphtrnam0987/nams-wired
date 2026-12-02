@@ -11,7 +11,7 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
   <!-- Webmaster Profile Box -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: WEBMASTER :: {owner.username}</span>
+      <span>■ PROFILE :: {owner.username}</span>
       <img src="/assets/subahibi/decorations/sparkle.gif" alt="" width="14" height="14" />
     </div>
     <div class="retro-box-body compact">
@@ -20,9 +20,9 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
           <img
             id="namu-avatar-img"
             src={CHARACTER_SLOTS[0].portrait}
-            alt="Character portrait slot"
-            width="94"
-            height="94"
+            alt="Subahibi character portrait"
+            width="96"
+            height="96"
           />
         </div>
         <div>
@@ -34,9 +34,9 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
           </div>
         </div>
         <div class="mt-1">
-          <label for="avatar-select" class="small muted">Portrait:</label>
-          <select id="avatar-select" class="retro-select" aria-label="Select character portrait">
-            <option value="random">Random on Refresh</option>
+          <label for="avatar-select" class="small muted">Icon:</label>
+          <select id="avatar-select" class="retro-select" aria-label="Select character portrait" style="max-width: 142px;">
+            <option value="random">Random Icon</option>
             {
               CHARACTER_SLOTS.map((c) => (
                 <option value={c.id} data-src={c.portrait}>
@@ -55,10 +55,10 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
         </div>
       </div>
 
-      <!-- Small Character Thumbnails Strip -->
+      <!-- Character Portrait Switcher Strip -->
       <div
-        style="display: flex; justify-content: center; gap: 3px; margin-top: 6px; padding-top: 5px; border-top: 1px dotted var(--border-inner);"
-        aria-label="Character replacement slot thumbnails"
+        style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-top: 6px; padding-top: 5px; border-top: 1px dotted var(--border-inner);"
+        aria-label="Character portrait thumbnails"
       >
         {
           CHARACTER_SLOTS.map((c) => (
@@ -68,10 +68,11 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
               data-portrait={c.portrait}
               data-sprite={c.sprite}
               data-name={c.name}
+              data-jp={c.jpName}
               title={`${c.name} (${c.jpName})`}
               style="padding: 1px; border: 1px solid var(--border-panel); background: var(--bg-panel); cursor: pointer;"
             >
-              <img src={c.portrait} alt={c.name} width="32" height="32" style="display: block;" />
+              <img src={c.portrait} alt={c.name} width="28" height="28" style="display: block; width: 100%; height: 26px; object-fit: cover;" />
             </button>
           ))
         }
@@ -102,11 +103,58 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
     </div>
   </section>
 
+  <!-- Old-Style Directory Navigation -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>■ MENU // 案内</span>
+      <img src="/assets/subahibi/decorations/cloud-drift.gif" alt="" width="24" height="14" />
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              &#9670; <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+        <li>
+          &#9670; <a href="/wonderful-everyday">Sky Sanctuary</a>{' '}
+          <img src="/assets/subahibi/decorations/new-blink.gif" alt="New" width="28" height="11" style="vertical-align: middle;" />
+        </li>
+        <li>
+          &#9670; <a href="/search">Search Archive</a>
+        </li>
+        <li>
+          &#9670; <a href="/rss.xml">RSS Feed</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Project Categories -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>■ CATEGORY ({stats.total})</span>
+    </div>
+    <div class="retro-box-body compact">
+      <ul class="side-list">
+        {
+          stats.categories.map(([cat, count]) => (
+            <li class="kv-row">
+              <a href={`/projects?category=${encodeURIComponent(cat)}`}>&raquo; {cat}</a>
+              <span class="muted mono">({count})</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <!-- Interests & Contact -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: PROFILE &amp; LINKS</span>
-      <img src="/assets/subahibi/decorations/cloud-drift.gif" alt="" width="24" height="14" />
+      <span>■ PROFILE &amp; LINKS</span>
     </div>
     <div class="retro-box-body compact">
       <div class="small mb-1"><strong>Interests:</strong></div>
@@ -131,58 +179,10 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
     </div>
   </section>
 
-  <!-- Old-Style Directory Navigation -->
-  <section class="retro-box">
-    <div class="retro-box-head">
-      <span>:: SITE MENU</span>
-      <span class="jp-serif small">案内</span>
-    </div>
-    <div class="retro-box-body compact">
-      <ul class="side-list">
-        {
-          NAV_ITEMS.map((item) => (
-            <li>
-              <a href={item.href}>[{item.label}]</a>
-            </li>
-          ))
-        }
-        <li>
-          <a href="/wonderful-everyday">[Wonderful Everyday Sanctuary]</a>{' '}
-          <img src="/assets/subahibi/decorations/new-blink.gif" alt="New" width="28" height="11" style="vertical-align: middle;" />
-        </li>
-        <li>
-          <a href="/search">[Search Archive]</a>
-        </li>
-        <li>
-          <a href="/rss.xml">[RSS Feed]</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Project Categories -->
-  <section class="retro-box">
-    <div class="retro-box-head">
-      <span>:: CATEGORIES ({stats.total})</span>
-    </div>
-    <div class="retro-box-body compact">
-      <ul class="side-list">
-        {
-          stats.categories.map(([cat, count]) => (
-            <li class="kv-row">
-              <a href={`/projects?category=${encodeURIComponent(cat)}`}>{cat}</a>
-              <span class="muted mono">({count})</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
   <!-- 88x31 Web Badges -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: 88x31 BANNER</span>
+      <span>■ 88x31 BANNER</span>
       <span class="jp-serif small">バナー</span>
     </div>
     <div class="retro-box-body compact">
@@ -194,6 +194,9 @@ const allBadges = [...SUBAHIBI_BADGES, ...BADGES_88X31.slice(0, 5)];
             </a>
           ))
         }
+      </div>
+      <div class="small muted center mt-1">
+        Link free! <a href="/about">Get 88x31 code &raquo;</a>
       </div>
     </div>
   </section>

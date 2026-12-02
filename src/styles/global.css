@@ -1,34 +1,36 @@
 /* ==========================================================================
-   NAM'S WIRED — Wonderful Everyday (2008–2012 Japanese VN Homepage) Layout
-   Centered 1100px 3-column layout, square corners, thin borders, layered art
+   NAM'S WIRED — Wonderful Everyday (2008–2012 Japanese VN Fan Homepage)
+   Centered 1040px 3-column layout, thin double borders, square corners,
+   panoramic multi-image header, and integrated Subahibi artwork.
    ========================================================================== */
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  border-radius: 0 !important;
 }
 
 html {
-  font-size: 13px;
+  font-size: 12px;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  padding: 12px 8px 28px;
+  padding: 10px 8px 26px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.5;
   color: var(--text-main);
   background-color: var(--bg-outer);
   background-image: linear-gradient(var(--bg-scrim), var(--bg-scrim)), var(--scenic-bg);
   background-size: cover;
-  background-position: center top;
+  background-position: center 18%;
   background-attachment: fixed;
 }
 
-/* Subtle distortion scanlines in It's My Own Invention atmosphere */
+/* Subtle scanline atmosphere in It's My Own Invention (Night) */
 html[data-atmosphere="its-my-own-invention"] body::before {
   content: "";
   position: fixed;
@@ -37,8 +39,8 @@ html[data-atmosphere="its-my-own-invention"] body::before {
   z-index: 1;
   background: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.015) 0px,
-    rgba(255, 255, 255, 0.015) 1px,
+    rgba(255, 255, 255, 0.014) 0px,
+    rgba(255, 255, 255, 0.014) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -118,16 +120,16 @@ img {
   top: 8px;
 }
 
-/* Centered 1100px Shell */
+/* Centered 1040px Classic Japanese Homepage Shell */
 .site-shell {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1040px;
   margin: 0 auto;
   background: var(--bg-shell);
   border: 1px solid var(--border-outer);
-  box-shadow: 0 3px 16px rgba(10, 28, 56, 0.22);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner), 0 4px 20px rgba(8, 24, 52, 0.28);
 }
 
 /* Top Utility Strip */
@@ -136,11 +138,11 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 4px 8px;
+  gap: 5px;
+  padding: 3px 8px;
   background: var(--bar-sub-grad);
   border-bottom: 1px solid var(--border-panel);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--bar-sub-text);
 }
 
@@ -149,18 +151,18 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   padding: 1px 6px;
   background: var(--bg-panel);
   border: 1px solid var(--border-panel);
   color: var(--text-main);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .status-dot {
@@ -171,102 +173,151 @@ img {
   border: 1px solid #14532d;
 }
 
-/* Panoramic Visual Novel Header Banner */
+/* ==========================================================================
+   Panoramic 3-Panel Composite Header Banner (Actual Subahibi Artwork)
+   ========================================================================== */
 .site-banner {
   position: relative;
-  min-height: 186px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 14px 16px;
-  background-image: var(--banner-scenic);
-  background-size: cover;
-  background-position: center;
-  color: var(--banner-text);
   border-bottom: 1px solid var(--border-outer);
+  background: #142a46;
   overflow: hidden;
 }
 
-.site-banner::before {
-  content: "";
+.banner-collage {
+  display: grid;
+  grid-template-columns: 60% 20% 20%;
+  width: 100%;
+  height: 214px;
+}
+
+.banner-slice {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border-right: 1px solid var(--banner-divider);
+}
+
+.banner-slice:last-child {
+  border-right: 0;
+}
+
+.banner-slice img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.banner-slice.slice-mid img {
+  object-position: center 16%;
+}
+
+.banner-slice.slice-right img {
+  object-position: 28% 18%;
+}
+
+.banner-top-stamp {
   position: absolute;
-  inset: 0;
-  background: var(--banner-scrim);
-  pointer-events: none;
-  z-index: 1;
+  top: 6px;
+  left: 7px;
+  z-index: 3;
+  background: var(--ribbon-bg);
+  color: var(--ribbon-text);
+  border: 1px solid var(--border-outer);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
+  padding: 2px 7px;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+}
+
+/* Bottom Translucent Nameplate Ribbon (Sits cleanly below collage, 0 overlap) */
+.banner-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+  background: var(--ribbon-bg);
+  color: var(--ribbon-text);
+  border-top: 1px solid var(--border-outer);
+  box-shadow: inset 0 1px 0 var(--bevel-inner);
+}
+
+.banner-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.header-char-layer {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--border-outer);
+  background: var(--bg-panel);
+  padding: 1px;
 }
 
 .banner-brand {
-  position: relative;
-  z-index: 3;
-  max-width: 68%;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1px;
+  min-width: 0;
+}
+
+.banner-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .banner-jp-title {
   font-family: var(--font-serif-jp);
-  font-size: 18px;
-  letter-spacing: 3px;
-  color: #fffde7;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--accent-primary);
 }
 
 .banner-title {
   margin: 0;
-  font-size: 24px;
+  font-size: 17px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   line-height: 1.15;
-  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.85);
 }
 
 .banner-title a {
-  color: var(--banner-text);
+  color: var(--ribbon-text);
   text-decoration: none;
 }
 
-.banner-subtitle {
-  font-size: 12px;
-  font-weight: bold;
-  color: var(--banner-sub);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+.banner-title a:hover {
+  text-decoration: underline;
 }
 
-.banner-tagline {
-  margin: 2px 0 0;
-  font-size: 11px;
-  font-style: italic;
-  color: #eef6ff;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+.banner-subtitle {
+  font-size: 10.5px;
+  color: var(--ribbon-sub);
 }
 
 .banner-meta {
-  position: relative;
-  z-index: 3;
   text-align: right;
-  font-size: 10.5px;
-  background: rgba(12, 24, 42, 0.72);
-  color: #f8fbff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 5px 8px;
-  margin-right: 138px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ribbon-sub);
+  border-left: 1px dotted var(--border-panel);
+  padding-left: 9px;
+  flex-shrink: 0;
 }
 
-/* Layered Character Artwork in Header (never blocks text/nav) */
-.header-char-layer {
-  position: absolute;
-  right: 12px;
-  bottom: -6px;
-  height: 182px;
-  width: auto;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-}
-
-/* Primary Compact Navigation Bar */
+/* Primary Compact 2010 Navigation Bar */
 .main-nav {
   display: flex;
   flex-wrap: wrap;
@@ -296,7 +347,7 @@ img {
 
 .nav-links a {
   display: block;
-  padding: 6px 9px;
+  padding: 5px 8px;
   color: var(--nav-text);
   text-decoration: none;
   font-weight: bold;
@@ -317,11 +368,11 @@ img {
 .nav-search-form {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 3px 2px;
 }
 
-/* Retro Controls & Buttons (Square corners, thin borders) */
+/* Retro Controls & Buttons (Square corners, crisp 1px borders) */
 .retro-btn,
 button.retro-btn,
 a.retro-btn {
@@ -330,11 +381,12 @@ a.retro-btn {
   gap: 4px;
   padding: 2px 7px;
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: bold;
   color: var(--text-main);
   background: var(--bar-sub-grad);
   border: 1px solid var(--border-outer);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
   cursor: pointer;
   text-decoration: none;
   line-height: 1.4;
@@ -343,16 +395,19 @@ a.retro-btn {
 .retro-btn:hover {
   background: var(--nav-hover-bg);
   color: var(--nav-hover-text);
+  box-shadow: none;
 }
 
 .retro-btn.primary {
   background: var(--bar-grad);
   color: var(--bar-text);
+  box-shadow: none;
 }
 
 .retro-btn.active {
   background: var(--nav-active-bg);
   color: var(--nav-active-text);
+  box-shadow: none;
 }
 
 .retro-input,
@@ -363,7 +418,7 @@ a.retro-btn {
   color: var(--text-main);
   background: var(--bg-input);
   border: 1px solid var(--border-outer);
-  padding: 3px 6px;
+  padding: 2px 5px;
 }
 
 /* Breadcrumbs */
@@ -373,10 +428,10 @@ a.retro-btn {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 5px 10px;
+  padding: 4px 9px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border-panel);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .breadcrumbs {
@@ -386,17 +441,17 @@ a.retro-btn {
   gap: 5px;
 }
 
-/* 3-Column Desktop Grid */
+/* 3-Column Compact 1040px Grid */
 .layout-grid {
   display: grid;
-  grid-template-columns: 215px minmax(0, 1fr) 225px;
-  gap: 8px;
-  padding: 8px;
+  grid-template-columns: 204px minmax(0, 1fr) 218px;
+  gap: 6px;
+  padding: 6px;
   align-items: start;
 }
 
 .layout-grid.two-col {
-  grid-template-columns: 215px minmax(0, 1fr);
+  grid-template-columns: 204px minmax(0, 1fr);
 }
 
 .sidebar-left,
@@ -404,14 +459,15 @@ a.retro-btn {
 .main-column {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
-/* Classic Ivory Panel Box */
+/* Classic 2010 Japanese Ivory Panel Box */
 .retro-box {
   background: var(--bg-panel);
   border: 1px solid var(--border-panel);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
 }
 
 .retro-box-head {
@@ -419,7 +475,7 @@ a.retro-btn {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 3px 8px;
   background: var(--bar-grad);
   color: var(--bar-text);
   font-size: 11px;
@@ -427,13 +483,18 @@ a.retro-btn {
   border-bottom: 1px solid var(--border-outer);
 }
 
+.sidebar-left .retro-box-head > span,
+.sidebar-right .retro-box-head > span {
+  white-space: nowrap;
+}
+
 .retro-box-head a {
   color: var(--bar-text);
-  font-size: 10.5px;
+  font-size: 10px;
 }
 
 .retro-box-subhead {
-  padding: 4px 8px;
+  padding: 3px 8px;
   background: var(--bar-sub-grad);
   color: var(--bar-sub-text);
   font-size: 11px;
@@ -442,72 +503,162 @@ a.retro-btn {
 }
 
 .retro-box-body {
-  padding: 8px;
+  padding: 7px 8px;
 }
 
 .retro-box-body.compact {
-  padding: 6px 8px;
+  padding: 5px 7px;
 }
 
-/* Visual Novel Dialogue Box */
+/* ==========================================================================
+   Unified Visual Novel Scene + Dialogue Stage (Foundation Artwork)
+   ========================================================================== */
+.vn-hero-stage {
+  border: 1px solid var(--border-outer);
+  background: var(--bg-panel-alt);
+}
+
+.vn-hero-cg-wrap {
+  position: relative;
+  height: 224px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-outer);
+}
+
+.vn-hero-cg-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+}
+
+.vn-hero-cg-caption {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--ribbon-bg);
+  color: var(--ribbon-text);
+  border: 1px solid var(--border-outer);
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
 .vn-dialogue-box {
   position: relative;
   background: var(--vn-box-bg);
   border: 1px solid var(--vn-box-border);
-  box-shadow: inset 0 0 0 2px var(--border-inner);
-  padding: 10px 12px;
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
+  padding: 8px 10px;
+}
+
+.vn-hero-stage .vn-dialogue-box {
+  border: 0;
+  box-shadow: none;
 }
 
 .vn-speaker-tag {
   display: inline-block;
   padding: 1px 8px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   background: var(--bar-grad);
   color: var(--bar-text);
   font-weight: bold;
-  font-size: 11px;
+  font-size: 10.5px;
   border: 1px solid var(--border-outer);
 }
 
-/* Sidebar Character Companion Layer */
-.sidebar-char-stage {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border-panel);
-  background: linear-gradient(180deg, rgba(135, 206, 250, 0.25) 0%, var(--bg-panel-alt) 100%);
-  padding: 6px 8px 0;
-  min-height: 165px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+/* Scrollable 2010 Japanese What's New Log Box */
+.whats-new-scroll {
+  max-height: 126px;
+  overflow-y: auto;
+  border: 1px solid var(--border-inner);
+  background: var(--bg-input);
+  padding: 2px 6px;
 }
 
-.sidebar-char-caption {
-  align-self: flex-start;
-  max-width: 58%;
-  font-size: 10.5px;
-  z-index: 2;
+/* Compact Character & Sky Strip */
+.char-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.char-strip-item {
+  border: 1px solid var(--border-panel);
+  background: var(--bg-panel-alt);
+  padding: 3px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: var(--font-ui);
+}
+
+.char-strip-item:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-row-hover);
+}
+
+.char-strip-item img {
+  display: block;
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-bottom: 1px solid var(--border-inner);
+  margin-bottom: 3px;
+}
+
+/* Sidebar Character Companion Stage (Real Subahibi Artwork) */
+.sidebar-char-stage {
+  border: 1px solid var(--border-inner);
+  background: var(--bg-panel-alt);
+}
+
+.sidebar-char-art-wrap {
+  position: relative;
+  height: 174px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-inner);
 }
 
 .sidebar-char-img {
-  width: 96px;
-  height: auto;
   display: block;
-  margin-left: auto;
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.sidebar-char-nameplate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 6px;
+  background: var(--ribbon-bg);
+  color: var(--ribbon-text);
+  border-top: 1px solid var(--border-panel);
+  font-size: 10.5px;
+  font-weight: bold;
+}
+
+.sidebar-char-caption {
+  padding: 5px 6px;
+  font-size: 10.5px;
 }
 
 /* Classic Forum Tables */
 .forum-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .forum-table th,
 .forum-table td {
   border: 1px solid var(--border-inner);
-  padding: 5px 7px;
+  padding: 4px 6px;
   text-align: left;
   vertical-align: top;
 }
@@ -517,7 +668,7 @@ a.retro-btn {
   color: var(--bar-sub-text);
   font-weight: bold;
   border-bottom: 1px solid var(--border-panel);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .forum-table tbody tr:nth-child(even) {
@@ -538,7 +689,7 @@ a.retro-btn {
 .side-list li {
   padding: 3px 0;
   border-bottom: 1px dotted var(--border-inner);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .side-list li:last-child {
@@ -548,10 +699,10 @@ a.retro-btn {
 .kv-row {
   display: flex;
   justify-content: space-between;
-  gap: 6px;
+  gap: 5px;
   padding: 2px 0;
   border-bottom: 1px dotted var(--border-inner);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .kv-row:last-child {
@@ -566,8 +717,8 @@ a.retro-btn {
 /* Badges & Status Tags */
 .tag-pill {
   display: inline-block;
-  padding: 1px 5px;
-  font-size: 10px;
+  padding: 1px 4px;
+  font-size: 9.5px;
   font-weight: bold;
   border: 1px solid var(--border-panel);
   background: var(--bg-panel-alt);
@@ -579,7 +730,7 @@ a.retro-btn {
 .status-badge {
   display: inline-block;
   padding: 1px 5px;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: bold;
   border: 1px solid currentColor;
   white-space: nowrap;
@@ -604,7 +755,7 @@ html[data-atmosphere="its-my-own-invention"] .status-unknown { color: #cbd5e1; }
 .badge-88x31-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3px;
   justify-content: center;
 }
 
@@ -640,29 +791,37 @@ html[data-atmosphere="its-my-own-invention"] .status-unknown { color: #cbd5e1; }
 
 /* Profile Card */
 .avatar-frame {
-  width: 100px;
-  height: 100px;
-  margin: 0 auto 6px;
+  width: 102px;
+  height: 102px;
+  margin: 0 auto 5px;
   border: 1px solid var(--border-outer);
   background: var(--bg-panel-alt);
   padding: 2px;
+  overflow: hidden;
 }
 
-/* Footer with Panoramic Scenery */
+.avatar-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Footer with Panoramic Subahibi Scenery */
 .site-footer {
   margin-top: 4px;
   border-top: 1px solid var(--border-outer);
   background: var(--bar-sub-grad);
   color: var(--bar-sub-text);
-  font-size: 11px;
+  font-size: 10.5px;
   text-align: center;
 }
 
 .footer-panorama {
-  height: 54px;
+  height: 62px;
   background-image: var(--footer-scenic);
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   border-bottom: 1px solid var(--border-panel);
   position: relative;
 }
@@ -671,19 +830,19 @@ html[data-atmosphere="its-my-own-invention"] .status-unknown { color: #cbd5e1; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 36, 64, 0.38) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(12, 30, 56, 0.32) 100%);
 }
 
 .footer-body {
-  padding: 9px 12px;
+  padding: 8px 12px;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 5px;
+  gap: 7px;
+  margin-bottom: 4px;
 }
 
 /* CRT Scanline Mode */
@@ -709,7 +868,7 @@ html.crt-enabled body::after {
   z-index: 10005;
   background-color: #0d1b2a;
   background-size: cover;
-  background-position: center;
+  background-position: center 22%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -721,14 +880,13 @@ html.crt-enabled body::after {
 }
 
 .vn-mode-char {
-  position: absolute;
-  bottom: 145px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-height: 62vh;
-  width: auto;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--border-outer);
+  background: #ffffff;
+  padding: 2px;
 }
 
 .vn-mode-ui {
@@ -737,10 +895,10 @@ html.crt-enabled body::after {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  background: rgba(250, 252, 255, 0.94);
+  background: rgba(252, 253, 255, 0.94);
   color: #162436;
   border: 2px solid #4a82bd;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 0 1px #ffffff, 0 4px 20px rgba(0, 0, 0, 0.45);
   padding: 12px 14px;
 }
 
@@ -856,17 +1014,17 @@ html.crt-enabled body::after {
 /* Gallery Grid */
 .project-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 6px;
 }
 
 .project-card {
   border: 1px solid var(--border-panel);
   background: var(--bg-panel-alt);
-  padding: 7px;
+  padding: 6px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 /* Prose inside diary/project detail */
@@ -876,12 +1034,12 @@ html.crt-enabled body::after {
   color: var(--text-main);
   border-bottom: 1px solid var(--border-inner);
   padding-bottom: 3px;
-  margin-top: 14px;
-  margin-bottom: 7px;
+  margin-top: 12px;
+  margin-bottom: 6px;
 }
 
-.retro-prose h2 { font-size: 14px; }
-.retro-prose h3 { font-size: 12.5px; }
+.retro-prose h2 { font-size: 13.5px; }
+.retro-prose h3 { font-size: 12px; }
 
 .retro-prose blockquote {
   margin: 8px 0;
@@ -893,29 +1051,26 @@ html.crt-enabled body::after {
 
 /* Utility */
 .muted { color: var(--text-muted); }
-.small { font-size: 11px; }
+.small { font-size: 10.5px; }
 .center { text-align: center; }
 .mt-1 { margin-top: 4px; }
-.mt-2 { margin-top: 8px; }
+.mt-2 { margin-top: 7px; }
 .mb-1 { margin-bottom: 4px; }
-.mb-2 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 7px; }
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .layout-grid {
-    grid-template-columns: 205px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
   }
   .sidebar-right {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 8px;
+    gap: 6px;
   }
-  .banner-meta {
-    margin-right: 116px;
-  }
-  .header-char-layer {
-    height: 160px;
+  .banner-collage {
+    height: 186px;
   }
 }
 
@@ -925,22 +1080,29 @@ html.crt-enabled body::after {
     background-attachment: scroll;
   }
   .site-banner {
-    min-height: 154px;
+    height: auto;
+  }
+  .banner-collage {
+    height: 142px;
+    grid-template-columns: 70% 30%;
+  }
+  .banner-slice.slice-mid {
+    display: none;
+  }
+  .banner-top-stamp {
+    display: none;
+  }
+  .banner-ribbon {
+    position: static;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-    padding: 10px 12px;
-  }
-  .banner-brand {
-    max-width: 76%;
+    gap: 4px;
+    padding: 6px 8px;
   }
   .banner-meta {
     text-align: left;
-    margin-right: 0;
-  }
-  .header-char-layer {
-    height: 136px;
-    right: 4px;
+    border-left: 0;
+    padding-left: 0;
   }
   .layout-grid,
   .layout-grid.two-col {
@@ -955,6 +1117,9 @@ html.crt-enabled body::after {
   .sidebar-right {
     order: 3;
     grid-template-columns: 1fr;
+  }
+  .char-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .nav-links {
     width: 100%;

@@ -25,14 +25,22 @@ const renderedEntries = await Promise.all(
 >
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: DIGITAL TIME CAPSULE ({entries.length} SNAPSHOTS)</span>
+      <span>■ 記録庫 // DIGITAL TIME CAPSULE ({entries.length} SNAPSHOTS)</span>
       <span class="small">[PRESERVATION MODE]</span>
     </div>
     <div class="retro-box-body compact">
-      <p class="small muted mt-1 mb-2">
-        Nothing in this archive is deleted when superseded. Old projects, abandoned experiments,
-        site versions, and technical artifacts remain preserved by year.
-      </p>
+      <figure style="margin: 0 0 8px; border: 1px solid var(--border-panel); background: var(--bg-panel-alt);">
+        <img
+          src="/assets/subahibi/banners/subahibi-ayana-night-rooftop-banner.webp"
+          alt="Otonashi Ayana under moonlit night sky"
+          width="1040"
+          height="240"
+          style="display: block; width: 100%; height: 152px; object-fit: cover; object-position: center 42%;"
+        />
+        <figcaption class="small muted" style="padding: 3px 7px; border-top: 1px solid var(--border-inner);">
+          <span class="jp-serif">記憶の保存</span> &bull; Nothing in this archive is deleted when superseded — old versions and artifacts remain preserved by year.
+        </figcaption>
+      </figure>
 
       <!-- Year Navigation -->
       <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { getProjectStats, getPublishedProjects, profile } from '../lib/siteData';
+import { ATMOSPHERES } from '../data/subahibiConfig';
 
 const projects = await getPublishedProjects();
 const stats = await getProjectStats();
@@ -15,44 +16,88 @@ const diaryEntries = (await getCollection('diary')).sort((a, b) =>
 const labEntries = await getCollection('lab');
 const archiveEntries = await getCollection('archive');
 const initialQuote = profile.quotes[0];
+const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
+
+const skyThumbButtons = [
+  {
+    atmoId: 'wonderful-everyday',
+    title: 'Morning: Yuki',
+    jp: '素晴らしき日々',
+    img: '/assets/subahibi/thumbnails/subahibi-yuki-clover-sky-thumb.webp',
+  },
+  {
+    atmoId: 'down-the-rabbit-hole',
+    title: 'Daylight: Twins',
+    jp: '月と兎の物語',
+    img: '/assets/subahibi/thumbnails/subahibi-kagami-tsukasa-sky-thumb.webp',
+  },
+  {
+    atmoId: 'looking-glass-insects',
+    title: 'Sunset: Zakuro',
+    jp: '鏡の中の虫',
+    img: '/assets/subahibi/thumbnails/subahibi-zakuro-sunset-rooftop-thumb.webp',
+  },
+  {
+    atmoId: 'its-my-own-invention',
+    title: 'Night: Ayana',
+    jp: '僕自身の発明',
+    img: '/assets/subahibi/thumbnails/subahibi-ayana-night-rooftop-thumb.webp',
+  },
+];
 ---
 
 <BaseLayout activePath="/" breadcrumbs={[{ label: 'Home' }]}>
-  <!-- 1. Visual Novel Dialogue Welcome Box -->
+  <!-- 1. Unified Visual Novel CG + Dialogue Welcome Stage -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: WELCOME TO {profile.siteName}</span>
-      <span class="jp-serif small">ようこそ // 素晴らしき日々</span>
+      <span>■ 素晴らしき日々 // WELCOME TO {profile.siteName}</span>
+      <span class="jp-serif small">ようこそ・屋上アーカイブ</span>
     </div>
-    <div class="retro-box-body">
-      <div class="vn-dialogue-box mb-2">
-        <div class="vn-speaker-tag">Namu (Webmaster)</div>
-        <p style="margin: 2px 0 6px;">
-          "Welcome to my little corner of the Wired. Every project is a fragment of an ordinary day.
-          Some things disappear from the Internet; others remain quietly beneath a summer sky."
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-          <button type="button" id="open-vn-home-btn" class="retro-btn primary">
-            Launch VN Mode &raquo;
-          </button>
-          <a class="retro-btn" href="/projects">Project Archive ({stats.total})</a>
-          <a class="retro-btn" href="/wonderful-everyday">Sky Sanctuary</a>
-          <a class="retro-btn" href="/lab">Laboratory ({labEntries.length})</a>
+    <div class="retro-box-body compact">
+      <div class="vn-hero-stage mb-1">
+        <div class="vn-hero-cg-wrap">
+          <img
+            id="home-welcome-cg"
+            src={defaultAtmo.welcomeCg}
+            alt="Subarashiki Hibi scenic sky illustration"
+            width="735"
+            height="558"
+          />
+          <div id="home-welcome-caption" class="vn-hero-cg-caption jp-serif">
+            {defaultAtmo.welcomeCaption}
+          </div>
+        </div>
+        <div class="vn-dialogue-box">
+          <div id="home-welcome-speaker" class="vn-speaker-tag">{defaultAtmo.welcomeSpeaker}</div>
+          <p class="jp-serif" style="margin: 2px 0 7px; font-size: 12px; line-height: 1.6;">
+            "Welcome to my little corner of the Wired. Every project is a fragment of an ordinary
+            day — some things disappear from the Internet, while others remain quietly beneath a
+            blue summer sky."
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+            <button type="button" id="open-vn-home-btn" class="retro-btn primary">
+              Launch VN Mode &raquo;
+            </button>
+            <a class="retro-btn" href="/projects">Project Archive ({stats.total})</a>
+            <a class="retro-btn" href="/wonderful-everyday">Sky Sanctuary</a>
+            <a class="retro-btn" href="/lab">Laboratory ({labEntries.length})</a>
+            <a class="retro-btn" href="/2d">2D Corner</a>
+          </div>
         </div>
       </div>
 
-      <p class="small muted mb-0" style="margin: 0;">
-        Modeled after 2008–2012 Japanese visual novel fan homepages and classic forums — thin
-        blue borders, ivory panels, licensed sky scenery, and zero feed algorithms.
+      <p class="small muted mb-0" style="margin: 4px 0 0;">
+        2008–2012 Japanese visual novel fan homepage layout — thin double borders, compact
+        tables, Verdana &amp; Mincho serif typography, and zero feed algorithms.
       </p>
     </div>
   </section>
 
-  <!-- 2. Latest Announcements with Retro Animated GIF -->
+  <!-- 2. Scrollable Japanese What's New (更新履歴) -->
   <section class="retro-box">
     <div class="retro-box-head">
       <span>
-        :: LATEST ANNOUNCEMENTS{' '}
+        ■ 更新履歴 // WHAT'S NEW{' '}
         <img
           src="/assets/subahibi/decorations/new-blink.gif"
           alt="New"
@@ -64,56 +109,77 @@ const initialQuote = profile.quotes[0];
       <a href="/rss.xml">RSS Feed</a>
     </div>
     <div class="retro-box-body compact">
-      <table class="forum-table">
-        <thead>
-          <tr>
-            <th style="width: 90px;">Date</th>
-            <th style="width: 72px;">Tag</th>
-            <th>Announcement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="mono small">2026-12-02</td>
-            <td><span class="tag-pill">SKY</span></td>
-            <td>
-              <strong>Wonderful Everyday Edition</strong> live with 4 dynamic sky atmospheres,
-              fullscreen VN Mode, and verified Wikimedia Commons scenery.
-            </td>
-          </tr>
-          {
-            profile.announcements.map((a) => (
-              <tr>
-                <td class="mono small">{a.date}</td>
-                <td>
-                  <span class="tag-pill">{a.tag}</span>
-                </td>
-                <td>{a.text}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+      <div class="whats-new-scroll" aria-label="Site update history">
+        <table class="forum-table" style="border: 0;">
+          <tbody>
+            <tr>
+              <td class="mono small" style="width: 82px; border-left: 0;">2026.12.02</td>
+              <td style="width: 58px;"><span class="tag-pill">SKY</span></td>
+              <td style="border-right: 0;">
+                <strong>Subahibi 2010 Fansite Overhaul</strong> — curated rooftop, clover, sunset &amp;
+                moonlit sky artwork integrated across all 4 atmospheres.
+              </td>
+            </tr>
+            {
+              profile.announcements.map((a) => (
+                <tr>
+                  <td class="mono small" style="border-left: 0;">{a.date.replace(/-/g, '.')}</td>
+                  <td>
+                    <span class="tag-pill">{a.tag}</span>
+                  </td>
+                  <td style="border-right: 0;">{a.text}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <!-- 3. Scenic Artwork Above Project Listings + Featured Projects -->
+  <!-- 3. Interactive Character & Sky Atmosphere Selector -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: FEATURED PROJECTS ({featuredProjects.length})</span>
-      <a href="/projects">View All &raquo;</a>
+      <span>■ 登場人物と空 // CHARACTERS &amp; SKY THEMES</span>
+      <a href="/wonderful-everyday">Open Sky Sanctuary &raquo;</a>
     </div>
     <div class="retro-box-body compact">
-      <figure style="margin: 0 0 8px; border: 1px solid var(--border-panel); background: var(--bg-panel-alt);">
+      <div class="char-strip-grid">
+        {
+          skyThumbButtons.map((item) => (
+            <button
+              type="button"
+              class="char-strip-item home-atmo-btn"
+              data-atmo={item.atmoId}
+              title={`Switch theme to ${item.title}`}
+            >
+              <img src={item.img} alt={item.title} width="150" height="82" />
+              <div style="font-weight: bold; font-size: 10.5px;">{item.title}</div>
+              <div class="jp-serif muted" style="font-size: 10px;">{item.jp}</div>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Panoramic Banner + Featured Projects -->
+  <section class="retro-box">
+    <div class="retro-box-head">
+      <span>■ 制作物 // FEATURED PROJECTS ({featuredProjects.length})</span>
+      <a href="/projects">View All ({stats.total}) &raquo;</a>
+    </div>
+    <div class="retro-box-body compact">
+      <figure style="margin: 0 0 7px; border: 1px solid var(--border-panel); background: var(--bg-panel-alt);">
         <img
-          src="/assets/subahibi/banners/sunflowers-summer-sky-banner.webp"
-          alt="Sunflower field under clear summer blue sky"
-          width="1100"
-          height="220"
-          style="display: block; width: 100%; height: 112px; object-fit: cover;"
+          src="/assets/subahibi/banners/subahibi-kagami-tsukasa-sky-banner.webp"
+          alt="Subarashiki Hibi sky banner"
+          width="1040"
+          height="240"
+          style="display: block; width: 100%; height: 146px; object-fit: cover; object-position: center 42%;"
         />
         <figcaption class="small muted" style="padding: 3px 7px; border-top: 1px solid var(--border-inner);">
-          <span class="jp-serif">ひまわりと夏空</span> &bull; Summer sky scenery (CC BY 2.0, skyseeker)
+          <span class="jp-serif">素晴らしき日々 〜不連続存在〜</span> &bull; Featured personal software &amp; web builds
         </figcaption>
       </figure>
 
@@ -169,80 +235,94 @@ const initialQuote = profile.quotes[0];
     </div>
   </section>
 
-  <!-- 4. Recently Cataloged Projects -->
+  <!-- 5. Recently Cataloged Projects -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: RECENTLY CATALOGED PROJECTS</span>
+      <span>■ 製作記録 // RECENTLY CATALOGED PROJECTS</span>
       <a href="/projects">Full Archive &raquo;</a>
     </div>
     <div class="retro-box-body compact">
-      <table class="forum-table">
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Stack / Platform</th>
-            <th style="width: 95px;">Updated</th>
-            <th style="width: 105px;">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            recentProjects.map((p) => (
-              <tr>
-                <td>
-                  <a href={`/projects/${p.data.slug}`}>{p.data.title}</a>
-                </td>
-                <td class="small muted">{p.data.stack.slice(0, 3).join(', ')}</td>
-                <td class="mono small">{p.data.updatedDate}</td>
-                <td>
-                  <StatusBadge status={p.data.status} />
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+      <div class="forum-table-wrap">
+        <table class="forum-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Stack / Platform</th>
+              <th style="width: 88px;">Updated</th>
+              <th style="width: 98px;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              recentProjects.map((p) => (
+                <tr>
+                  <td>
+                    <a href={`/projects/${p.data.slug}`}>{p.data.title}</a>
+                  </td>
+                  <td class="small muted">{p.data.stack.slice(0, 3).join(', ')}</td>
+                  <td class="mono small">{p.data.updatedDate}</td>
+                  <td>
+                    <StatusBadge status={p.data.status} />
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <!-- 5. Development Diary -->
+  <!-- 6. Development Diary with Piano Artwork Vignette -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: DEVELOPMENT DIARY</span>
+      <span>■ 日記 // DEVELOPMENT DIARY</span>
       <a href="/diary">All Entries &raquo;</a>
     </div>
     <div class="retro-box-body compact">
-      <ul class="side-list">
-        {
-          diaryEntries.slice(0, 4).map((post) => (
-            <li style="padding: 6px 0;">
-              <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-                <a href={`/diary/${post.data.slug}`}>
-                  <strong>{post.data.title}</strong>
-                </a>
-                <span class="mono small muted">
-                  [{post.data.lang.toUpperCase()}] {post.data.date}
-                </span>
-              </div>
-              <div class="small muted">{post.data.summary}</div>
-            </li>
-          ))
-        }
-      </ul>
+      <div style="display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap;">
+        <div style="width: 112px; flex-shrink: 0; border: 1px solid var(--border-panel); background: var(--bg-panel-alt); padding: 3px;">
+          <img
+            src="/assets/subahibi/cgs/yuki-piano-amber.webp"
+            alt="Minakami Yuki playing grand piano"
+            width="106"
+            height="106"
+            style="display: block; width: 100%; height: 104px; object-fit: cover;"
+          />
+          <div class="jp-serif center small muted mt-1">夜想曲 // Notes</div>
+        </div>
+        <ul class="side-list" style="flex: 1; min-width: 240px;">
+          {
+            diaryEntries.slice(0, 4).map((post) => (
+              <li style="padding: 5px 0;">
+                <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <a href={`/diary/${post.data.slug}`}>
+                    <strong>{post.data.title}</strong>
+                  </a>
+                  <span class="mono small muted">
+                    [{post.data.lang.toUpperCase()}] {post.data.date}
+                  </span>
+                </div>
+                <div class="small muted">{post.data.summary}</div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- 6. Archive Statistics -->
+  <!-- 7. Archive Statistics & Milestones / Quote Fragment -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: ARCHIVE STATISTICS</span>
-      <span class="jp-serif small">統計</span>
+      <span>■ 統計・記録 // ARCHIVE STATISTICS &amp; FRAGMENTS</span>
+      <a href="/archive">Time Capsule &raquo;</a>
     </div>
     <div class="retro-box-body compact">
-      <table class="forum-table">
+      <table class="forum-table mb-2">
         <tbody>
           <tr>
-            <th>Total Cataloged Projects</th>
+            <th>Cataloged Projects</th>
             <td class="mono">{stats.total}</td>
             <th>Experimental Lab Records</th>
             <td class="mono">{labEntries.length}</td>
@@ -250,27 +330,12 @@ const initialQuote = profile.quotes[0];
           <tr>
             <th>Diary Entries</th>
             <td class="mono">{diaryEntries.length}</td>
-            <th>Digital Archive Snapshots</th>
+            <th>Time Capsule Snapshots</th>
             <td class="mono">{archiveEntries.length}</td>
-          </tr>
-          <tr>
-            <th>Featured Projects</th>
-            <td class="mono">{stats.featured}</td>
-            <th>Sky Atmospheres</th>
-            <td class="mono">4</td>
           </tr>
         </tbody>
       </table>
-    </div>
-  </section>
 
-  <!-- 7. Personal Milestones & Random Quote -->
-  <section class="retro-box">
-    <div class="retro-box-head">
-      <span>:: PERSONAL MILESTONES</span>
-      <a href="/archive">Time Capsule &raquo;</a>
-    </div>
-    <div class="retro-box-body compact">
       <ul class="side-list mb-2">
         {
           profile.milestones.map((m) => (
@@ -281,14 +346,30 @@ const initialQuote = profile.quotes[0];
           ))
         }
       </ul>
+
       <div class="vn-dialogue-box">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px;">
-          <span class="vn-speaker-tag">Fragment</span>
+          <span class="vn-speaker-tag">Fragment // 断片</span>
           <button type="button" id="next-quote-btn" class="retro-btn">Next Quote</button>
         </div>
-        <div id="quote-text" style="font-style: italic;">"{initialQuote.text}"</div>
+        <div id="quote-text" class="jp-serif" style="font-style: italic;">"{initialQuote.text}"</div>
         <div id="quote-source" class="small muted mt-1">— {initialQuote.source}</div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.home-atmo-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const atmo = btn.getAttribute('data-atmo');
+        const sel = document.getElementById('atmosphere-select');
+        if (sel && atmo) {
+          sel.value = atmo;
+          sel.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+  })();
+</script>

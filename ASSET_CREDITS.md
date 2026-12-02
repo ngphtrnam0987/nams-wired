@@ -25,17 +25,34 @@ All photographs below were downloaded via the public Wikimedia Commons API (`scr
 
 ---
 
-## 2. Original Fallback & Replacement Slots (`public/assets/subahibi/`)
+## 2. User-Curated Local Preview Subahibi Collection (`public/assets/subahibi/`, Local Preview Only)
 
-- **Character Slots (`characters/*.svg`) & Portraits (`portraits/*.svg`)**: Original vector illustrations created specifically for **NAM'S WIRED** representing *Minakami Yuki*, *Otonashi Ayana*, *Takashima Zakuro*, *Wakatsuki Tsukasa*, and *Wakatsuki Kagami* as clean **replacement slots**.
+The 11 WebP artworks below were read-only imported and optimized from the owner's curated local collection (`Z:\Subahibi`) via `scripts/import-subahibi-assets.mjs` for **local preview inspection only** (`scope: "local-preview"` in `src/data/subahibi-assets.json`). Source files in `Z:\Subahibi` were never modified, moved, renamed, or deleted. Explicit/unsuitable files (`_♡.jpg`, `ig_ @aubpohl _subahibi.jpg`, `౨ৎ.jpg`, `ྀི ̩͙۫ 🚬.jpg`) were excluded.
+
+| ID | Character / Subject | Source Filename |
+| :--- | :--- | :--- |
+| `subahibi-hero-logo` | Minakami Yuki & Wonderful Everyday Sky Logo | `subahibi yuki minakami.jpg` |
+| `yuki-clover-sky` | Minakami Yuki in White Clover Meadow & Summer Sky | `Yuki Minakami.jpg` |
+| `kagami-tsukasa-sky` | Wakatsuki Kagami & Tsukasa under Deep Blue Clouds | `素晴らしき日々 〜不連続存在〜[2010] VN (SCA-自)_.jpg` |
+| `yuki-rooftop-sky` | Minakami Yuki at Rooftop Fence under Cobalt Sky | `1001558404658465443.jpg` |
+| `yuki-wind-clouds` | Minakami Yuki in Wind & Summer Clouds | `×.jpg` |
+| `yuki-piano-amber` | Minakami Yuki Playing Grand Piano in Warm Light | `Minakami Yuki - Subarashiki hibi.jpg` |
+| `yuki-sunset-smile` | Minakami Yuki Smiling at Sunset | `♡.jpg` |
+| `zakuro-sunset-rooftop` | Takashima Zakuro with Plush Rabbit at Sunset Fence | `subahibi.jpg` |
+| `ayana-night-rooftop` | Otonashi Ayana under Starry Night Sky & Full Moon | `942307922018694256.jpg` |
+| `ayana-corridor` | Otonashi Ayana in Blue School Corridor | `Otonashi Ayana - Subarashiki hibi.jpg` |
+| `kimika-sky` | Tachibana Kimika against Cyan Sky | `Tachibana Kimika - Subarashiki hibi.jpg` |
+
+---
+
+## 3. Original Fallback Slots & Retro Pixel Graphics (`public/assets/subahibi/`)
+
+- **Character Fallback Slots (`characters/*.svg`) & Portraits (`portraits/*.svg`)**: Original vector placeholders retained for public-safe fallback if needed.
 - **Retro 88x31 Badges (`badges/*.svg`) & Animated Pixel GIFs (`decorations/*.gif`)**: Original graphics generated for NAM'S WIRED.
 - **2008–2014 General Badges & Avatars (`public/assets/`)**: Original SVG pixel graphics created for NAM'S WIRED.
 
 ---
 
-## 3. Missing / Unauthorized Official Subarashiki Hibi Assets
+## 4. Redistribution Policy Note
 
-Per copyright inspection of **KeroQ / Makura** (`https://www.keromakura.net/`) and **Frontwing** (*Wonderful Everyday* international release):
-
-- Official game character sprites, CGs, promotional desktop wallpapers, and official soundtrack audio are copyright **KeroQ / Makura / Frontwing** and are **permitted for personal desktop use only** — public website redistribution, re-hosting, or modification is **not authorized**.
-- Therefore, **no copyrighted KeroQ/Frontwing files were downloaded or published**. Each character position uses an original documented replacement slot (`src/data/subahibi-assets.json` → `unauthorizedOfficialSlots`), which can be swapped locally if official permission is ever obtained.
+Official KeroQ / Makura & Frontwing game artwork has uncertain public-website redistribution permissions and is kept strictly in **local preview only** per project guidelines until explicit permission or public-safe replacement is chosen for production deployment.

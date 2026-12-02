@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import cornerData from '../../data/corner2d.json';
+import { CURATED_ARTWORKS } from '../../data/subahibiConfig';
 ---
 
 <BaseLayout
@@ -11,11 +12,22 @@ import cornerData from '../../data/corner2d.json';
 >
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: 2D CORNER // ANIME, VN &amp; VOCALOID SANCTUARY</span>
-      <span class="small">[EDITABLE IN src/data/corner2d.json]</span>
+      <span>■ 2D CORNER // ANIME, VN &amp; VOCALOID SANCTUARY</span>
+      <span class="jp-serif small">二次元コーナー</span>
     </div>
     <div class="retro-box-body compact">
-      <p class="small muted mt-1 mb-2">{cornerData.note}</p>
+      <figure style="margin: 0 0 8px; border: 1px solid var(--border-panel); background: var(--bg-panel-alt);">
+        <img
+          src="/assets/subahibi/banners/subahibi-subahibi-hero-logo-banner.webp"
+          alt="Subarashiki Hibi Wonderful Everyday visual novel banner"
+          width="1040"
+          height="240"
+          style="display: block; width: 100%; height: 156px; object-fit: cover; object-position: center 36%;"
+        />
+        <figcaption class="small muted" style="padding: 3px 7px; border-top: 1px solid var(--border-inner);">
+          <span class="jp-serif">素晴らしき日々 〜不連続存在〜</span> &bull; {cornerData.note}
+        </figcaption>
+      </figure>
 
       <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">
         <a class="retro-btn" href="#anime">Anime</a>
@@ -197,10 +209,32 @@ import cornerData from '../../data/corner2d.json';
         </div>
       </div>
 
-      <!-- Wallpaper Gallery (Original SVG Art) -->
+      <!-- Wallpaper Gallery (Curated Subahibi Local Preview + Original Retro SVG) -->
       <div class="retro-box mb-2" id="wallpapers">
-        <div class="retro-box-subhead">:: ORIGINAL RETRO WALLPAPER GALLERY</div>
+        <div class="retro-box-subhead">■ SUBAHIBI CG ARCHIVE &amp; RETRO WALLPAPER GALLERY</div>
         <div class="retro-box-body compact">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 6px; margin-bottom: 8px;">
+            {
+              CURATED_ARTWORKS.slice(0, 6).map((art) => (
+                <figure style="margin: 0; border: 1px solid var(--border-panel); background: var(--bg-panel-alt); padding: 4px;">
+                  <a href={art.cgPath} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={art.thumbnailPath}
+                      alt={`${art.character} — ${art.id}`}
+                      width="320"
+                      height="200"
+                      style="display: block; width: 100%; height: 102px; object-fit: cover;"
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption class="small mt-1">
+                    <strong>{art.character}</strong>
+                    <div class="muted">{art.id} &bull; local-preview</div>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px;">
             {
               cornerData.wallpapers.map((w) => (

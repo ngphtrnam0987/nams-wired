@@ -12,8 +12,6 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
   aria-modal="true"
   aria-label="Visual Novel Mode"
 >
-  <img id="vn-char-img" class="vn-mode-char" src={VN_SCENES[0].char} alt="VN character" />
-
   <div id="vn-backlog-box" class="vn-backlog-box" hidden>
     <div style="font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #4a82bd; padding-bottom: 4px;">
       :: DIALOGUE BACKLOG
@@ -22,11 +20,16 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
   </div>
 
   <div class="vn-mode-ui">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-      <span id="vn-speaker" class="vn-speaker-tag">{VN_SCENES[0].speaker}</span>
-      <span id="vn-scene-counter" class="mono small muted">SCENE 1 / {VN_SCENES.length}</span>
+    <div style="display: flex; gap: 12px; align-items: flex-start;">
+      <img id="vn-char-img" class="vn-mode-char" src={VN_SCENES[0].char} alt="VN character" width="84" height="84" />
+      <div style="flex: 1; min-width: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <span id="vn-speaker" class="vn-speaker-tag">{VN_SCENES[0].speaker}</span>
+          <span id="vn-scene-counter" class="mono small muted">SCENE 1 / {VN_SCENES.length}</span>
+        </div>
+        <div id="vn-text" class="jp-serif" style="min-height: 54px; font-size: 13px; line-height: 1.65;"></div>
+      </div>
     </div>
-    <div id="vn-text" style="min-height: 52px; font-size: 13px; line-height: 1.65;"></div>
     <div class="vn-mode-controls">
       <div style="display: flex; gap: 5px; flex-wrap: wrap;">
         <button type="button" id="vn-next-btn" class="retro-btn primary">Next &raquo;</button>
@@ -74,6 +77,15 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
       <button type="button" id="boot-skip-btn" class="retro-btn">Skip [Esc]</button>
     </div>
     <div class="wired-terminal-body">
+      <div style="margin-bottom: 8px; border: 1px solid #5b93cc; overflow: hidden;">
+        <img
+          src="/assets/subahibi/banners/subahibi-kagami-tsukasa-sky-banner.webp"
+          alt="Subarashiki Hibi loading key visual"
+          width="500"
+          height="140"
+          style="display: block; width: 100%; height: 120px; object-fit: cover;"
+        />
+      </div>
       <div style="margin-bottom: 8px; color: #fffbe0;">Wonderful Everyday Edition — Connecting to the Wired (2010)...</div>
       <div style="border: 1px solid #5b93cc; height: 14px; background: #07111d; padding: 2px; margin-bottom: 8px;">
         <div id="boot-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #93c5fd);"></div>
@@ -162,7 +174,13 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
       }
       if (atmoSelect) atmoSelect.value = meta.id;
 
-      // Update Today's Sky, Header character, Sidebar character, Banner badge
+      // Update panoramic header slices, welcome CG, Today's Sky, Header & Sidebar characters
+      const bLeft = document.getElementById('banner-left-img');
+      const bMid = document.getElementById('banner-mid-img');
+      const bRight = document.getElementById('banner-right-img');
+      const wCg = document.getElementById('home-welcome-cg');
+      const wCap = document.getElementById('home-welcome-caption');
+      const wSpk = document.getElementById('home-welcome-speaker');
       const skyImg = document.getElementById('today-sky-img');
       const skyCap = document.getElementById('today-sky-caption');
       const skyAtmo = document.getElementById('today-sky-atmo');
@@ -170,7 +188,15 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
       const sideChar = document.getElementById('sidebar-char-img');
       const sideCharName = document.getElementById('sidebar-char-name');
       const sideCharJp = document.getElementById('sidebar-char-jp');
+      const sideCharQuote = document.getElementById('sidebar-char-quote');
       const hdrAtmoLabel = document.getElementById('header-atmo-label');
+
+      if (bLeft && meta.bannerBg) bLeft.src = meta.bannerBg;
+      if (bMid && meta.bannerMid) bMid.src = meta.bannerMid;
+      if (bRight && meta.bannerRight) bRight.src = meta.bannerRight;
+      if (wCg && meta.welcomeCg) wCg.src = meta.welcomeCg;
+      if (wCap && meta.welcomeCaption) wCap.textContent = meta.welcomeCaption;
+      if (wSpk && meta.welcomeSpeaker) wSpk.textContent = meta.welcomeSpeaker;
 
       if (skyImg) {
         skyImg.src = meta.todaySkyImg;
@@ -180,10 +206,10 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
       if (skyAtmo) skyAtmo.textContent = meta.japaneseLabel;
       if (hdrChar) hdrChar.src = meta.headerChar;
       if (sideChar) sideChar.src = meta.sidebarChar;
-      const cleanName = meta.sidebarCharName.replace(' (Replacement Slot)', '');
-      if (sideCharName) sideCharName.textContent = cleanName;
-      const matchedSlot = charSlots.find((c) => c.name === cleanName);
+      if (sideCharName) sideCharName.textContent = meta.sidebarCharName;
+      const matchedSlot = charSlots.find((c) => c.name === meta.sidebarCharName);
       if (sideCharJp && matchedSlot) sideCharJp.textContent = matchedSlot.jpName;
+      if (sideCharQuote && meta.sidebarQuote) sideCharQuote.textContent = meta.sidebarQuote;
       if (hdrAtmoLabel) hdrAtmoLabel.textContent = meta.label;
 
       try {
@@ -285,9 +311,16 @@ import { ATMOSPHERES, CHARACTER_SLOTS, VN_SCENES } from '../data/subahibiConfig'
         const pSrc = btn.getAttribute('data-portrait');
         const sSrc = btn.getAttribute('data-sprite');
         const cName = btn.getAttribute('data-name');
+        const cJp = btn.getAttribute('data-jp');
         if (avatarImg && pSrc) avatarImg.src = pSrc;
         const hdrChar = document.getElementById('header-char-img');
-        if (hdrChar && sSrc) hdrChar.src = sSrc;
+        if (hdrChar && pSrc) hdrChar.src = pSrc;
+        const sideChar = document.getElementById('sidebar-char-img');
+        if (sideChar && sSrc) sideChar.src = sSrc;
+        const sideCharName = document.getElementById('sidebar-char-name');
+        if (sideCharName && cName) sideCharName.textContent = cName;
+        const sideCharJp = document.getElementById('sidebar-char-jp');
+        if (sideCharJp && cJp) sideCharJp.textContent = cJp;
         showToast(`Active companion: ${cName}`);
       });
     });

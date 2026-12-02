@@ -24,7 +24,7 @@ async function main() {
   const data = JSON.parse(fs.readFileSync(ASSET_DATA_PATH, 'utf8'));
   const licensedFiles = new Set();
 
-  for (const item of data.scenery) {
+  for (const item of data.scenery || []) {
     for (const p of [item.backgroundPath, item.thumbnailPath, item.bannerPath]) {
       if (!p) continue;
       const abs = path.join(ROOT, 'public', p.replace(/^\/+/, ''));
@@ -32,6 +32,26 @@ async function main() {
       const meta = await sharp(abs).metadata();
       if (!meta.width || !meta.height) throw new Error(`Invalid image: ${abs}`);
       licensedFiles.add(abs);
+    }
+  }
+
+  let localPreviewCount = 0;
+  for (const item of data.curatedLocalPreview || []) {
+    for (const p of [
+      item.cgPath,
+      item.characterPath,
+      item.backgroundPath,
+      item.bannerPath,
+      item.portraitPath,
+      item.thumbnailPath,
+    ]) {
+      if (!p) continue;
+      const abs = path.join(ROOT, 'public', p.replace(/^\/+/, ''));
+      if (!fs.existsSync(abs)) throw new Error(`Missing local-preview asset: ${abs}`);
+      const meta = await sharp(abs).metadata();
+      if (!meta.width || !meta.height) throw new Error(`Invalid image: ${abs}`);
+      licensedFiles.add(abs);
+      localPreviewCount++;
     }
   }
 
@@ -56,7 +76,9 @@ async function main() {
     throw new Error('asset-staging must NEVER be copied into dist/!');
   }
 
-  console.log(`Asset validation passed: ${licensedFiles.size} licensed WebP production files verified, 0 unapproved assets in public/.`);
+  console.log(
+    `Asset validation passed: ${licensedFiles.size} manifested WebP files verified (${localPreviewCount} local-preview Subahibi assets), 0 unmanifested files in public/.`,
+  );
 }
 
 main().catch((err) => {

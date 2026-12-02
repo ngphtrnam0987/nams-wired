@@ -10,10 +10,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: RETRO GUESTBOOK</span>
+      <span>■ 掲示板 // RETRO GUESTBOOK</span>
       <span class="small" id="gb-backend-badge">[CHECKING BACKEND...]</span>
     </div>
     <div class="retro-box-body">
+      <div class="vn-dialogue-box mb-2" style="display: flex; gap: 8px; align-items: center;">
+        <img
+          src="/assets/subahibi/portraits/zakuro-sunset-rooftop-portrait.webp"
+          alt="Takashima Zakuro"
+          width="54"
+          height="54"
+          style="border: 1px solid var(--border-outer); flex-shrink: 0;"
+        />
+        <div class="small">
+          <div class="vn-speaker-tag" style="margin-bottom: 2px;">Takashima Zakuro // 屋上BBS</div>
+          <div class="jp-serif">"Leave a short note in the visitor log before stepping down from the rooftop."</div>
+        </div>
+      </div>
       <!-- Config Warning Box (shown when no backend/D1 is bound) -->
       <div
         id="gb-config-notice"

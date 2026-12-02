@@ -135,6 +135,9 @@ async function main() {
       await assertImagesLoaded(page, `${vp.name} /`);
       await assertNoCharOverlap(page, vp.name);
       await page.screenshot({ path: path.join(SHOT_DIR, vp.shot), fullPage: false });
+      if (vp.name === '1366x768') {
+        await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-1366x768-full.png'), fullPage: true });
+      }
       await ctx.close();
       results.push(`Viewport ${vp.name} verified (0 overflow, 0 broken images, 0 char overlap)`);
     }
@@ -207,6 +210,9 @@ async function main() {
       const resp = await page.goto(baseUrl + r, { waitUntil: 'networkidle' });
       if (!resp || resp.status() !== 200) throw new Error(`Route failed: ${r}`);
       await assertImagesLoaded(page, r);
+      if (r === '/2d' || r === '/diary' || r === '/lab' || r === '/archive') {
+        await page.screenshot({ path: path.join(SHOT_DIR, `page-${r.slice(1)}.png`), fullPage: false });
+      }
     }
 
     await page.goto(baseUrl + '/guestbook', { waitUntil: 'networkidle' });

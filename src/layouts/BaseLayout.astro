@@ -107,32 +107,64 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
         </div>
       </div>
 
-      <!-- Panoramic Visual Novel Header Banner -->
+      <!-- Panoramic Multi-Image Visual Novel Header Banner -->
       <header class="site-banner">
-        <div class="banner-brand">
-          <div class="banner-jp-title">素晴らしき日々</div>
-          <h1 class="banner-title">
-            <a href="/">{profile.siteName}</a>
-          </h1>
-          <div class="banner-subtitle">Wonderful Everyday Edition &bull; {profile.subtitle}</div>
-          <p class="banner-tagline">"{profile.tagline}"</p>
+        <div class="banner-collage">
+          <div class="banner-slice slice-left">
+            <img
+              id="banner-left-img"
+              src={defaultAtmo.bannerBg}
+              alt="Subarashiki Hibi panoramic sky scene"
+            />
+          </div>
+          <div class="banner-slice slice-mid">
+            <img
+              id="banner-mid-img"
+              src={defaultAtmo.bannerMid}
+              alt="Subarashiki Hibi character scene"
+            />
+          </div>
+          <div class="banner-slice slice-right">
+            <img
+              id="banner-right-img"
+              src={defaultAtmo.bannerRight}
+              alt="Subarashiki Hibi companion artwork"
+            />
+          </div>
         </div>
 
-        <div class="banner-meta mono">
-          <div>SKY: <span id="header-atmo-label">{defaultAtmo.label}</span></div>
-          <div>TIME: <span id="header-datetime">{profile.lastUpdated}</span></div>
-          <div>VER: {profile.version}</div>
+        <div class="banner-top-stamp jp-serif">
+          素晴らしき日々 〜不連続存在〜 // PERSONAL FANSITE ARCHIVE
         </div>
 
-        <!-- Layered Character Illustration (Minakami Yuki replacement slot) -->
-        <img
-          id="header-char-img"
-          class="header-char-layer"
-          src={defaultAtmo.headerChar}
-          alt={defaultAtmo.headerCharName}
-          width="124"
-          height="186"
-        />
+        <div class="banner-ribbon">
+          <div class="banner-brand-wrap">
+            <img
+              id="header-char-img"
+              class="header-char-layer"
+              src={defaultAtmo.headerChar}
+              alt={defaultAtmo.headerCharName}
+              width="44"
+              height="44"
+            />
+            <div class="banner-brand">
+              <div class="banner-title-row">
+                <span class="banner-jp-title">素晴らしき日々</span>
+                <h1 class="banner-title">
+                  <a href="/">{profile.siteName}</a>
+                </h1>
+              </div>
+              <div class="banner-subtitle">
+                Wonderful Everyday Edition &bull; "{profile.tagline}"
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-meta mono">
+            <div>SKY: <strong id="header-atmo-label">{defaultAtmo.label}</strong></div>
+            <div>TIME: <span id="header-datetime">{profile.lastUpdated}</span> &bull; VER {profile.version}</div>
+          </div>
+        </div>
       </header>
 
       <!-- Compact 2010 Navigation Bar -->
@@ -197,7 +229,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
         </div>
       </div>
 
-      <!-- Main 3-Column 1100px Layout -->
+      <!-- Main 3-Column 1040px Layout -->
       <div class={`layout-grid ${showRightSidebar ? '' : 'two-col'}`}>
         <LeftSidebar />
 
@@ -234,7 +266,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
             }
           </div>
           <div>
-            Made with love for the old Internet. &bull; Best viewed with curiosity. &bull;{' '}
+            Made with love for the old Internet. &bull; Best viewed at 1024x768+ with curiosity. &bull;{' '}
             <span class="jp-serif">素晴らしき日々へ</span>
           </div>
         </div>

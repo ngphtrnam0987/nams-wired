@@ -16,16 +16,25 @@ const experiments = (await getCollection('lab')).sort((a, b) =>
 >
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: EXPERIMENTAL LABORATORY // LAYER 07 RESEARCH</span>
+      <span>■ 実験室 // EXPERIMENTAL LABORATORY // LAYER 07</span>
       <span class="mono small">[{experiments.length} DOSSIERS]</span>
     </div>
     <div class="retro-box-body">
       <div
-        style="padding: 8px 10px; background: #09130d; color: #8bffb4; border: 1px solid #2b6e44; font-family: var(--font-mono); font-size: 11.5px; margin-bottom: 10px;"
+        style="display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: #09130d; color: #8bffb4; border: 1px solid #2b6e44; font-family: var(--font-mono); font-size: 11px; margin-bottom: 10px;"
       >
-        <div>&gt; NODE: WIRED_RESEARCH_LAB</div>
-        <div>&gt; PURPOSE: Personal archive of unfinished prototypes, hypotheses, and technical experiments.</div>
-        <div>&gt; NOTICE: Experimental logs preserve raw observations rather than commercial product claims.</div>
+        <img
+          src="/assets/subahibi/portraits/ayana-night-rooftop-portrait.webp"
+          alt="Otonashi Ayana"
+          width="54"
+          height="54"
+          style="border: 1px solid #3ecf74; flex-shrink: 0;"
+        />
+        <div>
+          <div>&gt; NODE: WIRED_RESEARCH_LAB</div>
+          <div>&gt; PURPOSE: Personal archive of unfinished prototypes, hypotheses, and technical experiments.</div>
+          <div>&gt; NOTICE: Experimental logs preserve raw observations rather than commercial product claims.</div>
+        </div>
       </div>
 
       {

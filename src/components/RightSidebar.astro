@@ -1,18 +1,18 @@
 ---
 import { getProjectStats, profile } from '../lib/siteData';
-import { ATMOSPHERES, CHARACTER_SLOTS } from '../data/subahibiConfig';
+import { ATMOSPHERES } from '../data/subahibiConfig';
 import StatusBadge from './StatusBadge.astro';
 
 const stats = await getProjectStats();
 const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
 ---
 
-<aside class="sidebar-right" aria-label="Today's Sky, Status and Webring">
+<aside class="sidebar-right" aria-label="Today's Sky, Character Stage, Counter and Webring">
   <!-- Decorative Today's Sky Section -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: TODAY'S SKY</span>
-      <span class="jp-serif small">今日の空</span>
+      <span>■ 今日の空 // SKY</span>
+      <span class="jp-serif small">風景</span>
     </div>
     <div class="retro-box-body compact center">
       <a href="/wonderful-everyday" title="Visit the Wonderful Everyday Sky Sanctuary">
@@ -20,65 +20,58 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
           id="today-sky-img"
           src={defaultAtmo.todaySkyImg}
           alt={defaultAtmo.todaySkyCaption}
-          width="205"
-          height="128"
+          width="202"
+          height="126"
           style="border: 1px solid var(--border-panel); display: block; margin: 0 auto;"
         />
       </a>
       <div id="today-sky-caption" class="small mt-1">
         <strong>{defaultAtmo.todaySkyCaption}</strong>
       </div>
-      <div id="today-sky-atmo" class="small muted">{defaultAtmo.japaneseLabel}</div>
+      <div id="today-sky-atmo" class="small muted jp-serif">{defaultAtmo.japaneseLabel}</div>
     </div>
   </section>
 
-  <!-- Layered Otonashi Ayana / Character Companion Panel -->
+  <!-- Subahibi Character Companion Stage -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: OBSERVER</span>
-      <span id="sidebar-char-jp" class="jp-serif small">音無 彩名</span>
+      <span>■ CHARACTER</span>
+      <span id="sidebar-char-jp" class="jp-serif small">水上 由岐</span>
     </div>
-    <div class="sidebar-char-stage">
-      <div class="sidebar-char-caption">
-        <div id="sidebar-char-name" style="font-weight: bold;">Otonashi Ayana</div>
-        <div class="muted" style="font-size: 10px;">(Replacement Slot)</div>
-        <div class="mt-1" style="font-style: italic;">
-          "Every ordinary day leaves a trace in the sky."
+    <div class="retro-box-body compact">
+      <div class="sidebar-char-stage">
+        <div class="sidebar-char-art-wrap">
+          <img
+            id="sidebar-char-img"
+            class="sidebar-char-img"
+            src={defaultAtmo.sidebarChar}
+            alt={defaultAtmo.sidebarCharName}
+            width="202"
+            height="174"
+          />
+          <div id="sidebar-char-name" class="sidebar-char-nameplate">
+            {defaultAtmo.sidebarCharName}
+          </div>
         </div>
-        <button type="button" id="open-vn-side-btn" class="retro-btn mt-1">
-          VN Mode &raquo;
-        </button>
+        <div class="sidebar-char-caption">
+          <div id="sidebar-char-quote" class="jp-serif" style="font-style: italic; margin-bottom: 5px;">
+            {defaultAtmo.sidebarQuote}
+          </div>
+          <button type="button" id="open-vn-side-btn" class="retro-btn primary" style="width: 100%; justify-content: center;">
+            Launch VN Mode &raquo;
+          </button>
+        </div>
       </div>
-      <img
-        id="sidebar-char-img"
-        class="sidebar-char-img"
-        src={CHARACTER_SLOTS[1].sprite}
-        alt="Otonashi Ayana character replacement slot"
-        width="96"
-        height="144"
-      />
     </div>
   </section>
 
-  <!-- Real-time Digital Clock -->
+  <!-- Classic Visitor Counter & System Clock -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: SYSTEM CLOCK</span>
+      <span>■ ACCESS // 訪問者数</span>
     </div>
     <div class="retro-box-body compact center">
-      <div id="sidebar-clock-time" class="mono" style="font-size: 15px; font-weight: bold;">
-        --:--:--
-      </div>
-      <div id="sidebar-clock-date" class="small muted">Local Browser Time</div>
-    </div>
-  </section>
-
-  <!-- Classic Visitor Counter -->
-  <section class="retro-box">
-    <div class="retro-box-head">
-      <span>:: VISITOR COUNTER</span>
-    </div>
-    <div class="retro-box-body compact center">
+      <div class="small muted jp-serif mb-1">あなたは累計訪問者です</div>
       <div class="hit-counter" id="visitor-counter-digits" aria-label="Visitor counter">
         <span class="hit-digit">0</span>
         <span class="hit-digit">0</span>
@@ -90,21 +83,37 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
       <div id="visitor-counter-status" class="small muted mt-1">
         Static mode (D1 not bound)
       </div>
+      <div style="border-top: 1px dotted var(--border-inner); margin-top: 5px; padding-top: 4px;">
+        <div id="sidebar-clock-time" class="mono" style="font-size: 13px; font-weight: bold;">
+          --:--:--
+        </div>
+        <div id="sidebar-clock-date" class="small muted">Local Browser Time</div>
+      </div>
     </div>
   </section>
 
-  <!-- Retro Music Player -->
+  <!-- Retro Music Player with Yuki Piano Artwork -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: MUSIC PLAYER</span>
-      <span class="jp-serif small">音楽</span>
+      <span>■ BGM // 音楽</span>
+      <span class="jp-serif small">奏</span>
     </div>
     <div class="retro-box-body compact">
-      <div class="small">
-        <strong>BGM:</strong> <span id="bgm-status-label">{profile.owner.currentlyListening}</span>
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <img
+          src="/assets/subahibi/portraits/yuki-piano-amber-portrait.webp"
+          alt="Minakami Yuki playing piano"
+          width="48"
+          height="48"
+          style="border: 1px solid var(--border-panel); flex-shrink: 0;"
+        />
+        <div class="small">
+          <strong>BGM:</strong><br />
+          <span id="bgm-status-label">{profile.owner.currentlyListening}</span>
+        </div>
       </div>
       <div class="mt-1">
-        <button type="button" class="retro-btn" id="sidebar-bgm-btn">
+        <button type="button" class="retro-btn" id="sidebar-bgm-btn" style="width: 100%; justify-content: center;">
           &#9834; Play Ambient Chime (Off)
         </button>
       </div>
@@ -114,7 +123,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
   <!-- Project Development Status -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: PROJECT STATUS</span>
+      <span>■ STATUS // 進捗</span>
     </div>
     <div class="retro-box-body compact">
       <ul class="side-list">
@@ -133,7 +142,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
   <!-- Recent Activity -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: RECENT LOGS</span>
+      <span>■ LOGS // 更新記録</span>
     </div>
     <div class="retro-box-body compact">
       <ul class="side-list">
@@ -151,8 +160,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
   <!-- Webring Navigation -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: WEBRING</span>
-      <span class="jp-serif small">輪</span>
+      <span>■ WEBRING // 同盟</span>
     </div>
     <div class="retro-box-body compact center">
       <div class="small mb-1"><strong>{profile.webring.name}</strong></div>
@@ -167,7 +175,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
   <!-- Pixel Mascot -->
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: WIRED-TAN</span>
+      <span>■ WIRED-TAN</span>
       <span class="small" id="badge-count-pill">Badges: 0/5</span>
     </div>
     <div class="retro-box-body compact center">
@@ -178,7 +186,7 @@ const defaultAtmo = ATMOSPHERES['wonderful-everyday'];
         title="Click Wired-tan!"
         aria-label="Interact with Wired-tan pixel mascot"
       >
-        <img src="/assets/mascot.svg" alt="Wired-tan pixel mascot" width="60" height="60" />
+        <img src="/assets/mascot.svg" alt="Wired-tan pixel mascot" width="54" height="54" />
       </button>
       <div id="mascot-speech" class="small muted mt-1" aria-live="polite">
         "Click me or launch VN Mode!"

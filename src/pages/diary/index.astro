@@ -29,10 +29,23 @@ const allMonths = Array.from(monthCounts.entries()).sort((a, b) => b[0].localeCo
 >
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: DEVELOPMENT DIARY ({posts.length} ENTRIES)</span>
+      <span>■ 日記 // DEVELOPMENT DIARY ({posts.length} ENTRIES)</span>
       <a href="/rss.xml">RSS Feed</a>
     </div>
     <div class="retro-box-body compact">
+      <div class="vn-dialogue-box mb-2" style="display: flex; gap: 8px; align-items: center;">
+        <img
+          src="/assets/subahibi/portraits/yuki-piano-amber-portrait.webp"
+          alt="Minakami Yuki"
+          width="54"
+          height="54"
+          style="border: 1px solid var(--border-outer); flex-shrink: 0;"
+        />
+        <div class="small">
+          <div class="vn-speaker-tag" style="margin-bottom: 2px;">開発日記 // Dev Notes</div>
+          <div class="jp-serif">Bilingual technical notes, architecture logs, and reflections written like 2010 homepage diary entries.</div>
+        </div>
+      </div>
       <div
         style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: var(--bg-panel-alt); border: 1px solid var(--border-inner); margin-bottom: 8px;"
       >

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CHARACTER_SLOTS, SCENERY_LIST } from '../data/subahibiConfig';
+import { CHARACTER_SLOTS, CURATED_ARTWORKS } from '../data/subahibiConfig';
 
-const skyOptions = SCENERY_LIST.slice(0, 6);
+const skyOptions = CURATED_ARTWORKS.slice(0, 8);
 const reflectiveMessages = [
   "Look up. Even on an ordinary day, the sky never repeats the exact same clouds twice.",
   "A personal homepage is a quiet rooftop where you leave notes for people who wander off the beaten path.",
@@ -13,7 +13,7 @@ const reflectiveMessages = [
 
 <BaseLayout
   title="Wonderful Everyday Sanctuary — NAM'S WIRED"
-  description="Hidden /wonderful-everyday digital sky sanctuary with interactive scenery and reflections."
+  description="Hidden /wonderful-everyday digital sky sanctuary with interactive Subahibi scenery and reflections."
   activePath="/wonderful-everyday"
   breadcrumbs={[
     { label: 'Home', href: '/' },
@@ -22,40 +22,47 @@ const reflectiveMessages = [
 >
   <section class="retro-box">
     <div class="retro-box-head">
-      <span>:: WONDERFUL EVERYDAY SANCTUARY</span>
-      <span class="jp-serif small">素晴らしき日々 // 秘密の屋上</span>
+      <span>■ 素晴らしき日々 // WONDERFUL EVERYDAY SANCTUARY</span>
+      <span class="jp-serif small">秘密の屋上</span>
     </div>
-    <div class="retro-box-body">
-      <!-- Interactive Sky Stage -->
-      <div
-        id="sanctuary-stage"
-        style={`position: relative; min-height: 290px; border: 1px solid var(--border-outer); background-image: url('${skyOptions[1].backgroundPath}'); background-size: cover; background-position: center; display: flex; align-items: flex-end; overflow: hidden; margin-bottom: 10px;`}
-      >
+    <div class="retro-box-body compact">
+      <!-- Interactive Visual Novel Sky Stage -->
+      <div class="vn-hero-stage mb-2">
         <div
-          style="position: relative; z-index: 2; width: 100%; padding: 10px 12px; background: rgba(255, 255, 248, 0.90); color: #162436; border-top: 1px solid var(--border-outer);"
+          id="sanctuary-stage"
+          style={`position: relative; height: 280px; border-bottom: 1px solid var(--border-outer); background-image: url('${skyOptions[1]?.cgPath || '/assets/subahibi/cgs/yuki-clover-sky.webp'}'); background-size: cover; background-position: center 22%; overflow: hidden;`}
         >
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px;">
-            <span id="sanctuary-speaker" class="vn-speaker-tag">{CHARACTER_SLOTS[0].name} ({CHARACTER_SLOTS[0].jpName})</span>
-            <button type="button" id="sanctuary-next-msg" class="retro-btn primary">Next Reflection &raquo;</button>
+          <div id="sanctuary-credit" class="vn-hero-cg-caption jp-serif">
+            {skyOptions[1]?.character || 'Minakami Yuki'} — Curated Local Preview
           </div>
-          <p id="sanctuary-quote" style="margin: 0; font-size: 12.5px;">
-            "{reflectiveMessages[0]}"
-          </p>
         </div>
-        <img
-          id="sanctuary-char"
-          src={CHARACTER_SLOTS[0].sprite}
-          alt={CHARACTER_SLOTS[0].name}
-          style="position: absolute; right: 14px; bottom: 68px; height: 215px; width: auto; pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));"
-        />
+        <div class="vn-dialogue-box" style="display: flex; gap: 10px; align-items: flex-start;">
+          <img
+            id="sanctuary-char"
+            src={CHARACTER_SLOTS[0].portrait}
+            alt={CHARACTER_SLOTS[0].name}
+            width="68"
+            height="68"
+            style="width: 68px; height: 68px; flex-shrink: 0; object-fit: cover; border: 1px solid var(--border-outer); background: #fff; padding: 1px;"
+          />
+          <div style="flex: 1; min-width: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;">
+              <span id="sanctuary-speaker" class="vn-speaker-tag">{CHARACTER_SLOTS[0].name} ({CHARACTER_SLOTS[0].jpName})</span>
+              <button type="button" id="sanctuary-next-msg" class="retro-btn primary">Next Reflection &raquo;</button>
+            </div>
+            <p id="sanctuary-quote" class="jp-serif" style="margin: 0; font-size: 12.5px; line-height: 1.6;">
+              "{reflectiveMessages[0]}"
+            </p>
+          </div>
+        </div>
       </div>
 
-      <!-- Controls: Switch Sky & Character Slot -->
+      <!-- Controls: Switch Scene & Character -->
       <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px;"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin-bottom: 8px;"
       >
         <div class="retro-box">
-          <div class="retro-box-subhead">:: SELECT SKY SCENERY</div>
+          <div class="retro-box-subhead">■ SELECT SCENE ARTWORK</div>
           <div class="retro-box-body compact">
             <div style="display: flex; flex-wrap: wrap; gap: 4px;">
               {
@@ -63,22 +70,19 @@ const reflectiveMessages = [
                   <button
                     type="button"
                     class="retro-btn sanctuary-sky-btn"
-                    data-bg={s.backgroundPath}
-                    data-credit={`${s.license} — ${s.author}`}
+                    data-bg={s.cgPath}
+                    data-credit={`${s.character} — ${s.id}`}
                   >
                     {s.id}
                   </button>
                 ))
               }
             </div>
-            <div id="sanctuary-credit" class="small muted mt-1">
-              License: {skyOptions[1].license} ({skyOptions[1].author})
-            </div>
           </div>
         </div>
 
         <div class="retro-box">
-          <div class="retro-box-subhead">:: CHARACTER REPLACEMENT SLOT</div>
+          <div class="retro-box-subhead">■ SELECT CHARACTER PORTRAIT</div>
           <div class="retro-box-body compact">
             <div style="display: flex; flex-wrap: wrap; gap: 4px;">
               {
@@ -86,16 +90,13 @@ const reflectiveMessages = [
                   <button
                     type="button"
                     class="retro-btn sanctuary-char-btn"
-                    data-sprite={c.sprite}
+                    data-sprite={c.portrait}
                     data-label={`${c.name} (${c.jpName})`}
                   >
                     {c.name}
                   </button>
                 ))
               }
-            </div>
-            <div class="small muted mt-1">
-              Original fallback illustrations; see <code>ASSET_CREDITS.md</code>.
             </div>
           </div>
         </div>
@@ -129,7 +130,7 @@ const reflectiveMessages = [
         const bg = btn.getAttribute('data-bg');
         const cr = btn.getAttribute('data-credit');
         if (stage && bg) stage.style.backgroundImage = `url('${bg}')`;
-        if (credit && cr) credit.textContent = `License: ${cr}`;
+        if (credit && cr) credit.textContent = cr;
       });
     });
 
